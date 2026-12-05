@@ -1,0 +1,97 @@
+{
+  "run_id": "RUN-companyx-buzzword",
+  "company": "Company X (synthetic)",
+  "sector": "banking",
+  "size": "large",
+  "ownership": "private",
+  "domain": "company-x.example",
+  "synthetic": true,
+  "status": "DIAGNOSING",
+  "context_modifiers": {
+    "sector": "banking",
+    "size": "large",
+    "ownership": "private"
+  },
+  "created_at": "2026-12-05T19:35:46+05:30",
+  "updated_at": "2026-12-05T19:35:47+05:30",
+  "history": [
+    {
+      "from": null,
+      "to": "CREATED",
+      "by": "new_run.py",
+      "at": "2026-12-05T19:35:46+05:30",
+      "reason": ""
+    },
+    {
+      "from": "CREATED",
+      "to": "SOURCING",
+      "by": "log_source.py",
+      "at": "2026-12-05T19:35:46+05:30",
+      "reason": ""
+    },
+    {
+      "from": "SOURCING",
+      "to": "CP1_PENDING",
+      "by": "apply_review.py --make-cp1",
+      "at": "2026-12-05T19:35:46+05:30",
+      "reason": ""
+    },
+    {
+      "from": "CP1_PENDING",
+      "to": "EXTRACTING",
+      "by": "apply_review.py --cp1",
+      "at": "2026-12-05T19:35:46+05:30",
+      "reason": "reviewer fixture: review_decisions.csv"
+    },
+    {
+      "from": "EXTRACTING",
+      "to": "CP2_PENDING",
+      "by": "apply_review.py --make-cp2",
+      "at": "2026-12-05T19:35:47+05:30",
+      "reason": ""
+    },
+    {
+      "from": "CP2_PENDING",
+      "to": "SCORING",
+      "by": "apply_review.py --cp2",
+      "at": "2026-12-05T19:35:47+05:30",
+      "reason": "reviewer fixture: review_decisions.csv"
+    },
+    {
+      "from": "SCORING",
+      "to": "DIAGNOSING",
+      "by": "diagnose.py",
+      "at": "2026-12-05T19:35:47+05:30",
+      "reason": ""
+    }
+  ],
+  "page_targeting": {
+    "targeted": {
+      "SRC-001": {
+        "IN-02": [
+          1
+        ],
+        "IN-03": [
+          1
+        ],
+        "IN-06": [
+          1
+        ],
+        "IN-07": [
+          1
+        ],
+        "IN-19": [
+          1
+        ]
+      }
+    },
+    "extra": {}
+  },
+  "pages_read": {
+    "read": 1,
+    "total": 1,
+    "by_source": {
+      "SRC-001": 1
+    }
+  }
+}

@@ -1,0 +1,141 @@
+{
+  "by_rule": [
+    {
+      "rule": "R2",
+      "verdict": "Coordination misfit",
+      "severity": "Medium",
+      "selection_note": "2 of 3 options fit",
+      "variables": {
+        "posture": "Analyzer",
+        "structure": "mixed",
+        "ownership": "private",
+        "sector": "banking",
+        "misfit_count": 2
+      },
+      "rule_inputs": [
+        {
+          "label": "required coordination",
+          "value": 3,
+          "indicator_ids": [
+            "IN-05"
+          ]
+        },
+        {
+          "label": "actual coordination",
+          "value": 2,
+          "indicator_ids": [
+            "IN-06",
+            "IN-07",
+            "IN-08"
+          ]
+        }
+      ],
+      "accepted_cards": [
+        "EV-012",
+        "EV-014",
+        "EV-015",
+        "EV-016"
+      ],
+      "options": [
+        {
+          "id": "OP-04",
+          "name": "Cross-functional squads",
+          "fits_when": "Reciprocal initiative, low coordination",
+          "fits_when_expr": "True",
+          "fit_confirmed": true,
+          "label": "",
+          "benefit": "Faster joint decisions",
+          "risk": "Dual reporting confusion",
+          "assumptions": "The flagship initiative needs two-way work between four or more functions",
+          "explanation": null
+        },
+        {
+          "id": "OP-06",
+          "name": "Digital council",
+          "fits_when": "Coordination or tech-only transformation",
+          "fits_when_expr": "True",
+          "fit_confirmed": true,
+          "label": "",
+          "benefit": "Visible cross-functional forum",
+          "risk": "Talk without authority",
+          "assumptions": "Senior leaders will attend and the council gets decision rights",
+          "explanation": null
+        }
+      ]
+    },
+    {
+      "rule": "R3",
+      "verdict": "Ambidexterity gap",
+      "severity": "Medium",
+      "selection_note": "2 of 3 options fit",
+      "variables": {
+        "posture": "Analyzer",
+        "structure": "mixed",
+        "ownership": "private",
+        "sector": "banking",
+        "misfit_count": 2
+      },
+      "rule_inputs": [
+        {
+          "label": "posture",
+          "value": "Analyzer",
+          "indicator_ids": [
+            "IN-01",
+            "IN-02",
+            "IN-03",
+            "IN-04"
+          ]
+        },
+        {
+          "label": "ambidexterity",
+          "value": "Contextual",
+          "indicator_ids": [
+            "IN-14",
+            "IN-15",
+            "IN-16",
+            "IN-22"
+          ]
+        }
+      ],
+      "accepted_cards": [
+        "EV-002",
+        "EV-003",
+        "EV-006",
+        "EV-007",
+        "EV-009",
+        "EV-010",
+        "EV-011",
+        "EV-019",
+        "EV-024",
+        "EV-028"
+      ],
+      "options": [
+        {
+          "id": "OP-02",
+          "name": "Digital embedded in business units",
+          "fits_when": "Analyzer with decent horizontal links",
+          "fits_when_expr": "posture == 'Analyzer' and structure in ['organic', 'mixed']",
+          "fit_confirmed": true,
+          "label": "",
+          "benefit": "Ownership and scale",
+          "risk": "Core can starve digital",
+          "assumptions": "Business units already cooperate across functions; unit heads will own digital targets",
+          "explanation": null
+        },
+        {
+          "id": "OP-03",
+          "name": "Contextual ambidexterity through incentives",
+          "fits_when": "Leaders can reset incentives",
+          "fits_when_expr": "ownership != 'psu'",
+          "fit_confirmed": true,
+          "label": "",
+          "benefit": "Little disruption",
+          "risk": "Slow",
+          "assumptions": "Leaders control pay and KPIs; ownership does not block incentive redesign",
+          "explanation": null
+        }
+      ]
+    }
+  ],
+  "computed_at": "2026-12-05T19:35:46+05:30"
+}

@@ -1,0 +1,6 @@
+source_id,title,doc_type,tier,fiscal_year,pages,url,status,decision,note
+SRC-001,Trent Integrated Annual Report FY2025-26,annual_report,1,FY2025-26,261,https://docs.trent-tata.com/Annual_Report_FY_2025-26.pdf,PRESENT,,Official copy on Trent's document server; cited in Trent's 30 May 2026 letter to NSE/BSE
+SRC-002,Trent Investor Presentation Q2 FY27,investor_deck,2,FY2026-27,36,https://nsearchives.nseindia.com/corporate/TRENT_29102026161637_InvestorPresentationQ2FY27.pdf,PRESENT,,Filed with NSE 29 Oct 2026
+SRC-003,MISSING — governance_report,governance_report,1,,0,,MISSING,n/a (missing),"Not a separate file: chapter inside SRC-001, PDF pages 128-139 (printed 160-183). Governance indicators read from SRC-001 (off_source flag)."
+SRC-004,MISSING — brsr,brsr,1,,0,,MISSING,n/a (missing),"Not a separate file: chapter inside SRC-001, PDF pages 140-165 (printed 184-237). No standalone BRSR PDF found on trentlimited.com, NSE or BSE."
+SRC-005,MISSING — earnings_call,earnings_call,2,,0,,MISSING,n/a (missing),"No Trent earnings-call transcripts found on NSE, BSE or trentlimited.com (searched Dec 2026); IR site lists analyst meets but no transcripts."

@@ -1,0 +1,213 @@
+{
+  "miles_snow": {
+    "result": "Analyzer",
+    "posture_sum": 4,
+    "indicators_used": [
+      "IN-01",
+      "IN-02",
+      "IN-03",
+      "IN-04"
+    ],
+    "calculation": "IN-01=2 + IN-02=1 + IN-03=1 = 4 → Analyzer (Reactor test: IN-01=2, IN-04=2 → not Reactor)",
+    "inputs": {
+      "IN-01": 2,
+      "IN-02": 1,
+      "IN-03": 1,
+      "IN-04": 2
+    },
+    "confidence": "Low",
+    "required_profile": {
+      "centralisation": "Medium",
+      "coordination": "Plans plus cross-functional teams",
+      "digital_housing": "Structural ambidexterity",
+      "structure_target": "mixed"
+    },
+    "computed_at": "2026-12-05T19:35:44+05:30"
+  },
+  "thompson": {
+    "result": "required 3, actual 2",
+    "required": 3,
+    "actual": 2,
+    "actual_lower_bound": null,
+    "indicators_used": [
+      "IN-05",
+      "IN-06",
+      "IN-07",
+      "IN-08"
+    ],
+    "calculation": "required: IN-05=2 → 3 (reciprocal / mutual adjustment); actual: IN-06=1, IN-07=1, IN-08=1 → 2 (sequential / plans)",
+    "inputs": {
+      "IN-05": 2,
+      "IN-06": 1,
+      "IN-07": 1,
+      "IN-08": 1
+    },
+    "confidence": "Low",
+    "computed_at": "2026-12-05T19:35:44+05:30"
+  },
+  "structure": {
+    "result": "INSUFFICIENT",
+    "average": null,
+    "dimensions": {
+      "centralisation": null,
+      "formalisation": null,
+      "hierarchy": null,
+      "role_flexibility": null,
+      "digital_proximity": 2
+    },
+    "furthest_dimension": null,
+    "indicators_used": [
+      "IN-09"
+    ],
+    "calculation": "centralisation(IN-10)=INSUFFICIENT, formalisation(IN-11)=INSUFFICIENT, hierarchy(IN-12)=INSUFFICIENT, role_flexibility(IN-13)=INSUFFICIENT, digital_proximity(IN-09)=2 → 1 scored dimension(s) < 3 → INSUFFICIENT",
+    "inputs": {
+      "IN-09": 1,
+      "IN-10": "INSUFFICIENT",
+      "IN-11": "INSUFFICIENT",
+      "IN-12": "INSUFFICIENT",
+      "IN-13": "INSUFFICIENT"
+    },
+    "dimension_map": {
+      "centralisation": "IN-10",
+      "formalisation": "IN-11",
+      "hierarchy": "IN-12",
+      "role_flexibility": "IN-13",
+      "digital_proximity": "IN-09"
+    },
+    "confidence": "Insufficient",
+    "computed_at": "2026-12-05T19:35:44+05:30"
+  },
+  "ambidexterity": {
+    "result": "Contextual",
+    "indicators_used": [
+      "IN-14",
+      "IN-15",
+      "IN-16",
+      "IN-22"
+    ],
+    "calculation": "Structural (IN-14=2 and IN-15≥1): IN-14=1, IN-15=1 → false; Integrated (IN-14≤1 and IN-16=2): IN-16=1 → false; Contextual (IN-22≥1, default): IN-22=1 → true → Contextual",
+    "inputs": {
+      "IN-14": 1,
+      "IN-15": 1,
+      "IN-16": 1,
+      "IN-22": 1
+    },
+    "confidence": "Low",
+    "computed_at": "2026-12-05T19:35:44+05:30"
+  },
+  "kotter": {
+    "result": "refreeze",
+    "stages": {
+      "S1": 2,
+      "S2": null,
+      "S3": 1,
+      "S4": null,
+      "S5": null,
+      "S6": 2,
+      "S7": null,
+      "S8": 1
+    },
+    "phase_averages": {
+      "unfreeze": 1.5,
+      "change": 2.0,
+      "refreeze": 1.0
+    },
+    "missing": [],
+    "not_evidenced": [
+      "S2",
+      "S4",
+      "S5",
+      "S7"
+    ],
+    "avg_S1_S3": 1.5,
+    "avg_S6_S8": 1.5,
+    "calculation": "unfreeze: S1=2, S2=INSUFFICIENT, S3=1, S4=INSUFFICIENT → avg 1.5; change: S5=INSUFFICIENT, S6=2, S7=INSUFFICIENT → avg 2.0; refreeze: S8=1 → avg 1.0 → current phase = refreeze",
+    "stage_map": {
+      "S1": "IN-17",
+      "S2": "IN-18",
+      "S3": "IN-19",
+      "S4": "IN-20",
+      "S5": null,
+      "S6": "IN-21",
+      "S7": null,
+      "S8": "IN-22"
+    },
+    "indicators_used": [
+      "IN-17",
+      "IN-19",
+      "IN-21",
+      "IN-22"
+    ],
+    "inputs": {
+      "IN-17": 2,
+      "IN-18": "INSUFFICIENT",
+      "IN-19": 1,
+      "IN-20": "INSUFFICIENT",
+      "IN-21": 2,
+      "IN-22": 1
+    },
+    "confidence": "Low",
+    "computed_at": "2026-12-05T19:35:44+05:30"
+  },
+  "lewin": {
+    "result": "High",
+    "drivers_total": 5,
+    "restraints_total": 3,
+    "net": 2,
+    "calculation": "drivers [EV-004(IN-23)=2 + EV-005(IN-23)=3] = 5; restraints [EV-018(IN-26)=3] = 3; drivers 5 − restraints 3 = +2 → High",
+    "forces": [
+      {
+        "card_id": "EV-004",
+        "indicator_id": "IN-23",
+        "side": "driver",
+        "anchor": "high",
+        "tier": 1,
+        "has_number": false,
+        "strength": 2,
+        "quote": "Competition from fintech lenders, the shift of customers to mobile banking and new digital lending rules from the regulator are reshaping our market."
+      },
+      {
+        "card_id": "EV-005",
+        "indicator_id": "IN-23",
+        "side": "driver",
+        "anchor": "high",
+        "tier": 1,
+        "has_number": true,
+        "strength": 3,
+        "quote": "UPI transactions in India grew 42% in FY2025-26, and 61% of our new savings accounts were opened on mobile."
+      },
+      {
+        "card_id": "EV-018",
+        "indicator_id": "IN-26",
+        "side": "restraint",
+        "anchor": "high",
+        "tier": 1,
+        "has_number": true,
+        "strength": 3,
+        "quote": "Parts of the core banking system date from 2009, and their migration remains a constraint on the speed of new digital launches."
+      }
+    ],
+    "largest_restraint": {
+      "card_id": "EV-018",
+      "indicator_id": "IN-26",
+      "side": "restraint",
+      "anchor": "high",
+      "tier": 1,
+      "has_number": true,
+      "strength": 3,
+      "quote": "Parts of the core banking system date from 2009, and their migration remains a constraint on the speed of new digital launches."
+    },
+    "indicators_used": [
+      "IN-23",
+      "IN-26"
+    ],
+    "inputs": {
+      "IN-23": 2,
+      "IN-24": "INSUFFICIENT",
+      "IN-25": "INSUFFICIENT",
+      "IN-26": 2
+    },
+    "confidence": "Low",
+    "computed_at": "2026-12-05T19:35:44+05:30"
+  }
+}

@@ -1,0 +1,234 @@
+{
+  "run_id": "RUN-eternal-20261205-1",
+  "checked_at": "2026-12-05T12:01:49+05:30",
+  "rules": [
+    {
+      "rule": "R5",
+      "verdict": "Low readiness",
+      "status": "fired",
+      "pass": true,
+      "broken_reason": null,
+      "chain": {
+        "type": "verdict",
+        "id": "Low readiness",
+        "children": [
+          {
+            "type": "rule",
+            "id": "R5",
+            "status": "fired",
+            "children": [
+              {
+                "type": "framework",
+                "id": "lewin",
+                "ref": "lewin.net",
+                "value": -4,
+                "children": [
+                  {
+                    "type": "indicator",
+                    "id": "IN-23",
+                    "children": [
+                      {
+                        "type": "card",
+                        "id": "EV-020",
+                        "ok": true,
+                        "problems": [],
+                        "indicator_id": "IN-23",
+                        "quote": "Key risk factors include capital-fueled expansions by quick commerce rivals and the entry of new players.",
+                        "tag": "COMPANY_CLAIM",
+                        "anchor": "mid",
+                        "children": [
+                          {
+                            "type": "page",
+                            "id": "SRC-001#p60",
+                            "source_id": "SRC-001",
+                            "page_no": 60,
+                            "ok": true,
+                            "problems": [],
+                            "title": "Eternal Annual Report FY2025-26"
+                          }
+                        ]
+                      }
+                    ],
+                    "score": 1,
+                    "confidence": "Low"
+                  },
+                  {
+                    "type": "indicator",
+                    "id": "IN-24",
+                    "children": [
+                      {
+                        "type": "card",
+                        "id": "EV-021",
+                        "ok": true,
+                        "problems": [],
+                        "indicator_id": "IN-24",
+                        "quote": "Labor volatility, underscored by nationwide or regional gig worker strikes orchestrated by platform unions over social security structures, presents an immediate threat to last-mile fulfillment continuity and order volumes.",
+                        "tag": "COMPANY_CLAIM",
+                        "anchor": "high",
+                        "children": [
+                          {
+                            "type": "page",
+                            "id": "SRC-001#p60",
+                            "source_id": "SRC-001",
+                            "page_no": 60,
+                            "ok": true,
+                            "problems": [],
+                            "title": "Eternal Annual Report FY2025-26"
+                          }
+                        ]
+                      }
+                    ],
+                    "score": 2,
+                    "confidence": "Low"
+                  },
+                  {
+                    "type": "indicator",
+                    "id": "IN-25",
+                    "children": [
+                      {
+                        "type": "card",
+                        "id": "EV-022",
+                        "ok": true,
+                        "problems": [],
+                        "indicator_id": "IN-25",
+                        "quote": "Table: Turnover rate for permanent employees and workers → Permanent Employees / FY 2025-26 Total = 54.02%",
+                        "tag": "FACT",
+                        "anchor": "mid",
+                        "children": [
+                          {
+                            "type": "page",
+                            "id": "SRC-001#p91",
+                            "source_id": "SRC-001",
+                            "page_no": 91,
+                            "ok": true,
+                            "problems": [],
+                            "title": "Eternal Annual Report FY2025-26"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "card",
+                        "id": "EV-023",
+                        "ok": true,
+                        "problems": [],
+                        "indicator_id": "IN-25",
+                        "quote": "Table: Details of training given to employees and workers → Total / On skill upgradation % (C/A) = 98.04%",
+                        "tag": "FACT",
+                        "anchor": "mid",
+                        "children": [
+                          {
+                            "type": "page",
+                            "id": "SRC-001#p120",
+                            "source_id": "SRC-001",
+                            "page_no": 120,
+                            "ok": true,
+                            "problems": [],
+                            "title": "Eternal Annual Report FY2025-26"
+                          }
+                        ]
+                      }
+                    ],
+                    "score": 1,
+                    "confidence": "Medium"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "rule": "R8",
+      "verdict": "Tension, not resolved",
+      "status": "fired",
+      "pass": true,
+      "broken_reason": null,
+      "chain": {
+        "type": "verdict",
+        "id": "Tension, not resolved",
+        "children": [
+          {
+            "type": "rule",
+            "id": "R8",
+            "status": "fired",
+            "children": [
+              {
+                "type": "indicator",
+                "id": "IN-02",
+                "children": [
+                  {
+                    "type": "card",
+                    "id": "EV-002",
+                    "ok": true,
+                    "problems": [],
+                    "indicator_id": "IN-02",
+                    "quote": "Dark will launch globally, hopefully within 2026.",
+                    "tag": "COMPANY_CLAIM",
+                    "anchor": "mid",
+                    "children": [
+                      {
+                        "type": "page",
+                        "id": "SRC-003#p4",
+                        "source_id": "SRC-003",
+                        "page_no": 4,
+                        "ok": true,
+                        "problems": [],
+                        "title": "Eternal Shareholders' Letter Q2 FY27"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "card",
+                    "id": "EV-003",
+                    "ok": true,
+                    "problems": [],
+                    "indicator_id": "IN-02",
+                    "quote": "Healthy Mode: Launched on the Zomato app in FY26, “Healthy Mode” empowers users to make highly informed dietary choices.",
+                    "tag": "COMPANY_CLAIM",
+                    "anchor": "high",
+                    "children": [
+                      {
+                        "type": "page",
+                        "id": "SRC-001#p65",
+                        "source_id": "SRC-001",
+                        "page_no": 65,
+                        "ok": true,
+                        "problems": [],
+                        "title": "Eternal Annual Report FY2025-26"
+                      }
+                    ]
+                  }
+                ],
+                "score": 2,
+                "confidence": "Low"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "options": [
+    {
+      "rule": "R5",
+      "options": [
+        "OP-08"
+      ],
+      "pass": true,
+      "broken_reason": null
+    }
+  ],
+  "overall": {
+    "verdict": "Broad fit",
+    "pass": true,
+    "fired_rules": [
+      "R5"
+    ]
+  },
+  "summary": {
+    "fired": 2,
+    "passed": 2,
+    "failed": []
+  }
+}

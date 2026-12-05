@@ -1,0 +1,156 @@
+{
+  "miles_snow": {
+    "result": "INSUFFICIENT",
+    "posture_sum": null,
+    "indicators_used": [
+      "IN-02",
+      "IN-03"
+    ],
+    "calculation": "IN-01=INSUFFICIENT + IN-02=2 + IN-03=2 → INSUFFICIENT (no evidence for IN-01)",
+    "inputs": {
+      "IN-01": "INSUFFICIENT",
+      "IN-02": 2,
+      "IN-03": 2,
+      "IN-04": "INSUFFICIENT"
+    },
+    "confidence": "Insufficient",
+    "required_profile": null,
+    "computed_at": "2026-12-05T19:35:47+05:30"
+  },
+  "thompson": {
+    "result": "required INSUFFICIENT, actual 3",
+    "required": null,
+    "actual": 3,
+    "actual_lower_bound": null,
+    "indicators_used": [
+      "IN-06",
+      "IN-07"
+    ],
+    "calculation": "required: IN-05=INSUFFICIENT → INSUFFICIENT; actual: IN-06=1, IN-07=2, IN-08=INSUFFICIENT → 3 (reciprocal / mutual adjustment)",
+    "inputs": {
+      "IN-05": "INSUFFICIENT",
+      "IN-06": 1,
+      "IN-07": 2,
+      "IN-08": "INSUFFICIENT"
+    },
+    "confidence": "Low",
+    "computed_at": "2026-12-05T19:35:47+05:30"
+  },
+  "structure": {
+    "result": "INSUFFICIENT",
+    "average": null,
+    "dimensions": {
+      "centralisation": null,
+      "formalisation": null,
+      "hierarchy": null,
+      "role_flexibility": null,
+      "digital_proximity": null
+    },
+    "furthest_dimension": null,
+    "indicators_used": [],
+    "calculation": "centralisation(IN-10)=INSUFFICIENT, formalisation(IN-11)=INSUFFICIENT, hierarchy(IN-12)=INSUFFICIENT, role_flexibility(IN-13)=INSUFFICIENT, digital_proximity(IN-09)=INSUFFICIENT → 0 scored dimension(s) < 3 → INSUFFICIENT",
+    "inputs": {
+      "IN-09": "INSUFFICIENT",
+      "IN-10": "INSUFFICIENT",
+      "IN-11": "INSUFFICIENT",
+      "IN-12": "INSUFFICIENT",
+      "IN-13": "INSUFFICIENT"
+    },
+    "dimension_map": {
+      "centralisation": "IN-10",
+      "formalisation": "IN-11",
+      "hierarchy": "IN-12",
+      "role_flexibility": "IN-13",
+      "digital_proximity": "IN-09"
+    },
+    "confidence": "Insufficient",
+    "computed_at": "2026-12-05T19:35:47+05:30"
+  },
+  "ambidexterity": {
+    "result": "INSUFFICIENT",
+    "indicators_used": [],
+    "calculation": "Structural (IN-14=2 and IN-15≥1): IN-14=INSUFFICIENT, IN-15=INSUFFICIENT → unknown; Integrated (IN-14≤1 and IN-16=2): IN-16=INSUFFICIENT → unknown → IN-14 and IN-16 both missing → INSUFFICIENT",
+    "inputs": {
+      "IN-14": "INSUFFICIENT",
+      "IN-15": "INSUFFICIENT",
+      "IN-16": "INSUFFICIENT",
+      "IN-22": "INSUFFICIENT"
+    },
+    "confidence": "Insufficient",
+    "computed_at": "2026-12-05T19:35:47+05:30"
+  },
+  "kotter": {
+    "result": "none (no phase with average ≥ 1)",
+    "stages": {
+      "S1": null,
+      "S2": null,
+      "S3": 0,
+      "S4": null,
+      "S5": null,
+      "S6": null,
+      "S7": null,
+      "S8": null
+    },
+    "phase_averages": {
+      "unfreeze": 0.0,
+      "change": null,
+      "refreeze": null
+    },
+    "missing": [
+      "S3"
+    ],
+    "not_evidenced": [
+      "S1",
+      "S2",
+      "S4",
+      "S5",
+      "S6",
+      "S7",
+      "S8"
+    ],
+    "avg_S1_S3": 0.0,
+    "avg_S6_S8": null,
+    "calculation": "unfreeze: S1=INSUFFICIENT, S2=INSUFFICIENT, S3=0, S4=INSUFFICIENT → avg 0.0; change: S5=INSUFFICIENT, S6=INSUFFICIENT, S7=INSUFFICIENT → avg INSUFFICIENT; refreeze: S8=INSUFFICIENT → avg INSUFFICIENT → current phase = none (no phase with average ≥ 1)",
+    "stage_map": {
+      "S1": "IN-17",
+      "S2": "IN-18",
+      "S3": "IN-19",
+      "S4": "IN-20",
+      "S5": null,
+      "S6": "IN-21",
+      "S7": null,
+      "S8": "IN-22"
+    },
+    "indicators_used": [
+      "IN-19"
+    ],
+    "inputs": {
+      "IN-17": "INSUFFICIENT",
+      "IN-18": "INSUFFICIENT",
+      "IN-19": 0,
+      "IN-20": "INSUFFICIENT",
+      "IN-21": "INSUFFICIENT",
+      "IN-22": "INSUFFICIENT"
+    },
+    "confidence": "Low",
+    "computed_at": "2026-12-05T19:35:47+05:30"
+  },
+  "lewin": {
+    "result": "INSUFFICIENT",
+    "net": null,
+    "forces": [],
+    "largest_restraint": null,
+    "drivers_total": null,
+    "restraints_total": null,
+    "calculation": "no accepted evidence for drivers (IN-23) → INSUFFICIENT (missing is not absent)",
+    "indicators_used": [],
+    "inputs": {
+      "IN-23": "INSUFFICIENT",
+      "IN-24": "INSUFFICIENT",
+      "IN-25": "INSUFFICIENT",
+      "IN-26": "INSUFFICIENT"
+    },
+    "confidence": "Insufficient",
+    "computed_at": "2026-12-05T19:35:47+05:30"
+  }
+}

@@ -1,0 +1,220 @@
+{
+  "miles_snow": {
+    "result": "Prospector",
+    "posture_sum": 5,
+    "indicators_used": [
+      "IN-01",
+      "IN-02",
+      "IN-03"
+    ],
+    "calculation": "IN-01=2 + IN-02=2 + IN-03=1 = 5 → Prospector (Reactor test: IN-01=2, IN-04=INSUFFICIENT → not Reactor)",
+    "inputs": {
+      "IN-01": 2,
+      "IN-02": 2,
+      "IN-03": 1,
+      "IN-04": "INSUFFICIENT"
+    },
+    "confidence": "Low",
+    "required_profile": {
+      "centralisation": "Low",
+      "coordination": "Mutual adjustment, teams",
+      "digital_housing": "Integrated or strong separate unit",
+      "structure_target": "organic"
+    },
+    "computed_at": "2026-12-05T12:01:45+05:30"
+  },
+  "thompson": {
+    "result": "required 2, actual INSUFFICIENT",
+    "required": 2,
+    "actual": null,
+    "actual_lower_bound": null,
+    "indicators_used": [
+      "IN-05"
+    ],
+    "calculation": "required: IN-05=1 → 2 (sequential / plans); actual: IN-06=INSUFFICIENT, IN-07=INSUFFICIENT, IN-08=INSUFFICIENT → INSUFFICIENT",
+    "inputs": {
+      "IN-05": 1,
+      "IN-06": "INSUFFICIENT",
+      "IN-07": "INSUFFICIENT",
+      "IN-08": "INSUFFICIENT"
+    },
+    "confidence": "Low",
+    "computed_at": "2026-12-05T12:01:45+05:30"
+  },
+  "structure": {
+    "result": "INSUFFICIENT",
+    "average": null,
+    "dimensions": {
+      "centralisation": null,
+      "formalisation": 3,
+      "hierarchy": null,
+      "role_flexibility": null,
+      "digital_proximity": 1
+    },
+    "furthest_dimension": null,
+    "indicators_used": [
+      "IN-11",
+      "IN-09"
+    ],
+    "calculation": "centralisation(IN-10)=INSUFFICIENT, formalisation(IN-11)=3, hierarchy(IN-12)=INSUFFICIENT, role_flexibility(IN-13)=INSUFFICIENT, digital_proximity(IN-09)=1 → 2 scored dimension(s) < 3 → INSUFFICIENT",
+    "inputs": {
+      "IN-09": 2,
+      "IN-10": "INSUFFICIENT",
+      "IN-11": 0,
+      "IN-12": "INSUFFICIENT",
+      "IN-13": "INSUFFICIENT"
+    },
+    "dimension_map": {
+      "centralisation": "IN-10",
+      "formalisation": "IN-11",
+      "hierarchy": "IN-12",
+      "role_flexibility": "IN-13",
+      "digital_proximity": "IN-09"
+    },
+    "confidence": "Insufficient",
+    "computed_at": "2026-12-05T12:01:45+05:30"
+  },
+  "ambidexterity": {
+    "result": "INSUFFICIENT",
+    "indicators_used": [
+      "IN-14",
+      "IN-15",
+      "IN-22"
+    ],
+    "calculation": "Structural (IN-14=2 and IN-15≥1): IN-14=1, IN-15=2 → false; Integrated (IN-14≤1 and IN-16=2): IN-16=INSUFFICIENT → unknown → class undecided because of missing evidence → INSUFFICIENT",
+    "inputs": {
+      "IN-14": 1,
+      "IN-15": 2,
+      "IN-16": "INSUFFICIENT",
+      "IN-22": 1
+    },
+    "confidence": "Insufficient",
+    "computed_at": "2026-12-05T12:01:45+05:30"
+  },
+  "kotter": {
+    "result": "refreeze",
+    "stages": {
+      "S1": null,
+      "S2": 1,
+      "S3": 2,
+      "S4": 2,
+      "S5": null,
+      "S6": 2,
+      "S7": null,
+      "S8": 1
+    },
+    "phase_averages": {
+      "unfreeze": 1.7,
+      "change": 2.0,
+      "refreeze": 1.0
+    },
+    "missing": [],
+    "not_evidenced": [
+      "S1",
+      "S5",
+      "S7"
+    ],
+    "avg_S1_S3": 1.5,
+    "avg_S6_S8": 1.5,
+    "calculation": "unfreeze: S1=INSUFFICIENT, S2=1, S3=2, S4=2 → avg 1.7; change: S5=INSUFFICIENT, S6=2, S7=INSUFFICIENT → avg 2.0; refreeze: S8=1 → avg 1.0 → current phase = refreeze",
+    "stage_map": {
+      "S1": "IN-17",
+      "S2": "IN-18",
+      "S3": "IN-19",
+      "S4": "IN-20",
+      "S5": null,
+      "S6": "IN-21",
+      "S7": null,
+      "S8": "IN-22"
+    },
+    "indicators_used": [
+      "IN-18",
+      "IN-19",
+      "IN-20",
+      "IN-21",
+      "IN-22"
+    ],
+    "inputs": {
+      "IN-17": "INSUFFICIENT",
+      "IN-18": 1,
+      "IN-19": 2,
+      "IN-20": 2,
+      "IN-21": 2,
+      "IN-22": 1
+    },
+    "confidence": "Low",
+    "computed_at": "2026-12-05T12:01:45+05:30"
+  },
+  "lewin": {
+    "result": "Low",
+    "drivers_total": 2,
+    "restraints_total": 6,
+    "net": -4,
+    "calculation": "drivers [EV-020(IN-23)=2] = 2; restraints [EV-021(IN-24)=2 + EV-022(IN-25)=2 + EV-023(IN-25)=2] = 6; drivers 2 − restraints 6 = -4 → Low",
+    "forces": [
+      {
+        "card_id": "EV-020",
+        "indicator_id": "IN-23",
+        "side": "driver",
+        "anchor": "mid",
+        "tier": 1,
+        "has_number": false,
+        "strength": 2,
+        "quote": "Key risk factors include capital-fueled expansions by quick commerce rivals and the entry of new players."
+      },
+      {
+        "card_id": "EV-021",
+        "indicator_id": "IN-24",
+        "side": "restraint",
+        "anchor": "high",
+        "tier": 1,
+        "has_number": false,
+        "strength": 2,
+        "quote": "Labor volatility, underscored by nationwide or regional gig worker strikes orchestrated by platform unions over social security structures, presents an immediate threat to last-mile fulfillment continuity and order volumes."
+      },
+      {
+        "card_id": "EV-022",
+        "indicator_id": "IN-25",
+        "side": "restraint",
+        "anchor": "mid",
+        "tier": 1,
+        "has_number": true,
+        "strength": 2,
+        "quote": "Table: Turnover rate for permanent employees and workers → Permanent Employees / FY 2025-26 Total = 54.02%"
+      },
+      {
+        "card_id": "EV-023",
+        "indicator_id": "IN-25",
+        "side": "restraint",
+        "anchor": "mid",
+        "tier": 1,
+        "has_number": true,
+        "strength": 2,
+        "quote": "Table: Details of training given to employees and workers → Total / On skill upgradation % (C/A) = 98.04%"
+      }
+    ],
+    "largest_restraint": {
+      "card_id": "EV-021",
+      "indicator_id": "IN-24",
+      "side": "restraint",
+      "anchor": "high",
+      "tier": 1,
+      "has_number": false,
+      "strength": 2,
+      "quote": "Labor volatility, underscored by nationwide or regional gig worker strikes orchestrated by platform unions over social security structures, presents an immediate threat to last-mile fulfillment continuity and order volumes."
+    },
+    "indicators_used": [
+      "IN-23",
+      "IN-24",
+      "IN-25"
+    ],
+    "inputs": {
+      "IN-23": 1,
+      "IN-24": 2,
+      "IN-25": 1,
+      "IN-26": "INSUFFICIENT"
+    },
+    "confidence": "Low",
+    "computed_at": "2026-12-05T12:01:45+05:30"
+  }
+}

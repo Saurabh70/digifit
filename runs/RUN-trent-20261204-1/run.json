@@ -1,0 +1,78 @@
+{
+  "run_id": "RUN-trent-20261204-1",
+  "company": "Trent Limited",
+  "sector": "retail",
+  "size": "large",
+  "ownership": "private",
+  "domain": "trentlimited.com",
+  "synthetic": false,
+  "status": "REPORT_READY",
+  "context_modifiers": {
+    "sector": "retail",
+    "size": "large",
+    "ownership": "private"
+  },
+  "created_at": "2026-12-04T22:41:59+05:30",
+  "updated_at": "2026-12-04T22:58:46+05:30",
+  "history": [
+    {
+      "from": null,
+      "to": "CREATED",
+      "by": "new_run.py",
+      "at": "2026-12-04T22:41:59+05:30",
+      "reason": ""
+    },
+    {
+      "from": "CREATED",
+      "to": "SOURCING",
+      "by": "log_source.py",
+      "at": "2026-12-04T22:44:40+05:30",
+      "reason": ""
+    },
+    {
+      "from": "SOURCING",
+      "to": "CP1_PENDING",
+      "by": "apply_review.py --make-cp1",
+      "at": "2026-12-04T22:44:41+05:30",
+      "reason": ""
+    },
+    {
+      "from": "CP1_PENDING",
+      "to": "EXTRACTING",
+      "by": "apply_review.py --cp1",
+      "at": "2026-12-04T22:45:11+05:30",
+      "reason": "reviewer Consultant (chat approval)"
+    },
+    {
+      "from": "EXTRACTING",
+      "to": "CP2_PENDING",
+      "by": "apply_review.py --make-cp2",
+      "at": "2026-12-04T22:47:38+05:30",
+      "reason": ""
+    },
+    {
+      "from": "CP2_PENDING",
+      "to": "SCORING",
+      "by": "apply_review.py --cp2",
+      "at": "2026-12-04T22:48:15+05:30",
+      "reason": "reviewer Consultant (chat approval)"
+    },
+    {
+      "from": "SCORING",
+      "to": "DIAGNOSING",
+      "by": "diagnose.py",
+      "at": "2026-12-04T22:48:24+05:30",
+      "reason": ""
+    },
+    {
+      "from": "DIAGNOSING",
+      "to": "REPORT_READY",
+      "by": "build_dashboard.py",
+      "at": "2026-12-04T22:48:35+05:30",
+      "reason": ""
+    }
+  ],
+  "extra_domains": [
+    "trent-tata.com"
+  ]
+}

@@ -1,0 +1,28 @@
+# Free OpenRouter model used ONLY for the background company brief (scripts/company_brief.py): a short, plain-English
+# read about the company and its digital transformation, shown on the start page while a run is in progress.
+# It is NOT evidence: no script reads company_brief.json for scoring, and every extraction and option explanation is
+# still done by Claude in the Claude Code session.
+provider: openrouter
+base_url: https://openrouter.ai/api/v1          # the ONLY host llm_client.py will contact
+allowed_host: openrouter.ai
+# "auto-free" = pick the first free text model (id ends in ":free") whose id contains one of `prefer`; the next two
+# are sent as fallbacks so an overloaded model does not stall the brief. Or put an exact model id here.
+model: auto-free
+# (checked 2026-12-05 against openrouter.ai/api/v1/models: 12 free models; the list changes, so the first match wins)
+prefer:
+  - google/gemma-4-31b-it:free
+  - nvidia/nemotron-3-ultra-550b-a55b:free
+  - nvidia/nemotron-3.5-super-vl:free
+  - google/gemma-4-26b-a4b-it:free
+  - meta-llama/llama-3.3-70b-instruct
+  - deepseek/deepseek-chat
+  - qwen/qwen3
+temperature: 0.4
+max_output_tokens: 4000
+timeout_s: 120
+retries: 4
+backoff_s: [10, 30, 60, 120]
+min_seconds_between_calls: 4
+brief:
+  max_source_chars: 14000      # page text from the run's own documents, when it has some ("from your documents" brief)
+  pages: 8                     # best pages by digital keywords across the run's documents

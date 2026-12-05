@@ -1,0 +1,9 @@
+{
+  "state": "running",
+  "total_pairs": 48,
+  "done_pairs": 18,
+  "message": "asking google/gemma-4-31b-it:free about SRC-004 × IN-21 (6 pages)",
+  "error": null,
+  "updated_at": "2026-12-05T13:51:36+05:30",
+  "calls_total": 6
+}

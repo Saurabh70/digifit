@@ -1,0 +1,13 @@
+# secrets and local environment
+.env
+.env.*
+.venv/
+__pycache__/
+.pytest_cache/
+.DS_Store
+.claude/settings.local.json
+
+# not published (user's choice, 2026-12-05)
+spec/
+runs/*/sources/**/*.pdf
+runs/*/inbox/

@@ -1,0 +1,360 @@
+$ /Users/saurabhkumar/Desktop/DWO Tool/.venv/bin/python new_run.py --company Company X (synthetic) --sector banking --size large --ownership private --domain company-x.example --synthetic --runs-dir /Users/saurabhkumar/Desktop/DWO Tool/runs --run-id RUN-companyx-synthetic
+Created RUN-companyx-synthetic at /Users/saurabhkumar/Desktop/DWO Tool/runs/RUN-companyx-synthetic (status CREATED)
+
+$ /Users/saurabhkumar/Desktop/DWO Tool/.venv/bin/python log_source.py --run /Users/saurabhkumar/Desktop/DWO Tool/runs/RUN-companyx-synthetic --file /Users/saurabhkumar/Desktop/DWO Tool/fixtures/company_x_synthetic/pdfs/company_x_annual_report_fy26.pdf --title Company X Bank — Annual Report FY2025-26 (SYNTHETIC) --doc-type annual_report --fy FY2025-26 --url synthetic://company-x/company_x_annual_report_fy26.pdf --note SYNTHETIC fixture
+SRC-001 Company X Bank — Annual Report FY2025-26 (SYNTHETIC) | annual_report tier 1 | FY2025-26 | 4 pages | sha256 32ea88a558fc…
+
+$ /Users/saurabhkumar/Desktop/DWO Tool/.venv/bin/python log_source.py --run /Users/saurabhkumar/Desktop/DWO Tool/runs/RUN-companyx-synthetic --file /Users/saurabhkumar/Desktop/DWO Tool/fixtures/company_x_synthetic/pdfs/company_x_governance_report_fy26.pdf --title Company X Bank — Corporate Governance Report FY2025-26 (SYNTHETIC) --doc-type governance_report --fy FY2025-26 --url synthetic://company-x/company_x_governance_report_fy26.pdf --note SYNTHETIC fixture
+SRC-002 Company X Bank — Corporate Governance Report FY2025-26 (SYNTHETIC) | governance_report tier 1 | FY2025-26 | 2 pages | sha256 6619a34908a9…
+
+$ /Users/saurabhkumar/Desktop/DWO Tool/.venv/bin/python log_source.py --run /Users/saurabhkumar/Desktop/DWO Tool/runs/RUN-companyx-synthetic --file /Users/saurabhkumar/Desktop/DWO Tool/fixtures/company_x_synthetic/pdfs/company_x_brsr_fy26.pdf --title Company X Bank — BRSR FY2025-26 (SYNTHETIC) --doc-type brsr --fy FY2025-26 --url synthetic://company-x/company_x_brsr_fy26.pdf --note SYNTHETIC fixture
+SRC-003 Company X Bank — BRSR FY2025-26 (SYNTHETIC) | brsr tier 1 | FY2025-26 | 2 pages | sha256 ab1a03de8f31…
+
+$ /Users/saurabhkumar/Desktop/DWO Tool/.venv/bin/python log_source.py --run /Users/saurabhkumar/Desktop/DWO Tool/runs/RUN-companyx-synthetic --missing earnings_call --note not part of the synthetic main pack
+SRC-004 MISSING earnings_call (tier 2): not part of the synthetic main pack
+
+$ /Users/saurabhkumar/Desktop/DWO Tool/.venv/bin/python log_source.py --run /Users/saurabhkumar/Desktop/DWO Tool/runs/RUN-companyx-synthetic --missing investor_deck --note not part of the synthetic main pack
+SRC-005 MISSING investor_deck (tier 2): not part of the synthetic main pack
+
+$ /Users/saurabhkumar/Desktop/DWO Tool/.venv/bin/python extract_pages.py --run /Users/saurabhkumar/Desktop/DWO Tool/runs/RUN-companyx-synthetic --all
+SRC-001: 4 pages, 2,723 chars, 0 image-only page(s)
+SRC-002: 2 pages, 886 chars, 0 image-only page(s)
+SRC-003: 2 pages, 536 chars, 0 image-only page(s)
+
+$ /Users/saurabhkumar/Desktop/DWO Tool/.venv/bin/python apply_review.py --run /Users/saurabhkumar/Desktop/DWO Tool/runs/RUN-companyx-synthetic --make-cp1
+Wrote /Users/saurabhkumar/Desktop/DWO Tool/runs/RUN-companyx-synthetic/cp1_review.csv — status CP1_PENDING. Waiting for the consultant.
+  SRC-001  T1  FY2025-26     4p  PRESENT  Company X Bank — Annual Report FY2025-26 (SYNTHETIC)
+  SRC-002  T1  FY2025-26     2p  PRESENT  Company X Bank — Corporate Governance Report FY2025-26 (SYNTHETIC)
+  SRC-003  T1  FY2025-26     2p  PRESENT  Company X Bank — BRSR FY2025-26 (SYNTHETIC)
+  SRC-004  T2  -             0p  MISSING  MISSING — earnings_call
+  SRC-005  T2  -             0p  MISSING  MISSING — investor_deck
+
+$ /Users/saurabhkumar/Desktop/DWO Tool/.venv/bin/python apply_review.py --run /Users/saurabhkumar/Desktop/DWO Tool/runs/RUN-companyx-synthetic --cp1 --reviewer fixture: review_decisions.csv --decide SRC-001=approve:synthetic fixture source SRC-002=approve:synthetic fixture source SRC-003=approve:synthetic fixture source
+CP1 applied by fixture: review_decisions.csv: SRC-001=approved, SRC-002=approved, SRC-003=approved — status EXTRACTING
+
+$ /Users/saurabhkumar/Desktop/DWO Tool/.venv/bin/python find_pages.py /Users/saurabhkumar/Desktop/DWO Tool/runs/RUN-companyx-synthetic SRC-001 IN-17
+IN-17 in SRC-001: top 4 page(s) — read only these
+  1. p1    4 keyword(s), 8 hit(s) [digital×5, Dear Shareholders×1, must×1, no longer optional×1]
+      …pany X Bank - Annual Report FY2025-26 SYNTHETIC document for testing DigiFit. Letter from the Chair Dear shareholders, this has been a year of steady growth for Company X Bank. Digital is no longer op…
+  2. p2    2 keyword(s), 15 hit(s) [digital×12, technology×3]
+      …SYNTHETIC - illustration only. Company X is not a real company. Management discussion: how digital is organised Mr. K. Menon, Chief Technology Officer, is the executive responsible for the Bank's digi…
+  3. p3    2 keyword(s), 6 hit(s) [digital×5, technology×1]
+      …ration only. Company X is not a real company. Management discussion: operations and performance The digital lending journey brings together the credit, risk, technology, product and operations functio…
+  4. p4    1 keyword(s), 1 hit(s) [digital×1]
+      … of key managerial personnel The variable pay of the Managing Director includes a scorecard item on digital adoption. Fixed pay is set by the Nomination and Remuneration Committee in line with the Boa…
+pages read so far: 4 of 8 total
+
+$ /Users/saurabhkumar/Desktop/DWO Tool/.venv/bin/python find_pages.py /Users/saurabhkumar/Desktop/DWO Tool/runs/RUN-companyx-synthetic SRC-001 IN-03
+IN-03 in SRC-001: top 4 page(s) — read only these
+  1. p1    4 keyword(s), 9 hit(s) [digital×5, growth×2, efficiency×1, automation×1]
+      …cument for testing DigiFit. Letter from the Chair Dear shareholders, this has been a year of steady growth for Company X Bank. Digital is no longer optional for Company X: we must rebuild how we serve…
+  2. p2    1 keyword(s), 12 hit(s) [digital×12]
+      …SYNTHETIC - illustration only. Company X is not a real company. Management discussion: how digital is organised Mr. K. Menon, Chief Technology Officer, is the executive responsible for the Bank's digi…
+  3. p3    1 keyword(s), 5 hit(s) [digital×5]
+      …ration only. Company X is not a real company. Management discussion: operations and performance The digital lending journey brings together the credit, risk, technology, product and operations functio…
+  4. p4    1 keyword(s), 1 hit(s) [digital×1]
+      … of key managerial personnel The variable pay of the Managing Director includes a scorecard item on digital adoption. Fixed pay is set by the Nomination and Remuneration Committee in line with the Boa…
+pages read so far: 4 of 8 total
+
+$ /Users/saurabhkumar/Desktop/DWO Tool/.venv/bin/python find_pages.py /Users/saurabhkumar/Desktop/DWO Tool/runs/RUN-companyx-synthetic SRC-001 IN-01
+IN-01 in SRC-001: top 2 page(s) — read only these
+  1. p1    1 keyword(s), 1 hit(s) [digital channel×1]
+      …l lending, and lower cost to serve through automation. We aim to source 30% of retail loans through digital channels by FY2028. Competition from fintech lenders, the shift of customers to mobile banki…
+  2. p3    1 keyword(s), 1 hit(s) [digital channel×1]
+      …in the coming year. Branch and digital teams will be measured on common customer-acquisition goals. Digital channels sourced 18% of retail loans in FY2025-26, up from 12% in FY2024-25 and 7% in FY2023…
+pages read so far: 4 of 8 total
+
+$ /Users/saurabhkumar/Desktop/DWO Tool/.venv/bin/python find_pages.py /Users/saurabhkumar/Desktop/DWO Tool/runs/RUN-companyx-synthetic SRC-001 IN-23
+IN-23 in SRC-001: top 1 page(s) — read only these
+  1. p1    3 keyword(s), 4 hit(s) [fintech×2, competition×1, UPI×1]
+      …is no longer optional for Company X: we must rebuild how we serve customers or we will lose them to fintech competitors. Our digital agenda is about growth as much as efficiency: new customers through…
+pages read so far: 4 of 8 total
+
+$ /Users/saurabhkumar/Desktop/DWO Tool/.venv/bin/python find_pages.py /Users/saurabhkumar/Desktop/DWO Tool/runs/RUN-companyx-synthetic SRC-001 IN-04
+IN-04 in SRC-001: top 1 page(s) — read only these
+  1. p2    3 keyword(s), 4 hit(s) [Chief Technology Officer×2, technology budget×1, digital budget×1]
+      …nly. Company X is not a real company. Management discussion: how digital is organised Mr. K. Menon, Chief Technology Officer, is the executive responsible for the Bank's digital agenda and its digital…
+pages read so far: 4 of 8 total
+
+$ /Users/saurabhkumar/Desktop/DWO Tool/.venv/bin/python find_pages.py /Users/saurabhkumar/Desktop/DWO Tool/runs/RUN-companyx-synthetic SRC-001 IN-14
+IN-14 in SRC-001: top 1 page(s) — read only these
+  1. p2    1 keyword(s), 3 hit(s) [Digital Banking Unit×3]
+      …sponsible for the Bank's digital agenda and its digital budget. Digital products are developed by a Digital Banking Unit set up within the Retail Banking division in 2024. The Head of the Digital Bank…
+pages read so far: 4 of 8 total
+
+$ /Users/saurabhkumar/Desktop/DWO Tool/.venv/bin/python find_pages.py /Users/saurabhkumar/Desktop/DWO Tool/runs/RUN-companyx-synthetic SRC-001 IN-09
+IN-09 in SRC-001: top 1 page(s) — read only these
+  1. p2    2 keyword(s), 3 hit(s) [Chief Technology Officer×2, reports to×1]
+      …nly. Company X is not a real company. Management discussion: how digital is organised Mr. K. Menon, Chief Technology Officer, is the executive responsible for the Bank's digital agenda and its digital…
+pages read so far: 4 of 8 total
+
+$ /Users/saurabhkumar/Desktop/DWO Tool/.venv/bin/python find_pages.py /Users/saurabhkumar/Desktop/DWO Tool/runs/RUN-companyx-synthetic SRC-001 IN-15
+IN-15 in SRC-001: top 1 page(s) — read only these
+  1. p2    1 keyword(s), 2 hit(s) [budget×2]
+      …hief Technology Officer, is the executive responsible for the Bank's digital agenda and its digital budget. Digital products are developed by a Digital Banking Unit set up within the Retail Banking di…
+pages read so far: 4 of 8 total
+
+$ /Users/saurabhkumar/Desktop/DWO Tool/.venv/bin/python find_pages.py /Users/saurabhkumar/Desktop/DWO Tool/runs/RUN-companyx-synthetic SRC-001 IN-16
+IN-16 in SRC-001: top 1 page(s) — read only these
+  1. p2    1 keyword(s), 1 hit(s) [works with×1]
+      …tives is part of the technology budget, which the Board reviews each year. The Digital Banking Unit works with branch and credit teams through regular informal reviews. In FY2025-26 the Bank launched …
+pages read so far: 4 of 8 total
+
+$ /Users/saurabhkumar/Desktop/DWO Tool/.venv/bin/python find_pages.py /Users/saurabhkumar/Desktop/DWO Tool/runs/RUN-companyx-synthetic SRC-001 IN-02
+IN-02 in SRC-001: top 1 page(s) — read only these
+  1. p2    5 keyword(s), 5 hit(s) [launched×1, mobile app×1, app×1, digital product×1, developed×1]
+      …hnology Officer, is the executive responsible for the Bank's digital agenda and its digital budget. Digital products are developed by a Digital Banking Unit set up within the Retail Banking division i…
+pages read so far: 4 of 8 total
+
+$ /Users/saurabhkumar/Desktop/DWO Tool/.venv/bin/python find_pages.py /Users/saurabhkumar/Desktop/DWO Tool/runs/RUN-companyx-synthetic SRC-001 IN-07
+IN-07 in SRC-001: top 1 page(s) — read only these
+  1. p2    1 keyword(s), 1 hit(s) [steering committee×1]
+      …-26 the Bank launched its digital personal loan platform. Digital initiatives are reviewed by an IT Steering Committee that meets as required. Our Vision: a digital-first bank, measured by our share o…
+pages read so far: 4 of 8 total
+
+$ /Users/saurabhkumar/Desktop/DWO Tool/.venv/bin/python find_pages.py /Users/saurabhkumar/Desktop/DWO Tool/runs/RUN-companyx-synthetic SRC-001 IN-19
+IN-19 in SRC-001: top 2 page(s) — read only these
+  1. p2    1 keyword(s), 1 hit(s) [vision×1]
+      … platform. Digital initiatives are reviewed by an IT Steering Committee that meets as required. Our Vision: a digital-first bank, measured by our share of digital sourcing and the ratings of our mobil…
+  2. p3    1 keyword(s), 1 hit(s) [goal×1]
+      …ending in the coming year. Branch and digital teams will be measured on common customer-acquisition goals. Digital channels sourced 18% of retail loans in FY2025-26, up from 12% in FY2024-25 and 7% in…
+pages read so far: 4 of 8 total
+
+$ /Users/saurabhkumar/Desktop/DWO Tool/.venv/bin/python find_pages.py /Users/saurabhkumar/Desktop/DWO Tool/runs/RUN-companyx-synthetic SRC-001 IN-05
+IN-05 in SRC-001: top 2 page(s) — read only these
+  1. p3    6 keyword(s), 7 hit(s) [operations×2, cross-functional×1, functions×1, brings together×1, journey×1, credit×1]
+      …SYNTHETIC - illustration only. Company X is not a real company. Management discussion: operations and performance The digital lending journey brings together the credit, risk, technology, product and …
+  2. p2    1 keyword(s), 1 hit(s) [credit×1]
+      …echnology budget, which the Board reviews each year. The Digital Banking Unit works with branch and credit teams through regular informal reviews. In FY2025-26 the Bank launched its digital personal l…
+pages read so far: 4 of 8 total
+
+$ /Users/saurabhkumar/Desktop/DWO Tool/.venv/bin/python find_pages.py /Users/saurabhkumar/Desktop/DWO Tool/runs/RUN-companyx-synthetic SRC-001 IN-06
+IN-06 in SRC-001: top 1 page(s) — read only these
+  1. p3    1 keyword(s), 1 hit(s) [cross-functional team×1]
+      …h each function handing work back and forth through the loan lifecycle. The Bank plans to introduce cross-functional teams for digital lending in the coming year. Branch and digital teams will be meas…
+pages read so far: 4 of 8 total
+
+$ /Users/saurabhkumar/Desktop/DWO Tool/.venv/bin/python find_pages.py /Users/saurabhkumar/Desktop/DWO Tool/runs/RUN-companyx-synthetic SRC-001 IN-08
+IN-08 in SRC-001: top 2 page(s) — read only these
+  1. p3    1 keyword(s), 1 hit(s) [measured on×1]
+      …uce cross-functional teams for digital lending in the coming year. Branch and digital teams will be measured on common customer-acquisition goals. Digital channels sourced 18% of retail loans in FY202…
+  2. p4    1 keyword(s), 1 hit(s) [scorecard×1]
+      …pany. Remuneration of key managerial personnel The variable pay of the Managing Director includes a scorecard item on digital adoption. Fixed pay is set by the Nomination and Remuneration Committee in…
+pages read so far: 4 of 8 total
+
+$ /Users/saurabhkumar/Desktop/DWO Tool/.venv/bin/python find_pages.py /Users/saurabhkumar/Desktop/DWO Tool/runs/RUN-companyx-synthetic SRC-001 IN-21
+IN-21 in SRC-001: top 2 page(s) — read only these
+  1. p1    1 keyword(s), 1 hit(s) [digital channels×1]
+      …l lending, and lower cost to serve through automation. We aim to source 30% of retail loans through digital channels by FY2028. Competition from fintech lenders, the shift of customers to mobile banki…
+  2. p3    1 keyword(s), 1 hit(s) [digital channels×1]
+      …in the coming year. Branch and digital teams will be measured on common customer-acquisition goals. Digital channels sourced 18% of retail loans in FY2025-26, up from 12% in FY2024-25 and 7% in FY2023…
+pages read so far: 4 of 8 total
+
+$ /Users/saurabhkumar/Desktop/DWO Tool/.venv/bin/python find_pages.py /Users/saurabhkumar/Desktop/DWO Tool/runs/RUN-companyx-synthetic SRC-001 IN-26
+IN-26 in SRC-001: top 1 page(s) — read only these
+  1. p3    3 keyword(s), 3 hit(s) [core banking×1, migration×1, constraint×1]
+      …ourced 18% of retail loans in FY2025-26, up from 12% in FY2024-25 and 7% in FY2023-24. Parts of the core banking system date from 2009, and their migration remains a constraint on the speed of new dig…
+pages read so far: 4 of 8 total
+
+$ /Users/saurabhkumar/Desktop/DWO Tool/.venv/bin/python find_pages.py /Users/saurabhkumar/Desktop/DWO Tool/runs/RUN-companyx-synthetic SRC-001 IN-22
+IN-22 in SRC-001: top 1 page(s) — read only these
+  1. p4    5 keyword(s), 6 hit(s) [remuneration×2, variable pay×1, Key Managerial Personnel×1, scorecard×1, Nomination and Remuneration×1]
+      …SYNTHETIC - illustration only. Company X is not a real company. Remuneration of key managerial personnel The variable pay of the Managing Director includes a scorecard item on digital adoption. Fixed …
+pages read so far: 4 of 8 total
+
+$ /Users/saurabhkumar/Desktop/DWO Tool/.venv/bin/python find_pages.py /Users/saurabhkumar/Desktop/DWO Tool/runs/RUN-companyx-synthetic SRC-002 IN-10
+IN-10 in SRC-002: top 1 page(s) — read only these
+  1. p1    2 keyword(s), 2 hit(s) [delegation×1, delegated×1]
+      … Corporate Governance Report FY2025-26 SYNTHETIC document for testing DigiFit. Board committees and delegation Business heads may approve products within limits delegated by the Board; larger decision…
+pages read so far: 5 of 8 total
+
+$ /Users/saurabhkumar/Desktop/DWO Tool/.venv/bin/python find_pages.py /Users/saurabhkumar/Desktop/DWO Tool/runs/RUN-companyx-synthetic SRC-002 IN-11
+IN-11 in SRC-002: top 1 page(s) — read only these
+  1. p1    5 keyword(s), 5 hit(s) [policy×1, policies×1, procedure×1, standard operating procedure×1, compliance×1]
+      …decisions remain with the Managing Director. All business activities are governed by Board-approved policies, standard operating procedures and a compliance manual. The Board constituted an IT Strateg…
+pages read so far: 5 of 8 total
+
+$ /Users/saurabhkumar/Desktop/DWO Tool/.venv/bin/python find_pages.py /Users/saurabhkumar/Desktop/DWO Tool/runs/RUN-companyx-synthetic SRC-002 IN-18
+IN-18 in SRC-002: top 2 page(s) — read only these
+  1. p1    4 keyword(s), 4 hit(s) [Board Committee×1, IT Strategy Committee×1, Executive Committee×1, Chief Technology Officer×1]
+      …any. Company X Bank - Corporate Governance Report FY2025-26 SYNTHETIC document for testing DigiFit. Board committees and delegation Business heads may approve products within limits delegated by the B…
+  2. p2    1 keyword(s), 2 hit(s) [Chief Technology Officer×2]
+      …management Digital product teams report to the Head of the Digital Banking Unit, who reports to the Chief Technology Officer, who reports to the Managing Director. The Chief Technology Officer is the …
+pages read so far: 6 of 8 total
+
+$ /Users/saurabhkumar/Desktop/DWO Tool/.venv/bin/python find_pages.py /Users/saurabhkumar/Desktop/DWO Tool/runs/RUN-companyx-synthetic SRC-002 IN-12
+IN-12 in SRC-002: top 1 page(s) — read only these
+  1. p2    3 keyword(s), 4 hit(s) [reports to×2, head of×1, senior management×1]
+      …SYNTHETIC - illustration only. Company X is not a real company. Senior management Digital product teams report to the Head of the Digital Banking Unit, who reports to the Chief Technology Officer, who…
+pages read so far: 6 of 8 total
+
+$ /Users/saurabhkumar/Desktop/DWO Tool/.venv/bin/python find_pages.py /Users/saurabhkumar/Desktop/DWO Tool/runs/RUN-companyx-synthetic SRC-002 IN-04
+IN-04 in SRC-002: top 2 page(s) — read only these
+  1. p2    1 keyword(s), 2 hit(s) [Chief Technology Officer×2]
+      …management Digital product teams report to the Head of the Digital Banking Unit, who reports to the Chief Technology Officer, who reports to the Managing Director. The Chief Technology Officer is the …
+  2. p1    1 keyword(s), 1 hit(s) [Chief Technology Officer×1]
+      …ing procedures and a compliance manual. The Board constituted an IT Strategy Committee in 2023. The Chief Technology Officer is not a member of the Executive Committee. …
+pages read so far: 6 of 8 total
+
+$ /Users/saurabhkumar/Desktop/DWO Tool/.venv/bin/python find_pages.py /Users/saurabhkumar/Desktop/DWO Tool/runs/RUN-companyx-synthetic SRC-003 IN-25
+IN-25 in SRC-003: top 2 page(s) — read only these
+  1. p1    4 keyword(s), 5 hit(s) [permanent employees×2, turnover rate×1, training×1, skill upgradation×1]
+      … Sustainability Report FY2025-26 SYNTHETIC document for testing DigiFit. Section A: employees Total permanent employees at the end of FY2025-26: 14,200. Turnover rate for permanent employees was 38.5%…
+  2. p2    1 keyword(s), 1 hit(s) [permanent employees×1]
+      …. Company X is not a real company. Section C: principle 3 The Bank provides health insurance to all permanent employees and their families. …
+pages read so far: 8 of 8 total
+
+$ /Users/saurabhkumar/Desktop/DWO Tool/.venv/bin/python find_pages.py /Users/saurabhkumar/Desktop/DWO Tool/runs/RUN-companyx-synthetic SRC-001 IN-24
+0 keyword hits for IN-24 in SRC-001 → not_found recorded (not_found); no pages read
+
+$ /Users/saurabhkumar/Desktop/DWO Tool/.venv/bin/python find_pages.py /Users/saurabhkumar/Desktop/DWO Tool/runs/RUN-companyx-synthetic SRC-003 IN-24
+0 keyword hits for IN-24 in SRC-003 → not_found recorded (not_found); no pages read
+
+$ /Users/saurabhkumar/Desktop/DWO Tool/.venv/bin/python add_card.py --run /Users/saurabhkumar/Desktop/DWO Tool/runs/RUN-companyx-synthetic --batch /Users/saurabhkumar/Desktop/DWO Tool/runs/RUN-companyx-synthetic/fixture_batch.json --log --step fixture --model none — hand-written fixture
+EV-001 IN-17 SRC-001 p1 high/COMPANY_CLAIM: VERIFIED (exact, 100.0)
+EV-002 IN-03 SRC-001 p1 mid/COMPANY_CLAIM: VERIFIED (exact, 100.0)
+EV-003 IN-01 SRC-001 p1 high/COMPANY_CLAIM: VERIFIED (exact, 100.0)
+EV-004 IN-23 SRC-001 p1 high/COMPANY_CLAIM: VERIFIED (exact, 100.0)
+EV-005 IN-23 SRC-001 p1 high/FACT: VERIFIED (exact, 100.0)
+EV-006 IN-04 SRC-001 p2 high/FACT: VERIFIED (exact, 100.0)
+EV-007 IN-14 SRC-001 p2 mid/FACT: VERIFIED (exact, 100.0)
+EV-008 IN-09 SRC-001 p2 mid/FACT: VERIFIED (exact, 100.0)
+EV-009 IN-15 SRC-001 p2 mid/FACT: VERIFIED (exact, 100.0)
+EV-010 IN-16 SRC-001 p2 mid/COMPANY_CLAIM: VERIFIED (exact, 100.0) [off-source doc type]
+EV-011 IN-02 SRC-001 p2 mid/COMPANY_CLAIM: VERIFIED (exact, 100.0) [off-source doc type]
+EV-012 IN-07 SRC-001 p2 mid/FACT: VERIFIED (exact, 100.0)
+EV-013 IN-19 SRC-001 p2 mid/COMPANY_CLAIM: VERIFIED (exact, 100.0) [off-source doc type]
+EV-014 IN-05 SRC-001 p3 high/COMPANY_CLAIM: VERIFIED (exact, 100.0) [off-source doc type]
+EV-015 IN-06 SRC-001 p3 mid/COMPANY_CLAIM: VERIFIED (exact, 100.0) [off-source doc type]
+EV-016 IN-08 SRC-001 p3 mid/COMPANY_CLAIM: VERIFIED (exact, 100.0)
+EV-017 IN-21 SRC-001 p3 high/FACT: VERIFIED (exact, 100.0) [off-source doc type]
+EV-018 IN-26 SRC-001 p3 high/COMPANY_CLAIM: VERIFIED (exact, 100.0)
+EV-019 IN-22 SRC-001 p4 mid/FACT: VERIFIED (exact, 100.0)
+EV-020 IN-10 SRC-002 p1 mid/FACT: VERIFIED (exact, 100.0)
+EV-021 IN-11 SRC-002 p1 low/FACT: VERIFIED (exact, 100.0)
+EV-022 IN-18 SRC-002 p1 mid/FACT: VERIFIED (exact, 100.0)
+EV-023 IN-12 SRC-002 p2 mid/FACT: VERIFIED (exact, 100.0) [off-source doc type]
+EV-024 IN-04 SRC-002 p2 high/FACT: VERIFIED (page_corrected, 100.0) page corrected from 1 [off-source doc type]
+EV-025 IN-25 SRC-003 p1 high/FACT: VERIFIED (exact, 100.0)
+EV-026 IN-06 SRC-001 p3 high/FACT: REJECTED (rejected, 62.03) — not found on page 3 ±1 (best page 3: partial_ratio 62.03 < 95) [off-source doc type]
+EV-027 IN-03 SRC-001 p1 high/COMPANY_CLAIM: VERIFIED (exact, 100.0)
+DUPLICATE: IN-24 SRC-001 — not_found already recorded
+DUPLICATE: IN-24 SRC-003 — not_found already recorded
+summary: {'added': 27, 'duplicate': 2}
+
+$ /Users/saurabhkumar/Desktop/DWO Tool/.venv/bin/python apply_review.py --run /Users/saurabhkumar/Desktop/DWO Tool/runs/RUN-companyx-synthetic --make-cp2
+Wrote /Users/saurabhkumar/Desktop/DWO Tool/runs/RUN-companyx-synthetic/cp2_review.csv — 26 verified card(s) to review, 1 rejected by the quote check. Status CP2_PENDING.
+
+$ /Users/saurabhkumar/Desktop/DWO Tool/.venv/bin/python apply_review.py --run /Users/saurabhkumar/Desktop/DWO Tool/runs/RUN-companyx-synthetic --cp2 --reviewer fixture: review_decisions.csv --decide EV-001=accept: EV-002=accept: EV-003=accept: EV-004=accept: EV-005=accept: EV-006=accept: EV-007=accept: EV-008=accept: EV-009=accept: EV-010=accept: EV-011=retag:tag=FACT:A platform launch is a verifiable, disclosed event EV-012=accept: EV-013=accept: EV-014=accept: EV-015=accept: EV-016=accept: EV-017=accept: EV-018=accept: EV-019=accept: EV-020=accept: EV-021=accept: EV-022=accept: EV-023=accept: EV-024=accept: EV-025=accept: EV-027=reject:About overall business growth, not how digital is framed
+CP2 applied by fixture: review_decisions.csv: {'accepted': 24, 'retagged': 1, 'rejected': 1} — status SCORING
+
+$ /Users/saurabhkumar/Desktop/DWO Tool/.venv/bin/python score_miles_snow.py --run /Users/saurabhkumar/Desktop/DWO Tool/runs/RUN-companyx-synthetic
+[Skill 3] Miles and Snow — RUN-companyx-synthetic
+  IN-01 Digital revenue or growth targets            score=2            conf=Low          cards=EV-003
+  IN-02 New digital products or platforms            score=1            conf=Medium       cards=EV-011
+  IN-03 How digital is framed                        score=1            conf=Low          cards=EV-002
+  IN-04 Named digital owner and budget               score=2            conf=High         cards=EV-006,EV-024
+  calculation: IN-01=2 + IN-02=1 + IN-03=1 = 4 → Analyzer (Reactor test: IN-01=2, IN-04=2 → not Reactor)
+  RESULT: Analyzer   confidence: Low
+  indicators used: IN-01, IN-02, IN-03, IN-04
+  required profile: {'centralisation': 'Medium', 'coordination': 'Plans plus cross-functional teams', 'digital_housing': 'Structural ambidexterity', 'structure_target': 'mixed'}
+
+$ /Users/saurabhkumar/Desktop/DWO Tool/.venv/bin/python score_thompson.py --run /Users/saurabhkumar/Desktop/DWO Tool/runs/RUN-companyx-synthetic
+[Skill 4] Thompson — RUN-companyx-synthetic
+  IN-05 Functions per flagship initiative            score=2            conf=Low          cards=EV-014
+  IN-06 Cross-functional teams or squads             score=1            conf=Low          cards=EV-015
+  IN-07 Integrator roles or digital council          score=1            conf=Medium       cards=EV-012
+  IN-08 Shared KPIs across functions                 score=1            conf=Low          cards=EV-016
+  calculation: required: IN-05=2 → 3 (reciprocal / mutual adjustment); actual: IN-06=1, IN-07=1, IN-08=1 → 2 (sequential / plans)
+  RESULT: required 3, actual 2   confidence: Low
+  indicators used: IN-05, IN-06, IN-07, IN-08
+
+$ /Users/saurabhkumar/Desktop/DWO Tool/.venv/bin/python score_structure.py --run /Users/saurabhkumar/Desktop/DWO Tool/runs/RUN-companyx-synthetic
+[Skill 5] Mechanistic/organic — RUN-companyx-synthetic (posture read from miles_snow: Analyzer)
+  IN-09 Digital head's reporting line                score=1            conf=Medium       cards=EV-008
+  IN-10 Delegation of authority                      score=1            conf=Medium       cards=EV-020
+  IN-11 Formalisation language                       score=0            conf=Medium       cards=EV-021
+  IN-12 Layers between digital teams and CEO         score=1            conf=Medium       cards=EV-023
+  IN-13 Product/agile roles in postings              score=INSUFFICIENT conf=Insufficient cards=-
+  calculation: centralisation(IN-10)=2, formalisation(IN-11)=3, hierarchy(IN-12)=2, role_flexibility(IN-13)=INSUFFICIENT, digital_proximity(IN-09)=2 → (2+3+2+2)/4 = 2.3 → mixed; posture target 2; furthest from target: formalisation (3)
+  RESULT: mixed   confidence: Medium
+  indicators used: IN-10, IN-11, IN-12, IN-09
+
+$ /Users/saurabhkumar/Desktop/DWO Tool/.venv/bin/python score_ambidexterity.py --run /Users/saurabhkumar/Desktop/DWO Tool/runs/RUN-companyx-synthetic
+[Skill 6] Ambidexterity — RUN-companyx-synthetic
+  IN-14 Separate digital unit or subsidiary          score=1            conf=Medium       cards=EV-007
+  IN-15 Dedicated digital budget                     score=1            conf=Medium       cards=EV-009
+  IN-16 Links between digital unit and core          score=1            conf=Low          cards=EV-010
+  IN-22 Digital KPIs in KMP remuneration             score=1            conf=Medium       cards=EV-019
+  calculation: Structural (IN-14=2 and IN-15≥1): IN-14=1, IN-15=1 → false; Integrated (IN-14≤1 and IN-16=2): IN-16=1 → false; Contextual (IN-22≥1, default): IN-22=1 → true → Contextual
+  RESULT: Contextual   confidence: Low
+  indicators used: IN-14, IN-15, IN-16, IN-22
+
+$ /Users/saurabhkumar/Desktop/DWO Tool/.venv/bin/python score_kotter.py --run /Users/saurabhkumar/Desktop/DWO Tool/runs/RUN-companyx-synthetic
+[Skill 7] Kotter — RUN-companyx-synthetic
+  IN-17 Urgency in chair/CEO letter                  score=2            conf=Low          cards=EV-001
+  IN-18 Guiding coalition                            score=1            conf=Medium       cards=EV-022
+  IN-19 Vision with measurable targets               score=1            conf=Low          cards=EV-013
+  IN-20 Consistency across four earnings calls       score=INSUFFICIENT conf=Insufficient cards=-
+  IN-21 Reported digital metrics                     score=2            conf=Medium       cards=EV-017
+  IN-22 Digital KPIs in KMP remuneration             score=1            conf=Medium       cards=EV-019
+  missing stages (0): -;  not evidenced (INSUFFICIENT): ['S4', 'S5', 'S7']
+  calculation: unfreeze: S1=2, S2=1, S3=1, S4=INSUFFICIENT → avg 1.3; change: S5=INSUFFICIENT, S6=2, S7=INSUFFICIENT → avg 2.0; refreeze: S8=1 → avg 1.0 → current phase = refreeze
+  RESULT: refreeze   confidence: Low
+  indicators used: IN-17, IN-18, IN-19, IN-21, IN-22
+
+$ /Users/saurabhkumar/Desktop/DWO Tool/.venv/bin/python score_lewin.py --run /Users/saurabhkumar/Desktop/DWO Tool/runs/RUN-companyx-synthetic
+[Skill 8] Lewin — RUN-companyx-synthetic
+  IN-23 Driving forces cited                         score=2            conf=Medium       cards=EV-004,EV-005
+  IN-24 Workforce restraints                         score=INSUFFICIENT conf=Insufficient cards=-
+  IN-25 Skill restraints                             score=2            conf=Medium       cards=EV-025
+  IN-26 Legacy systems as a constraint               score=2            conf=Low          cards=EV-018
+    driver    EV-004 IN-23 anchor=high tier=1 number=False → strength 2
+    driver    EV-005 IN-23 anchor=high tier=1 number=True → strength 3
+    restraint EV-025 IN-25 anchor=high tier=1 number=True → strength 3
+    restraint EV-018 IN-26 anchor=high tier=1 number=True → strength 3
+  calculation: drivers [EV-004(IN-23)=2 + EV-005(IN-23)=3] = 5; restraints [EV-025(IN-25)=3 + EV-018(IN-26)=3] = 6; drivers 5 − restraints 6 = -1 → Moderate
+  RESULT: Moderate   confidence: Low
+  indicators used: IN-23, IN-25, IN-26
+  largest restraint: EV-018 (IN-26, strength 3)
+
+$ /Users/saurabhkumar/Desktop/DWO Tool/.venv/bin/python diagnose.py --run /Users/saurabhkumar/Desktop/DWO Tool/runs/RUN-companyx-synthetic
+[Skill 9] Diagnosis — RUN-companyx-synthetic
+  posture: Analyzer (Low)   readiness: Moderate (Low)
+  R1 Structural misfit                NOT_FIRED      condition not met: posture=Analyzer, centralisation (IN-10)=2, formalisation (IN-11)=3
+  R2 Coordination misfit              FIRED          condition met: required coordination=3, actual coordination=2  severity Medium [base Medium +1 high-turbulence sector (banking) → High ; weakest input confidence Low → capped at Medium]
+  R3 Ambidexterity gap                FIRED          condition met: posture=Analyzer, ambidexterity=Contextual  severity Medium [base Medium +1 high-turbulence sector (banking) → High ; weakest input confidence Low → capped at Medium]
+  R4 Execution stall                  NOT_FIRED      condition not met: avg(S1–S3)=1.3, avg(S6–S8)=1.5
+  R5 Low readiness                    NOT_FIRED      condition not met: Lewin net=-1
+  R6 Technology-only transformation   NOT_FIRED      condition not met: posture=Analyzer, IN-15 Dedicated digital budget=1, IN-02 New digital products or platforms=1, structure class=mixed, IN-06 Cross-functional teams or squads=1, IN-07 Integrator roles or digital council=1
+  R7 Say-do gap                       NOT_FIRED      condition not met: posture_sum=4, mean of scored (IN-06, IN-07, IN-08, IN-21, IN-22)=1.2
+  R8 Tension, not resolved            NOT_FIRED      no indicator has conflicting evidence
+  OVERALL VERDICT: Broad fit  (2 Low/Medium misfit(s) (≤ 2), no High; fired: R2, R3)
+
+$ /Users/saurabhkumar/Desktop/DWO Tool/.venv/bin/python select_options.py --run /Users/saurabhkumar/Desktop/DWO Tool/runs/RUN-companyx-synthetic
+[Skill 9] Options — RUN-companyx-synthetic
+  R2 Coordination misfit (Medium): 2 of 3 options fit
+    OP-04 Cross-functional squads                       fits_when [True] → True
+    OP-06 Digital council                               fits_when [True] → True
+  R3 Ambidexterity gap (Medium): 2 of 3 options fit
+    OP-02 Digital embedded in business units            fits_when [posture == 'Analyzer' and structure in ['organic', 'mixed']] → True
+    OP-03 Contextual ambidexterity through incentives   fits_when [ownership != 'psu'] → True
+
+$ /Users/saurabhkumar/Desktop/DWO Tool/.venv/bin/python trace_check.py --run /Users/saurabhkumar/Desktop/DWO Tool/runs/RUN-companyx-synthetic
+[trace] RUN-companyx-synthetic: 2/2 fired rule(s) have a complete chain
+  R2 Coordination misfit: PASS
+  R3 Ambidexterity gap: PASS
+
+$ /Users/saurabhkumar/Desktop/DWO Tool/.venv/bin/python run_checks.py --run /Users/saurabhkumar/Desktop/DWO Tool/runs/RUN-companyx-synthetic
+[checks] RUN-companyx-synthetic
+  PASS  Every required source is present or flagged MISSING
+  PASS  CP1 and CP2 both have audit entries
+  PASS  100% of accepted cards are verified
+  PASS  Claimed indicators fed only Skill 3
+  PASS  Every fired rule has a complete trace
+  PASS  Every verdict shown maps to a fired rule
+  PASS  Every AI-written text is logged in ai_log.jsonl
+
+$ /Users/saurabhkumar/Desktop/DWO Tool/.venv/bin/python build_dashboard.py --run /Users/saurabhkumar/Desktop/DWO Tool/runs/RUN-companyx-synthetic
+Wrote /Users/saurabhkumar/Desktop/DWO Tool/runs/RUN-companyx-synthetic/dashboard.html (1303 KB)
+

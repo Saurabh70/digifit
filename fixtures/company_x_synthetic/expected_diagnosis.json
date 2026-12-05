@@ -1,0 +1,19 @@
+{
+  "_note": "Hand-derived from the fixture cards and the rules in config/rules.yaml BEFORE running the pipeline. SYNTHETIC — illustration only.",
+  "posture": "Analyzer",
+  "posture_sum": 4,
+  "thompson": {"required": 3, "actual": 2},
+  "structure": {"result": "mixed", "average": 2.3, "furthest_dimension": "formalisation"},
+  "ambidexterity": "Contextual",
+  "kotter_phase": "refreeze",
+  "lewin": {"result": "Moderate", "drivers_total": 5, "restraints_total": 6, "net": -1, "largest_restraint_indicator": "IN-26"},
+  "readiness": "Moderate",
+  "fired": ["R2", "R3"],
+  "not_fired": ["R1", "R4", "R5", "R6", "R7", "R8"],
+  "not_evaluable": [],
+  "severity": {"R2": "Medium", "R3": "Medium"},
+  "overall_verdict": "Broad fit",
+  "options": {"R2": ["OP-04", "OP-06"], "R3": ["OP-02", "OP-03"]},
+  "quote_check": {"rejected_keys": ["K26"], "page_corrected_keys": ["K24"]},
+  "insufficient_indicators": ["IN-13", "IN-20", "IN-24"]
+}

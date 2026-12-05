@@ -1,0 +1,9 @@
+source_id,title,doc_type,tier,fiscal_year,pages,url,status,origin,text_quality_warning,decision,note
+SRC-001,Earnings call transcript Q1 FY27,earnings_call,2,FY2026-27,15,https://www.swiggy.com/corporate/wp-content/uploads/2026/08/Earningscall-Transcript-Q1FY2.pdf,PRESENT,manual_inbox,,,"manual inbox import, confirmed by Consultant (web app)"
+SRC-002,Earnings call transcript Q2 FY27,earnings_call,2,FY2026-27,16,https://www.swiggy.com/corporate/wp-content/uploads/2026/10/Earningscall-Transcript-Q2FY27.pdf,PRESENT,manual_inbox,,,"manual inbox import, confirmed by Consultant (web app)"
+SRC-003,Earnings call transcript Q3 FY26,earnings_call,2,FY2025-26,19,https://www.swiggy.com/corporate/wp-content/uploads/2026/02/Earningscall-Transcript-Q3FY26.pdf,PRESENT,manual_inbox,,,"manual inbox import, confirmed by Consultant (web app)"
+SRC-004,Shareholder letter Q2 FY27,investor_deck,2,FY2026-27,39,https://www.swiggy.com/corporate/wp-content/uploads/2026/10/Q2-FY2027-Shareholder-letter.pdf,PRESENT,manual_inbox,,,"manual inbox import, confirmed by Consultant (web app)"
+SRC-005,Swiggy Annual Report FY2025-26,annual_report,1,FY2025-26,189,https://www.swiggy.com/corporate/wp-content/uploads/2026/07/annual-report-2025-26.pdf,PRESENT,manual_inbox,,,"manual inbox import, confirmed by Consultant (web app)"
+SRC-006,Earnings call transcript Q4 FY26,earnings_call,2,FY2025-26,17,https://www.swiggy.com/corporate/wp-content/uploads/2026/05/earnings-call-transcript-Q4-2026.pdf,PRESENT,manual_inbox,,,"manual inbox import, confirmed by Consultant (web app)"
+SRC-007,BSRC,brsr,1,FY2024-25,67,,PRESENT,manual_inbox,,,"manual inbox import, confirmed by Consultant (web app)"
+SRC-008,MISSING — governance_report,governance_report,1,,0,,MISSING,,,n/a (missing),investor website

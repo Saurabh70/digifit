@@ -1,0 +1,54 @@
+{
+  "by_rule": [
+    {
+      "rule": "R5",
+      "verdict": "Low readiness",
+      "severity": "Medium",
+      "selection_note": "only 1 of 1 options fit (< 2); all returned, non-fitting marked 'fit not confirmed'",
+      "variables": {
+        "posture": "Prospector",
+        "structure": "INSUFFICIENT",
+        "ownership": "private",
+        "sector": "ecommerce",
+        "misfit_count": 1
+      },
+      "rule_inputs": [
+        {
+          "label": "Lewin net",
+          "value": -4,
+          "indicator_ids": [
+            "IN-23",
+            "IN-24",
+            "IN-25"
+          ]
+        }
+      ],
+      "accepted_cards": [
+        "EV-020",
+        "EV-021",
+        "EV-022",
+        "EV-023"
+      ],
+      "options": [
+        {
+          "id": "OP-08",
+          "name": "Reduce the largest restraining force",
+          "fits_when": "Low readiness",
+          "fits_when_expr": "True",
+          "fit_confirmed": true,
+          "label": "",
+          "benefit": "Removes resistance at source",
+          "risk": "May need negotiation",
+          "assumptions": "The largest restraint can be acted on by management (e.g. training for attrition)",
+          "explanation": {
+            "text": "Readiness is Low because restraining forces outweigh driving forces (Lewin net -4): one driver, quick commerce competition (EV-020), against three restraints. The largest is labour volatility from gig worker strikes over social security (EV-021), alongside 54.02% permanent-employee attrition (EV-022) despite 98.04% skill-upgradation training (EV-023). Reducing the strike risk, for example through a negotiated social security arrangement with delivery partners, acts on the biggest restraint first; it may need negotiation with platform unions.",
+            "ai_written": true,
+            "ai_log_id": "AI-0057",
+            "at": "2026-12-05T12:01:58+05:30"
+          }
+        }
+      ]
+    }
+  ],
+  "computed_at": "2026-12-05T12:01:48+05:30"
+}

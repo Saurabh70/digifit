@@ -1,0 +1,92 @@
+# Plain-English labels and hover help for the dashboard (build_dashboard.py → templates/dashboard.html.j2).
+# Display text only: no script reads this file to score, decide or check anything.
+# Each indicator: plain = short name shown next to the code; what = what we look for; scale = what 2 / 1 / 0 mean.
+
+indicators:
+  IN-01: {plain: "Digital growth targets", what: "Has the company set a goal for digital sales, users or growth?", scale: "2 = a goal with a number (e.g. '30% of sales online by 2028'); 1 = a goal with no number; 0 = no goal"}
+  IN-02: {plain: "New digital products", what: "Has the company launched new apps, platforms or digital services recently?", scale: "2 = two or more in two years; 1 = one; 0 = none"}
+  IN-03: {plain: "How leaders talk about digital", what: "Do leaders describe digital mainly as a way to grow (new customers, new revenue) or mainly as a way to cut cost?", scale: "2 = mainly growth; 1 = a mix of both; 0 = mainly cost saving"}
+  IN-04: {plain: "Named digital owner and budget", what: "Is there a named person in charge of digital (e.g. a Chief Technology Officer) and a stated digital budget?", scale: "2 = both; 1 = one of the two; 0 = neither"}
+  IN-05: {plain: "Teams involved in big digital projects", what: "How many departments (stores, supply chain, tech, marketing…) work together on the main digital projects?", scale: "2 = four or more, working both ways; 1 = two or three; 0 = one"}
+  IN-06: {plain: "Cross-team squads", what: "Are there named teams that mix people from different departments (squads, pods)?", scale: "2 = named and staffed; 1 = mentioned; 0 = none"}
+  IN-07: {plain: "Digital council or coordinators", what: "Is there a formal group or role whose job is to join up digital work across the company?", scale: "2 = formal (set up, with a mandate); 1 = informal; 0 = none"}
+  IN-08: {plain: "Shared goals across departments", what: "Do several departments share the same targets (e.g. one customer score owned by stores and online)?", scale: "2 = disclosed with figures; 1 = mentioned; 0 = none"}
+  IN-09: {plain: "Who the digital head reports to", what: "How close is the head of digital to the CEO?", scale: "2 = reports to the CEO and sits on the top team; 1 = reports to another chief; 0 = two or more levels below the CEO"}
+  IN-10: {plain: "How much decision power is delegated", what: "Are decisions pushed down to teams, or kept at the top?", scale: "2 = mostly delegated; 1 = some; 0 = kept at the top"}
+  IN-11: {plain: "How rule-bound the company is", what: "Does the company's own language stress rules, procedures and sign-offs, or flexibility?", scale: "2 = flexible; 1 = mixed; 0 = heavily rule-bound"}
+  IN-12: {plain: "Layers between digital teams and the CEO", what: "How many management levels sit between the people doing digital work and the CEO?", scale: "2 = few; 1 = some; 0 = many"}
+  IN-13: {plain: "Product and agile jobs being hired", what: "Do the company's job postings ask for product managers, data scientists, scrum masters and similar roles?", scale: "2 = common; 1 = some; 0 = rare"}
+  IN-14: {plain: "Separate digital or innovation unit", what: "Has the company set up a separate unit or subsidiary for digital or new ventures?", scale: "2 = exists with its own leader; 1 = exists; 0 = none"}
+  IN-15: {plain: "Dedicated digital budget", what: "Is money set aside specifically for digital or technology?", scale: "2 = an amount is disclosed; 1 = mentioned without an amount; 0 = none"}
+  IN-16: {plain: "Links between the digital unit and the main business", what: "Are the new digital unit and the core business formally connected (shared leaders, shared platforms)?", scale: "2 = formal links; 1 = informal; 0 = none"}
+  IN-17: {plain: "Urgency in the Chair's or CEO's letter", what: "Does the top leader's letter say the company must change for digital, and soon?", scale: "2 = a clear call to act; 1 = digital is mentioned; 0 = not mentioned"}
+  IN-18: {plain: "A leadership group driving the change", what: "Is there a named group of senior leaders steering the transformation?", scale: "2 = formal group; 1 = mentioned; 0 = none"}
+  IN-19: {plain: "A digital vision with targets and dates", what: "Is the vision backed by measurable targets, and by when they will be met?", scale: "2 = targets and dates; 1 = targets only; 0 = a slogan only"}
+  IN-20: {plain: "Digital talked about on every earnings call", what: "Do leaders discuss digital on each of the last four quarterly calls with investors?", scale: "2 = every call; 1 = some calls; 0 = rarely"}
+  IN-21: {plain: "Digital results reported", what: "Does the company publish digital numbers (online sales, app users, digital share) and repeat them over time?", scale: "2 = numbers, repeated across periods; 1 = once; 0 = none"}
+  IN-22: {plain: "Top managers' pay tied to digital goals", what: "Is senior management pay linked to digital targets?", scale: "2 = disclosed; 1 = mentioned; 0 = none"}
+  IN-23: {plain: "Forces pushing for change", what: "What outside pressures push the company to change: competitors, changing customers, regulation, technology?", scale: "2 = several specific forces; 1 = one; 0 = none"}
+  IN-24: {plain: "Workforce resistance", what: "Are there layoffs, voluntary retirement schemes or union disputes that could slow change?", scale: "2 = yes (layoffs, VRS or disputes); 1 = some signs; 0 = none"}
+  IN-25: {plain: "Skills gap (staff leaving, little training)", what: "From the sustainability report: how many staff leave each year and how many get trained?", scale: "2 = many leave and little training (a strong brake); 1 = mixed; 0 = few leave and lots of training"}
+  IN-26: {plain: "Old IT systems holding things back", what: "Does the company say old (legacy) systems are slowing it down?", scale: "2 = named as a problem; 1 = mentioned; 0 = not mentioned"}
+
+frameworks:
+  miles_snow:
+    question: "What kind of digital strategy is the company following?"
+    how: "We add up three scores: digital growth targets, new digital products and how leaders talk about digital (each 0–2, so 0–6 in total). 5–6 = Prospector (pushes into new digital ground first). 3–4 = Analyzer (follows once others have proved it works). 0–2 = Defender (protects its existing business). If the company has no digital targets AND no digital owner or budget, it is a Reactor: no clear strategy."
+  thompson:
+    question: "Do teams work together as closely as the digital work needs?"
+    how: "Step 1: how many departments the big digital projects involve tells us how much teamwork is NEEDED (more departments = more teamwork). Step 2: cross-team squads, a digital council and shared goals tell us how much teamwork ACTUALLY exists. If the actual level is below the needed level, that is a coordination misfit."
+  structure:
+    question: "Is the company's structure flexible (organic) or rigid (mechanistic)?"
+    how: "We look at up to five things: how much decision power is delegated, how rule-bound it is, how many layers there are, whether it hires product/agile roles, and how close the digital head is to the CEO. Each is turned into a 1 (flexible) to 3 (rigid) scale and averaged. Below 1.6 = organic, above 2.4 = mechanistic, in between = mixed. We need at least 3 of the 5 to give a result."
+  ambidexterity:
+    question: "How is new digital work housed next to the old business?"
+    how: "Structural = a separate digital unit with its own leader, plus a digital budget. Integrated = no strong separate unit, but formal links between digital and the main business. Contextual = neither, but managers' pay is tied to digital goals, so people balance both inside their normal jobs. None = none of these."
+  kotter:
+    question: "How far has the company got in carrying out the change?"
+    how: "Kotter's eight steps of change, grouped into three phases. Getting ready (unfreeze): urgency, leadership group, vision, talking about it. Changing: empowering people, early wins, keeping going. Making it stick (refreeze): tying pay and habits to the change. Each step gets its score; each phase is the average of its scored steps. The current phase is the latest one whose average reaches 1.0."
+  lewin:
+    question: "Are the forces for change stronger than the forces against it?"
+    how: "Each quote that shows a force gets a strength: 3 = strong and backed by a number in an official document, 2 = clear, 1 = weak. Pushing forces (competition, customers, regulation) are added up; holding-back forces (workforce resistance, skills gap, old IT) are added up. Push minus hold-back = net. Net of +2 or more = High readiness; -2 or less = Low; in between = Moderate."
+  change_readiness:
+    question: "Overall readiness to change (Kotter and Lewin combined)"
+    how: "Combines how far the change has got (Kotter) with the balance of forces for and against it (Lewin)."
+
+rules:
+  R1: {plain: "Structure too rigid for the strategy", what: "Fires when the strategy is Prospector (aggressive digital) but decisions are kept at the top and the company is heavily rule-bound."}
+  R2: {plain: "Not enough teamwork for the digital work", what: "Fires when the digital projects need close teamwork across departments but the company only has looser ways of working together."}
+  R3: {plain: "No proper home for digital", what: "Fires when the strategy is Analyzer but digital has no separate unit and no formal links to the main business."}
+  R4: {plain: "Change has stalled", what: "Fires when the company did the early steps (urgency, leadership, vision) but shows almost nothing in the later steps (early wins, keeping going, making it stick)."}
+  R5: {plain: "Forces against change are winning", what: "Fires when the holding-back forces outweigh the pushing forces by 2 or more."}
+  R6: {plain: "Spending on technology without changing how the company works", what: "Fires when the company spends on digital or launches digital products but its structure stays rigid and it has no cross-team squads or council."}
+  R7: {plain: "Saying more than doing", what: "Fires when the stated digital ambition is high but there is little sign of action (squads, councils, shared goals, reported results, pay tied to digital)."}
+  R8: {plain: "Evidence points both ways", what: "Fires when quotes on the same question disagree. It is not a misfit: it is flagged for the consultant to look at and is not counted in the overall verdict."}
+
+terms:
+  confidence: "How sure we are, based on the kind of evidence. Low = one company statement. Medium = an official fact (audited or legally required), or two company statements that agree. High = an official fact plus support from a second, different type of document. A framework takes the confidence of its weakest input."
+  INSUFFICIENT: "We found no usable evidence. This does NOT mean the company doesn't do it, only that the documents we read don't show it."
+  anchor: "The level a quote supports: high (scores 2), mid (scores 1) or low (scores 0)."
+  FACT: "Fact: a number or statement the company must disclose by law, e.g. audited accounts or the sustainability report."
+  COMPANY_CLAIM: "Company claim: the company describing itself: plans, ambitions, targets."
+  THIRD_PARTY_CLAIM: "Outside view: from news, analysts or reports not written by the company."
+  INFERENCE: "Inference: a conclusion drawn from the text rather than stated in it. Never scored on its own."
+  conflict: "The quotes on this question disagree. The score uses the lower level from the most reliable source, confidence drops one step, and the 'evidence points both ways' flag is raised."
+  tier: "How reliable the document type is. Tier 1 = official filings (annual report, sustainability report); Tier 2 = company presentations and calls; Tier 3 = news and job sites."
+  quote_check: "A script checks that every quote appears word for word on the page it cites. Quotes that fail are rejected and never used."
+  CP1: "Checkpoint 1: the consultant approves or rejects each document before anything is read from it."
+  CP2: "Checkpoint 2: the consultant accepts, rejects or changes every quote before it is scored."
+  severity: "How serious a problem is. Starts at Medium; +1 in fast-changing sectors; held at Medium if the evidence behind it is only Low confidence."
+  overall: "Fit = no problems found. Broad fit = at most two Low/Medium problems. Partial misfit = three or more problems, or exactly one High. Misfit = two or more High problems. Strategy incoherence = the company has no clear digital strategy."
+  posture: "The company's digital strategy type (Prospector, Analyzer, Defender or Reactor)."
+  readiness: "The balance of forces for and against change."
+
+sections:
+  report: "This page sums up the result. Every number comes from a script that reads only quotes the consultant accepted. Hover over any underlined term to see what it means and how it was worked out."
+  scores: "Each framework answers one question about the company. Each question is built from a few smaller questions (indicators). Each indicator is scored 0, 1 or 2 from the accepted quotes; the framework then combines them as explained in its box."
+  evidence: "Every row is one exact quote from a company document, the question it answers, and the level it supports. Click a row to see the quote highlighted on its page."
+  diagnosis: "Each rule checks for one kind of problem by comparing framework results. A rule fires only when its condition is met; it is 'not evaluable' when a needed input has no evidence."
+  sources: "The documents this run used. Official filings are the most reliable (Tier 1)."
+  trace: "Follow any finding back step by step: finding → rule → framework → question → quote → page."
+
+stages: {S1: "Urgency", S2: "Leadership group", S3: "Vision", S4: "Talking about it", S5: "Empowering people", S6: "Early wins", S7: "Keeping going", S8: "Making it stick"}

@@ -1,0 +1,23 @@
+# Source pack checklist (Appendix C)
+
+| Priority | Source | doc_type | Count | Tier |
+|---|---|---|---|---|
+| Required | Latest annual report | annual_report | 1 | 1 |
+| Required | Corporate governance report | governance_report | 1 | 1 |
+| Required | BRSR | brsr | 1 | 1 |
+| Required | Last four earnings call transcripts | earnings_call | 4 | 2 |
+| Required | Latest investor presentation | investor_deck | 1 | 2 |
+| Recommended | 20–30 recent job postings (CSV → `import_jobs.py`, one page per posting; IN-13 needs ≥ 15) | job_postings | 1 pack | 3 |
+| Recommended | News on restructuring and leadership changes | news | 1+ | 3 |
+| Optional, low confidence | Employee review summary | employee_reviews | 1 | 4 (always) |
+
+## Search order
+1. Official: NSE (nseindia.com) and BSE (bseindia.com) corporate filings; the company's investor-relations pages.
+2. News on restructuring and leadership changes (no paywalled articles).
+3. Job postings (careers page first, then public job boards); save a dated text file with 20–30 postings.
+
+## Rules
+- Use the official copy of each document; note FY, URL and retrieval date.
+- No paywalled or confidential sources.
+- In India the corporate governance report is usually a chapter of the annual report. If so, log the same PDF a second time as `governance_report` only if it is a separate file; otherwise record it as MISSING with the note "inside annual report pages x–y" and map governance indicators to the annual report.
+- Missing required source → `log_source.py --missing <doc_type>`.

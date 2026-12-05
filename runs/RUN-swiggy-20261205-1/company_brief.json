@@ -1,0 +1,31 @@
+{
+  "company": "Swiggy",
+  "basis": "sources",
+  "pages_used": [
+    "SRC-005 p6",
+    "SRC-005 p36",
+    "SRC-005 p34"
+  ],
+  "generated_at": "2026-12-05T14:00:45+05:30",
+  "status": "ok",
+  "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "sections": [
+    {
+      "title": "Who they are",
+      "text": "Swiggy is India’s pioneering on-demand convenience platform, founded in 2013 to elevate urban quality of life through seamless access to daily essentials (SRC-005 p34). It operates across food delivery, quick commerce via Instamart, and out-of-home dining through Dineout and Scenes, partnering with hundreds of thousands of merchants and delivery executives in hundreds of cities (SRC-005 p34). FY 2025‑26 marked its first full year as a listed company, with a strengthened balance sheet after a INR 10,000 Crore QIP (SRC-005 p6)."
+    },
+    {
+      "title": "Their digital story so far",
+      "text": "Swiggy’s digital core is a unified app that cross‑pollinates users across food, groceries, dining reservations, and experimental marketplaces like Toing for value‑conscious delivery and Crew for concierge‑style task assistance (SRC-005 p34). The Instamart quick‑commerce engine and Swiggy Networks (Scootsy) supply‑chain subsidiary extend logistics into warehousing and brand distribution (SRC-005 p34). Technology governance includes dedicated security teams, bug‑bounty programmes, privacy‑by‑design data practices, and emerging responsible‑AI controls (SRC-005 p36). The chairman notes that technology and innovation are fundamental to culture, with execution rigour balancing ambition (SRC-005 p6)."
+    },
+    {
+      "title": "What to watch for",
+      "text": "The provided pages do not detail organizational tensions or open questions around digital structure, ownership, or speed."
+    },
+    {
+      "title": "Questions this diagnosis will answer",
+      "text": "1. How is product and technology ownership split between the core food‑delivery engine, the quick‑commerce Instamart unit, and newer ventures such as Toing and Crew? 2. What governance mechanisms coordinate data, AI, and privacy decisions across business lines that share a unified app but have distinct regulatory exposures? 3. How does the organization balance the speed of experimental marketplace launches with the reliability demands of a listed company’s core logistics network?"
+    }
+  ],
+  "ai_log_id": "AI-0035"
+}

@@ -1,0 +1,68 @@
+[
+  {
+    "n": 1,
+    "url": "https://www.swiggy.com/corporate/wp-content/uploads/2026/07/annual-report-2025-26.pdf",
+    "doc_type": "annual_report",
+    "tier": 1,
+    "title": "Swiggy Annual Report FY2025-26",
+    "fy": "FY2025-26",
+    "note": "",
+    "host": "www.swiggy.com",
+    "proposed_at": "2026-12-05T13:41:04+05:30"
+  },
+  {
+    "n": 2,
+    "url": "https://www.swiggy.com/corporate/wp-content/uploads/2026/02/Earningscall-Transcript-Q3FY26.pdf",
+    "doc_type": "earnings_call",
+    "tier": 2,
+    "title": "Earnings call transcript Q3 FY26",
+    "fy": "FY2025-26",
+    "note": "",
+    "host": "www.swiggy.com",
+    "proposed_at": "2026-12-05T13:41:05+05:30"
+  },
+  {
+    "n": 3,
+    "url": "https://www.swiggy.com/corporate/wp-content/uploads/2026/05/earnings-call-transcript-Q4-2026.pdf",
+    "doc_type": "earnings_call",
+    "tier": 2,
+    "title": "Earnings call transcript Q4 FY26",
+    "fy": "FY2025-26",
+    "note": "",
+    "host": "www.swiggy.com",
+    "proposed_at": "2026-12-05T13:41:05+05:30"
+  },
+  {
+    "n": 4,
+    "url": "https://www.swiggy.com/corporate/wp-content/uploads/2026/08/Earningscall-Transcript-Q1FY2.pdf",
+    "doc_type": "earnings_call",
+    "tier": 2,
+    "title": "Earnings call transcript Q1 FY27",
+    "fy": "FY2026-27",
+    "note": "",
+    "host": "www.swiggy.com",
+    "proposed_at": "2026-12-05T13:41:05+05:30"
+  },
+  {
+    "n": 5,
+    "url": "https://www.swiggy.com/corporate/wp-content/uploads/2026/10/Earningscall-Transcript-Q2FY27.pdf",
+    "doc_type": "earnings_call",
+    "tier": 2,
+    "title": "Earnings call transcript Q2 FY27",
+    "fy": "FY2026-27",
+    "note": "",
+    "host": "www.swiggy.com",
+    "proposed_at": "2026-12-05T13:41:05+05:30"
+  },
+  {
+    "n": 6,
+    "url": "https://www.swiggy.com/corporate/wp-content/uploads/2026/10/Q2-FY2027-Shareholder-letter.pdf",
+    "doc_type": "investor_deck",
+    "tier": 2,
+    "title": "Shareholder letter Q2 FY27",
+    "fy": "FY2026-27",
+    "note": "",
+    "host": "www.swiggy.com",
+    "proposed_at": "2026-12-05T13:41:05+05:30"
+  }
+]

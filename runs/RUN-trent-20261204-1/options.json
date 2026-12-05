@@ -1,0 +1,57 @@
+{
+  "by_rule": [
+    {
+      "rule": "R5",
+      "verdict": "Low readiness",
+      "severity": "Medium",
+      "selection_note": "only 1 of 1 options fit (< 2); all returned, non-fitting marked 'fit not confirmed'",
+      "variables": {
+        "posture": "Analyzer",
+        "structure": "INSUFFICIENT",
+        "ownership": "private",
+        "sector": "retail",
+        "misfit_count": 1
+      },
+      "rule_inputs": [
+        {
+          "label": "Lewin net",
+          "value": -2,
+          "indicator_ids": [
+            "IN-23",
+            "IN-25",
+            "IN-26"
+          ]
+        }
+      ],
+      "accepted_cards": [
+        "EV-020",
+        "EV-021",
+        "EV-022",
+        "EV-023",
+        "EV-024",
+        "EV-025",
+        "EV-026"
+      ],
+      "options": [
+        {
+          "id": "OP-08",
+          "name": "Reduce the largest restraining force",
+          "fits_when": "Low readiness",
+          "fits_when_expr": "True",
+          "fit_confirmed": true,
+          "label": "",
+          "benefit": "Removes resistance at source",
+          "risk": "May need negotiation",
+          "assumptions": "The largest restraint can be acted on by management (e.g. training for attrition)",
+          "explanation": {
+            "text": "Restraining forces (8) outweigh driving forces (6), and the largest single restraint is permanent-employee turnover of 59.28% disclosed in the BRSR (EV-023), which the company itself names as a talent risk (EV-024). Acting first on attrition in store and digital roles, for example through retention plans and continued training (EV-025), targets the force that weighs most against change. This assumes management can influence attrition, and the driving forces (EV-020, EV-021, EV-022) suggest the pressure to change is already present.",
+            "ai_written": true,
+            "ai_log_id": "AI-0036",
+            "at": "2026-12-04T22:48:31+05:30"
+          }
+        }
+      ]
+    }
+  ],
+  "computed_at": "2026-12-04T22:48:24+05:30"
+}

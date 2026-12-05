@@ -1,0 +1,221 @@
+{
+  "run_id": "RUN-swiggy-20261205-1",
+  "checked_at": "2026-12-05T19:31:12+05:30",
+  "rules": [
+    {
+      "rule": "R8",
+      "verdict": "Tension, not resolved",
+      "status": "fired",
+      "pass": true,
+      "broken_reason": null,
+      "chain": {
+        "type": "verdict",
+        "id": "Tension, not resolved",
+        "children": [
+          {
+            "type": "rule",
+            "id": "R8",
+            "status": "fired",
+            "children": [
+              {
+                "type": "indicator",
+                "id": "IN-03",
+                "children": [
+                  {
+                    "type": "card",
+                    "id": "EV-001",
+                    "ok": true,
+                    "problems": [],
+                    "indicator_id": "IN-03",
+                    "quote": "we feel quite good about the kind of robustness we have built on the Swiggy platform in terms of accelerating growth.",
+                    "tag": "COMPANY_CLAIM",
+                    "anchor": "high",
+                    "children": [
+                      {
+                        "type": "page",
+                        "id": "SRC-001#p4",
+                        "source_id": "SRC-001",
+                        "page_no": 4,
+                        "ok": true,
+                        "problems": [],
+                        "title": "Earnings call transcript Q1 FY27"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "card",
+                    "id": "EV-004",
+                    "ok": true,
+                    "problems": [],
+                    "indicator_id": "IN-03",
+                    "quote": "This quarter, we've got back on the growth trajectory. We've had a good quarter with a 13.4% QoQ NOV growth.",
+                    "tag": "COMPANY_CLAIM",
+                    "anchor": "high",
+                    "children": [
+                      {
+                        "type": "page",
+                        "id": "SRC-002#p3",
+                        "source_id": "SRC-002",
+                        "page_no": 3,
+                        "ok": true,
+                        "problems": [],
+                        "title": "Earnings call transcript Q2 FY27"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "card",
+                    "id": "EV-006",
+                    "ok": true,
+                    "problems": [],
+                    "indicator_id": "IN-03",
+                    "quote": "And there the efficiencies will not come from reduction in earnings per hour of people, but more from ability to get the network to the higher productivity levels, which is, as you mentioned, intelligent batching, right, not in a ad hoc way, which we do to some extent already, and that modulates as per requirement of the density of orders, region, zones as well as the orders per hour.",
+                    "tag": "COMPANY_CLAIM",
+                    "anchor": "low",
+                    "children": [
+                      {
+                        "type": "page",
+                        "id": "SRC-003#p17",
+                        "source_id": "SRC-003",
+                        "page_no": 17,
+                        "ok": true,
+                        "problems": [],
+                        "title": "Earnings call transcript Q3 FY26"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "card",
+                    "id": "EV-008",
+                    "ok": true,
+                    "problems": [],
+                    "indicator_id": "IN-03",
+                    "quote": "we want to get back on the growth engine and start making investment calls accordingly.",
+                    "tag": "COMPANY_CLAIM",
+                    "anchor": "high",
+                    "children": [
+                      {
+                        "type": "page",
+                        "id": "SRC-006#p9",
+                        "source_id": "SRC-006",
+                        "page_no": 9,
+                        "ok": true,
+                        "problems": [],
+                        "title": "Earnings call transcript Q4 FY26"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "card",
+                    "id": "EV-009",
+                    "ok": true,
+                    "problems": [],
+                    "indicator_id": "IN-03",
+                    "quote": "So it's going to be a combination of scale as well as efficiencies getting unlocked on the marketing spending side.",
+                    "tag": "COMPANY_CLAIM",
+                    "anchor": "mid",
+                    "children": [
+                      {
+                        "type": "page",
+                        "id": "SRC-006#p13",
+                        "source_id": "SRC-006",
+                        "page_no": 13,
+                        "ok": true,
+                        "problems": [],
+                        "title": "Earnings call transcript Q4 FY26"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "card",
+                    "id": "EV-016",
+                    "ok": true,
+                    "problems": [],
+                    "indicator_id": "IN-03",
+                    "quote": "Swiggy will continue investing in technology capabilities, AI-led solutions, automation and logistics infrastructure to improve scalability, operational productivity and customer experience.",
+                    "tag": "COMPANY_CLAIM",
+                    "anchor": "mid",
+                    "children": [
+                      {
+                        "type": "page",
+                        "id": "SRC-005#p35",
+                        "source_id": "SRC-005",
+                        "page_no": 35,
+                        "ok": true,
+                        "problems": [],
+                        "title": "Swiggy Annual Report FY2025-26"
+                      }
+                    ]
+                  }
+                ],
+                "score": 1,
+                "confidence": "Low"
+              },
+              {
+                "type": "indicator",
+                "id": "IN-23",
+                "children": [
+                  {
+                    "type": "card",
+                    "id": "EV-022",
+                    "ok": true,
+                    "problems": [],
+                    "indicator_id": "IN-23",
+                    "quote": "Supported by 1.03 billion internet users, 660 million smartphones, and a digital payments ecosystem processing nearly 640 million UPI transactions daily, India is now the third-largest digitalised country in the world in terms of economy-wide digitalisation, according to the State of India’s Digital Economy Report 2025.",
+                    "tag": "THIRD_PARTY_CLAIM",
+                    "anchor": "high",
+                    "children": [
+                      {
+                        "type": "page",
+                        "id": "SRC-005#p31",
+                        "source_id": "SRC-005",
+                        "page_no": 31,
+                        "ok": true,
+                        "problems": [],
+                        "title": "Swiggy Annual Report FY2025-26"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "card",
+                    "id": "EV-023",
+                    "ok": true,
+                    "problems": [],
+                    "indicator_id": "IN-23",
+                    "quote": "Existing and new competitors may introduce differentiated products, alternative pricing or business models, or invest significantly in promotions and capacity, particularly in the quick commerce segment.",
+                    "tag": "COMPANY_CLAIM",
+                    "anchor": "mid",
+                    "children": [
+                      {
+                        "type": "page",
+                        "id": "SRC-005#p36",
+                        "source_id": "SRC-005",
+                        "page_no": 36,
+                        "ok": true,
+                        "problems": [],
+                        "title": "Swiggy Annual Report FY2025-26"
+                      }
+                    ]
+                  }
+                ],
+                "score": 1,
+                "confidence": "Low"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "options": [],
+  "overall": {
+    "verdict": "Fit",
+    "pass": true,
+    "fired_rules": []
+  },
+  "summary": {
+    "fired": 1,
+    "passed": 1,
+    "failed": []
+  }
+}

@@ -1,0 +1,6 @@
+source_id,title,doc_type,tier,fiscal_year,pages,url,status,origin,text_quality_warning,decision,note
+SRC-001,Company X Bank — Investor Presentation Q4 FY2025-26 (SYNTHETIC),investor_deck,2,FY2025-26,1,synthetic://company-x/company_x_investor_deck_fy26.pdf,PRESENT,,,,SYNTHETIC fixture
+SRC-002,MISSING — annual_report,annual_report,1,,0,,MISSING,,,n/a (missing),not part of the synthetic buzzword pack
+SRC-003,MISSING — governance_report,governance_report,1,,0,,MISSING,,,n/a (missing),not part of the synthetic buzzword pack
+SRC-004,MISSING — brsr,brsr,1,,0,,MISSING,,,n/a (missing),not part of the synthetic buzzword pack
+SRC-005,MISSING — earnings_call,earnings_call,2,,0,,MISSING,,,n/a (missing),not part of the synthetic buzzword pack

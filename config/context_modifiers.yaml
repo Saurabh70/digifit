@@ -1,0 +1,17 @@
+# Context modifiers change severity, never the rules (report section 4.7 / 5.1).
+# DEFAULT (spec gap): the report does not quantify these. Only sector turbulence
+# moves severity by default; size and ownership are recorded but set to 0.
+
+sector_turbulence:
+  high: [banking, fintech, financial_services, telecom, it_services, media, retail, ecommerce]
+  low: [utilities, cement, metals, mining, oil_gas, power]
+  # any other sector = medium
+
+severity_adjustment:
+  sector_turbulence: {high: 1, medium: 0, low: 0}
+  size: {large: 0, mid: 0, small: 0}
+  ownership: {private: 0, psu: 0, mnc: 0, family: 0}
+
+allowed:
+  size: [large, mid, small]
+  ownership: [private, psu, mnc, family]

@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ title }}</title>
+<style>
+:root{--bg:#fff6ee;--panel:#fff;--ink:#1b1b1b;--muted:#666;--line:#f1dccb;--accent:#f26b1d;--accent-soft:#fdeee6;
+--ok:#2e7d32;--ok-soft:#e3f3e5;--bad:#b00020;--bad-soft:#fbe3e6;--warn:#9a6b00;--warn-soft:#fff3cd;--grey:#7a7a7a;--grey-soft:#efefef;--mark:#ffe58a;--code:#f2f2ef}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#151515;--panel:#1f1f1f;--ink:#ececec;--muted:#a3a3a3;--line:#333;--accent:#ff8a57;--accent-soft:#3a2418;
+--ok:#7bd88f;--ok-soft:#1d3322;--bad:#ff7a8a;--bad-soft:#3d1c22;--warn:#f0c75e;--warn-soft:#3a3219;--grey:#9a9a9a;--grey-soft:#2a2a2a;--mark:#6b5a12;--code:#262626}}
+:root[data-theme="dark"]{--bg:#151515;--panel:#1f1f1f;--ink:#ececec;--muted:#a3a3a3;--line:#333;--accent:#ff8a57;--accent-soft:#3a2418;
+--ok:#7bd88f;--ok-soft:#1d3322;--bad:#ff7a8a;--bad-soft:#3d1c22;--warn:#f0c75e;--warn-soft:#3a3219;--grey:#9a9a9a;--grey-soft:#2a2a2a;--mark:#6b5a12;--code:#262626}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.banner{background:var(--bad);color:#fff;text-align:center;font-weight:700;padding:6px 16px;letter-spacing:.02em}
+header{padding:16px 24px 8px;display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline}
+header h1{margin:0;font-size:20px}
+header .meta{color:var(--muted);font-size:13px}
+nav{display:flex;flex-wrap:wrap;gap:4px;padding:0 24px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5}
+nav button{border:0;background:none;color:var(--muted);padding:10px 12px;cursor:pointer;font:inherit;border-bottom:2px solid transparent}
+nav button.on{color:var(--ink);border-bottom-color:var(--accent);font-weight:600}
+main{padding:20px 24px 60px;max-width:1280px}
+.tab{display:none}.tab.on{display:block}
+h2{font-size:18px;margin:24px 0 8px}h3{font-size:15px;margin:18px 0 6px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px;margin:12px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px;cursor:pointer}
+.kpi .l{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.05em}
+.kpi .v{font-size:22px;font-weight:700;margin-top:4px}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:12px}
+tr.click{cursor:pointer}tr.click:hover{background:var(--accent-soft)}
+.chip{display:inline-block;border-radius:999px;padding:1px 8px;font-size:12px;font-weight:600;white-space:nowrap}
+.High,.fired,.FAIL{background:var(--bad-soft);color:var(--bad)}
+.c-High{background:var(--ok-soft);color:var(--ok)}.c-Medium{background:var(--warn-soft);color:var(--warn)}
+.c-Low{background:var(--bad-soft);color:var(--bad)}.c-Insufficient,.INSUFFICIENT,.not_evaluable{background:var(--grey-soft);color:var(--grey)}
+.not_fired,.PASS,.ok{background:var(--ok-soft);color:var(--ok)}
+.Medium{background:var(--warn-soft);color:var(--warn)}.Low{background:var(--grey-soft);color:var(--ink)}
+.ai{background:var(--accent-soft);color:var(--accent);border:1px solid var(--accent)}
+.who{font-size:11px;border:1px solid var(--line);border-radius:4px;padding:0 5px;color:var(--muted)}
+.insuff{color:var(--grey);font-style:italic}
+a.go,.go{color:var(--accent);cursor:pointer;text-decoration:underline dotted}
+.muted{color:var(--muted)}.small{font-size:12px}
+.calc{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;background:var(--code);padding:8px;border-radius:6px;white-space:pre-wrap;word-break:break-word}
+.quote{border-left:3px solid var(--accent);padding:4px 10px;margin:6px 0;font-style:italic}
+.misfit{border-left:4px solid var(--bad)}
+.misfit h3{margin-top:0}
+.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.three > div{background:var(--bg);border-radius:8px;padding:10px}
+.hidden-verdict{border:2px dashed var(--bad);background:var(--bad-soft)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.filters select,.filters input{font:inherit;padding:5px 8px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink)}
+.subtabs button{border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:5px 10px;border-radius:6px;cursor:pointer;font:inherit}
+.subtabs button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+#modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:20;padding:4vh 16px}
+#modal .box{background:var(--panel);max-width:900px;margin:0 auto;max-height:92vh;overflow:auto;border-radius:12px;padding:20px;position:relative}
+#modal .x{position:absolute;right:14px;top:10px;font-size:22px;cursor:pointer;border:0;background:none;color:var(--ink)}
+.pagetext{white-space:pre-wrap;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;background:var(--code);padding:12px;border-radius:8px;max-height:55vh;overflow:auto}
+mark{background:var(--mark);color:inherit;padding:0 1px}
+.tree ul{list-style:none;padding-left:20px;border-left:1px dashed var(--line);margin:4px 0}
+.tree li{margin:4px 0}
+.node{display:inline-block;border:1px solid var(--line);border-radius:6px;padding:2px 8px;background:var(--panel);cursor:pointer}
+.node.bad{border-color:var(--bad);background:var(--bad-soft)}
+.node .t{font-size:11px;color:var(--muted);text-transform:uppercase;margin-right:6px}
+pre.mermaid{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px;overflow:auto}
+.notbuilt{border:2px dashed var(--line);padding:24px;text-align:center;color:var(--muted);border-radius:10px}
+.op{border:1px solid var(--line);border-radius:8px;padding:10px;margin:8px 0}
+.printbtn{float:right}
+.tipped{text-decoration:underline dotted;text-underline-offset:3px;cursor:help}
+.code{font-size:11px;color:var(--muted);font-family:ui-monospace,Menlo,Consolas,monospace}
+.howbox{background:var(--accent-soft);border-left:3px solid var(--accent);border-radius:6px;padding:8px 12px;margin:8px 0;font-size:13px}
+.howbox b{color:var(--accent)}
+.q{color:var(--muted);font-size:13px;margin:2px 0 6px}
+#tip{display:none;position:fixed;z-index:50;max-width:360px;background:var(--ink);color:var(--bg);padding:8px 10px;border-radius:8px;font-size:12.5px;line-height:1.45;white-space:pre-line;box-shadow:0 4px 16px rgba(0,0,0,.25);pointer-events:none}
+@media (max-width:700px){main{padding:12px 16px}nav{padding:0 8px}header{padding:12px 16px}.calc{font-size:11px}table{display:block;overflow-x:auto}}
+@media print{nav,.printbtn,.noprint,#modal{display:none!important}.tab{display:none!important}#tab-report{display:block!important}
+body{background:#fff;color:#000}.panel{break-inside:avoid;border-color:#ccc}.banner{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+{% if synthetic %}<div class="banner">SYNTHETIC — illustration only. {{ company|e }} is not a real company and no result here describes a real firm.</div>{% endif %}
+<header><span style="color:var(--accent);align-self:center;display:flex">{% include "logo.svg.j2" %}</span><h1 id="hdr"></h1><span class="meta" id="hdrmeta"></span>{% if home_link %}<a class="meta" style="margin-left:auto" href="{{ home_link|replace('dashboard.html', 'how_it_works.html') }}">How it works</a><a class="meta" href="{{ home_link }}">← All runs</a>{% endif %}</header>
+<nav id="nav"></nav>
+<main>
+  <section class="tab" id="tab-report"></section>
+  <section class="tab" id="tab-flow"></section>
+  <section class="tab" id="tab-sources"></section>
+  <section class="tab" id="tab-evidence"></section>
+  <section class="tab" id="tab-scores"></section>
+  <section class="tab" id="tab-diagnosis"></section>
+  <section class="tab" id="tab-trace"></section>
+  <section class="tab" id="tab-evals"></section>
+  <section class="tab" id="tab-ailog"></section>
+  <section class="tab" id="tab-how"></section>
+  <section class="tab" id="tab-underhood">
+    {% if showcase_srcdoc %}<p class="muted small">The same content as <code>showcase.html</code>, read from the real repository files at build time.</p>
+    <iframe title="Under the hood" style="width:100%;height:85vh;border:1px solid var(--line);border-radius:10px;background:#fff" data-srcdoc="{{ showcase_srcdoc }}"></iframe>
+    {% else %}<div class="notbuilt">Not built — run <code>scripts/build_showcase.py</code>, then rebuild this dashboard.</div>{% endif %}
+  </section>
+</main>
+<div id="modal"><div class="box"><button class="x" onclick="closeModal()" aria-label="Close">×</button><div id="modalbody"></div></div></div>
+<script type="application/json" id="data">{{ data_json }}</script>
+{% raw %}
+<script>
+const D = JSON.parse(document.getElementById('data').textContent);
+const TABS = [["report","Report"],["flow","Flow checker"],["sources","Sources"],["evidence","Evidence"],["scores","Scores"],
+  ["diagnosis","Diagnosis"],["trace","Trace explorer"],["evals","Evals"],["ailog","AI Use Log"],["how","How it works"],["underhood","Under the hood"]];
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $ = id => document.getElementById(id);
+const cardsById = Object.fromEntries(D.cards.map(c => [c.id, c]));
+const srcById = Object.fromEntries(D.sources.map(s => [s.id, s]));
+const fwOfInd = {}; for (const [k,f] of Object.entries(D.frameworks)) {}
+const IND = D.indicators;
+const FWKEY = {"3":"miles_snow","4":"thompson","5":"structure","6":"ambidexterity","7":"kotter","8":"lewin"};
+const P = D.plain || {}, PI = P.indicators || {}, PR = P.rules || {}, PF = P.frameworks || {}, PT = P.terms || {}, PS = P.stages || {};
+const tipA = t => t ? ` tabindex="0" data-tip="${esc(t)}"` : '';
+const indName = i => PI[i]?.plain || IND[i]?.name || i;
+const indTip = i => { const x = PI[i]; return x ? `${x.what}\n\nHow it is scored: ${x.scale}` : (IND[i]?.name || ''); };
+const ind = i => `<span class="tipped"${tipA(indTip(i))}>${esc(indName(i))}</span> <span class="code">${esc(i)}</span>`;
+const ruleName = r => PR[r]?.plain || r;
+const rule = r => `<span class="tipped"${tipA(PR[r]?.what)}>${esc(ruleName(r))}</span> <span class="code">${esc(r)}</span>`;
+const term = (k, label) => `<span class="tipped"${tipA(PT[k])}>${esc(label ?? k)}</span>`;
+const TAGS = {FACT:'Fact', COMPANY_CLAIM:'Company claim', THIRD_PARTY_CLAIM:'Outside view', INFERENCE:'Inference'};
+const tagLabel = t => term(t, TAGS[t] || t);
+const fwTitle = k => `<span class="tipped"${tipA(PF[k] ? PF[k].question + '\n\nHow it is worked out: ' + PF[k].how : '')}>${esc(D.fw_names[k] || k)}</span>`;
+const src = id => { const s = srcById[id] || {}; return `<span class="tipped"${tipA((s.title || '') + (s.fiscal_year ? ' · ' + s.fiscal_year : '') + (s.tier ? ' · Tier ' + s.tier : ''))}>${esc(s.title || id)}</span> <span class="code">${esc(id)}</span>`; };
+// script working text → readable: every code gets its plain name next to it
+const plainify = s => String(s ?? '').replace(/\bIN-\d\d\b/g, m => `${indName(m)} (${m})`)
+  .replace(/\bR[1-8]\b/g, m => PR[m] ? `${PR[m].plain} (${m})` : m).replace(/\bS[1-8]\b/g, m => PS[m] ? `${PS[m]} (${m})` : m)
+  .replace(/\(T(\d)\)/g, '(Tier $1)').replace(/\bcard\(s\)/g, 'quote(s)');
+const howBox = (k, extra) => (P.sections?.[k] || extra) ? `<div class="howbox"><b>How to read this:</b> ${esc(P.sections?.[k] || '')}${extra ? ' ' + extra : ''}</div>` : '';
+const effTag = c => c.final_tag || c.tag, effAnchor = c => c.final_anchor || c.proposed_anchor;
+const conf = c => `<span class="chip c-${esc(c||'Insufficient')}"${tipA('Confidence: ' + (PT.confidence || ''))}>${esc(c||'Insufficient')}</span>`;
+const INS = `<span class="chip INSUFFICIENT"${tipA(PT.INSUFFICIENT)}>INSUFFICIENT</span> <span class="insuff small">no evidence — not the same as absent</span>`;
+const scoreHtml = (iid) => { const s = D.scores[iid]; if (!s || s.score === "INSUFFICIENT") return `<span class="go" onclick="go('evidence:${iid}')">${INS}</span>`;
+  return `<span class="go" onclick="go('evidence:${iid}')"><b>${s.score}</b> (${esc(s.anchor)})</span>`; };
+const cardLink = id => `<span class="go" onclick="openCard('${id}')">${id}</span>`;
+const status = s => `<span class="chip ${esc(s)}">${esc(String(s).replace('_',' '))}</span>`;
+
+// ---------------------------------------------------------------- navigation
+function show(tab){ for (const [t] of TABS){ $('tab-'+t).classList.toggle('on', t===tab); }
+  document.querySelectorAll('nav button').forEach(b => b.classList.toggle('on', b.dataset.t===tab));
+  renderMermaidIn($('tab-'+tab)); if (tab==='underhood') loadShowcase(); try{ history.replaceState(null,'','#'+tab);}catch(e){} }
+// The showcase is a whole page with its own scripts. Load it only when its tab is opened: loading it hidden on every
+// page load made it render diagrams into a 0×0 frame and logged "Uncaught (in promise)" errors.
+function loadShowcase(){ const f = document.querySelector('#tab-underhood iframe');
+  if (f && f.dataset.srcdoc && !f.hasAttribute('srcdoc')) f.setAttribute('srcdoc', f.dataset.srcdoc); }
+function go(target){ const [tab, arg] = target.split(':');
+  if (tab==='card') return openCard(arg);
+  if (tab==='page') return openPage(arg);
+  show(tab);
+  if (tab==='evidence' && arg){ if (arg==='rejected') { EV.sub='rejected'; } else { EV.sub='cards'; EV.ind=arg; } renderEvidence(); }
+  if (tab==='scores' && arg){ const el=$('fw-'+arg); if (el) el.scrollIntoView({behavior:'smooth'}); }
+  if (tab==='trace' && arg){ TR.rule=arg; renderTrace(); }
+  if (tab==='diagnosis' && arg){ const el=$('rule-'+arg); if (el) el.scrollIntoView({behavior:'smooth'}); }
+}
+function openModal(html){ $('modalbody').innerHTML = html; $('modal').style.display='block'; }
+function closeModal(){ $('modal').style.display='none'; }
+$('modal').addEventListener('click', e => { if (e.target.id==='modal') closeModal(); });
+document.addEventListener('keydown', e => { if (e.key==='Escape') closeModal(); });
+
+// ---------------------------------------------------------------- highlight
+function norm(t){ return t.replace(/[‘’‚‛′]/g,"'").replace(/[“”„″]/g,'"').replace(/[‐-—−]/g,'-'); }
+function highlight(text, quote){
+  const nt = norm(text);
+  const words = norm(quote).split(/\s+/).filter(Boolean).map(w => w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'));
+  if (!words.length) return {html: esc(text), found:false};
+  let m = null;
+  try { m = new RegExp(words.join('[\\s\\-]+'), 'i').exec(nt); } catch(e) {}
+  if (!m) return {html: esc(text), found:false};
+  return {html: esc(text.slice(0,m.index)) + '<mark>' + esc(text.slice(m.index, m.index+m[0].length)) + '</mark>' + esc(text.slice(m.index+m[0].length)), found:true};
+}
+function openCard(id){
+  const c = cardsById[id];
+  if (!c) return openModal(`<h2>${esc(id)}</h2><p class="chip FAIL">Card not found in cards.json — this breaks the trace chain.</p>`);
+  const s = srcById[c.source_id] || {};
+  const txt = D.pages[c.source_id+'#'+c.page_no];
+  const isCell = c.evidence_kind === 'table_cell';
+  const h = txt != null ? highlight(txt, isCell ? (c.match_window || c.value) : c.quote) : null;
+  const log = D.ai_log.find(l => l.id === c.ai_log_id);
+  openModal(`<h2>Quote ${esc(c.id)} · ${ind(c.indicator_id)}</h2><p class="q">${esc(PI[c.indicator_id]?.what || '')}</p>
+   ${isCell ? `<div class="quote" style="font-style:normal"><b>Table:</b> ${esc(c.table_label)} → ${esc(c.row_label)} / ${esc(c.column_label)} = <b>${esc(c.value)}</b></div>` : `<div class="quote">“${esc(c.quote)}”</div>`}
+   <table><tr><th>Source</th><td>${esc(s.title)} <span class="code">${esc(c.source_id)}</span> (${term('tier', 'Tier ' + s.tier)}, ${esc(s.fiscal_year)})</td></tr>
+   <tr><th>Page</th><td>${c.page_no}${c.page_corrected_from ? ` <span class="chip Medium">page corrected from ${c.page_corrected_from}</span>`:''}</td></tr>
+   <tr><th>${term('anchor', 'Level')} / evidence type</th><td>${esc(c.proposed_anchor)} / ${tagLabel(c.tag)}${(c.final_tag||c.final_anchor)?` → <b>${esc(effAnchor(c))} / ${tagLabel(effTag(c))}</b> (changed at ${term('CP2','Checkpoint 2')})`:''}</td></tr>
+   <tr><th>Why (AI)</th><td>${esc(c.why)} <span class="chip ai">AI-proposed</span></td></tr>
+   <tr><th>${term('quote_check', 'Quote check')}</th><td>${c.verified?'<span class="chip ok">verified</span>':'<span class="chip FAIL">rejected</span>'} ${esc(c.match_status)} · score ${esc(c.match_score)} · ${esc(c.match_reason||'')}${isCell?` · <span class="chip">table cell, verified by ${esc(c.verified_by||'—')}</span>`:''}</td></tr>
+   <tr><th>${term('CP2', 'Consultant decision (Checkpoint 2)')}</th><td>${status(c.cp2)} ${esc(c.cp2_note||'')}</td></tr>
+   <tr><th>AI log</th><td>${log?`${esc(log.id)} · ${esc(log.step)} · ${esc(log.prompt_file)} v${esc(log.prompt_version)} · ${esc(log.model)}`:'—'}</td></tr></table>
+   <h3>Page ${c.page_no} of ${esc(c.source_id)} ${h? (h.found?(isCell?'<span class="chip ok">matched table text highlighted</span>':'<span class="chip ok">quote highlighted</span>'):'<span class="chip Medium">matched by fuzzy rule; exact highlight not possible</span>'):''}</h3>
+   ${txt!=null?`<div class="pagetext">${h.html}</div>`:'<p class="muted">Page text not embedded.</p>'}`);
+  setTimeout(()=>{ const m=document.querySelector('#modal mark'); if(m) m.scrollIntoView({block:'center'}); },50);
+}
+function openPage(key){ const [sid,p]=key.split('#'); const t=D.pages[key]; const s=srcById[sid]||{};
+  openModal(`<h2>${esc(sid)} page ${esc(p)}</h2><p>${esc(s.title)}</p>${t!=null?`<div class="pagetext">${esc(t)}</div>`:'<p class="muted">Not embedded.</p>'}`); }
+
+// ---------------------------------------------------------------- report
+function misfitCard(r){
+  if (r.hidden) return `<div class="panel hidden-verdict" id="rule-${r.id}"><h3>${esc(r.id)} — verdict hidden</h3>
+     <p><b>This verdict is not shown because its trace chain is broken.</b></p><div class="calc">${esc(r.hidden_reason)}</div>
+     <p class="small"><span class="go" onclick="go('trace:${r.id}')">Open in trace explorer</span></p></div>`;
+  const inds = [...new Set(r.inputs.flatMap(i => i.indicator_ids))];
+  const ev = inds.flatMap(i => (D.scores[i]?.scoring_ids||[]).map(e => [i,e]));
+  return `<div class="panel misfit" id="rule-${r.id}"><h3>${rule(r.id)} <span class="chip ${esc(r.severity)}"${tipA('Severity: ' + (PT.severity || ''))}>${esc(r.severity)}</span> ${conf(r.weakest_confidence)}</h3><p class="q">${esc(PR[r.id]?.what || '')}</p>
+   <div class="three">
+    <div><b>Show evidence</b>${ev.map(([i,e]) => { const c=cardsById[e]; return c?`<div class="small" style="margin-top:6px">${cardLink(e)} · ${ind(i)} · ${src(c.source_id)} p${c.page_no}<div class="quote">“${esc(c.quote.length>180?c.quote.slice(0,180)+'…':c.quote)}”</div></div>`:''; }).join('')}</div>
+    <div><b>Reason for this diagnosis</b><p class="small">${esc(plainify(r.condition))}</p>
+      <ul class="small">${r.inputs.map(i => `<li>${esc(plainify(i.label))} = <b>${esc(i.value)}</b> ${conf(i.confidence)} ${i.framework?`<span class="go" onclick="go('scores:${i.framework}')">framework</span>`:''}</li>`).join('')}</ul>
+      <div class="small muted">${term('severity','Severity')}: ${esc(plainify(r.severity_working))}</div>
+      <div class="small"><span class="go" onclick="go('trace:${r.id}')">Trace this verdict →</span></div></div>
+    <div><b>Additional evidence needed</b><ul class="small">${(r.evidence_needed||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div class="small muted">Generated by build_dashboard.py from input confidence and MISSING sources.</div></div>
+   </div></div>`;
+}
+function renderReport(){
+  const d = D.diagnosis, fr = D.frameworks, run = D.run;
+  const fired = (d.rules||[]).filter(r => r.status==='fired' && r.id!=='R8');
+  const hidden = fired.filter(r => r.hidden);
+  const tens = (d.rules||[]).find(r => r.id==='R8');
+  let h = `<button class="printbtn noprint" onclick="window.print()">Print / save as PDF</button>
+  <h2>${esc(run.company)} — DigiFit diagnostic report</h2>${howBox('report')}
+  <p class="muted">Sector ${esc(run.sector)} (${esc(d.context?.turbulence)} turbulence) · size ${esc(run.size)} · ownership ${esc(run.ownership)} · run ${esc(run.run_id)} · status ${esc(run.status)} · built ${esc(D.built_at)}</p>
+  <div class="grid">
+   <div class="kpi" onclick="go('scores:miles_snow')"><div class="l">${term('posture','Digital strategy type')}</div><div class="v">${esc(d.posture||'—')}</div>${conf(d.posture_confidence)}</div>
+   <div class="kpi" onclick="go('scores:lewin')"><div class="l">${term('readiness','Readiness to change')}</div><div class="v">${esc(d.readiness||'—')}</div>${conf(d.readiness_confidence)}</div>
+   <div class="kpi" onclick="go('diagnosis')"><div class="l">${term('overall','Overall verdict')}</div><div class="v">${D.overall_visible||!fired.length ? esc(d.overall_verdict||'—') : 'Withheld'}</div>
+     <div class="small muted">${D.overall_visible||!fired.length ? esc(plainify(d.overall_working||'')) : 'Trace broken for '+hidden.map(r=>r.id).join(', ')}</div></div>
+  </div>`;
+  if (d.posture==='Reactor') h += `<div class="panel misfit"><h3>Strategy incoherence</h3><p>Miles and Snow classifies the firm as a Reactor (no digital target and no digital owner/budget). The design is not analysed.</p></div>`;
+  h += `<h2>Scorecard</h2><div class="panel"><table><tr><th>Question</th><th>Result</th><th>${term('confidence','Confidence')}</th><th>How it was worked out for this company <span class="muted">(hover the question for the method)</span></th></tr>
+   ${D.fw_order.map(k => { const f=fr[k]; return `<tr class="click" onclick="go('scores:${k}')"><td><b>${esc(PF[k]?.question || D.fw_names[k])}</b><div class="small muted">${fwTitle(k)}</div></td><td><b>${f.result==='INSUFFICIENT'?INS:esc(f.result)}</b></td><td>${conf(f.confidence)}</td><td class="small">${esc(plainify(f.calculation))}</td></tr>`; }).join('')}</table></div>`;
+  h += `<h2>Problems found (misfits)</h2>` + (fired.length ? fired.map(misfitCard).join('') : `<p class="muted">No misfit rule fired.</p>`);
+  if (tens && tens.status==='fired') h += `<div class="panel"><h3>${rule('R8')} — for the consultant</h3><p class="q">${esc(PR.R8?.what || '')}</p><ul>${tens.inputs.map(i=>`<li><b>${esc(plainify(i.label))}</b>: ${esc(plainify(i.value))}</li>`).join('')}</ul></div>`;
+  h += `<h2>Design options</h2>`;
+  const groups = D.options.by_rule||[];
+  if (!groups.length) h += `<p class="muted">No options: no misfit rule fired.</p>`;
+  for (const g of groups){
+    if (g.hidden){ h += `<div class="panel hidden-verdict">Options for ${esc(ruleName(g.rule))} hidden — the rule's trace is broken.</div>`; continue; }
+    h += `<div class="panel"><h3>${rule(g.rule)}</h3><p class="small muted">${esc(g.selection_note)} (selected by select_options.py)</p>
+     ${g.options.map(o => `<div class="op"><b>${esc(o.id)} ${esc(o.name)}</b> ${o.fit_confirmed?'':'<span class="chip Medium">fit not confirmed</span>'}
+      <div class="small"><b>Fits when:</b> ${esc(o.fits_when)} <code>${esc(o.fits_when_expr)}</code></div>
+      <div class="small"><b>Benefit:</b> ${esc(o.benefit)} · <b>Risk:</b> ${esc(o.risk)}</div>
+      <div class="small"><b>Assumptions:</b> ${esc(o.assumptions)}</div>
+      ${o.explanation ? `<p><span class="chip ai">AI-written</span> ${esc(o.explanation.text)} <span class="small muted">(${esc(o.explanation.ai_log_id)})</span></p>` : `<p class="small muted">No explanation written yet${D.synthetic?' (the synthetic fixture run has no AI step)':''}.</p>`}</div>`).join('')}</div>`;
+  }
+  const insuff = Object.values(D.scores).filter(s => s.score==='INSUFFICIENT').map(s=>s.indicator_id);
+  const miss = D.sources.filter(s => s.status==='MISSING');
+  h += `<h2>What we could not observe</h2><div class="panel"><table><tr><th>Unobserved variable</th><th>How a consultant would check it</th></tr>
+   ${D.unobservable.map(u=>`<tr><td>${esc(u.variable)}</td><td>${esc(u.check)}</td></tr>`).join('')}</table>
+   <p class="small"><b>Questions with no evidence in this run (${term('INSUFFICIENT','INSUFFICIENT')} — not the same as absent):</b> ${insuff.map(i=>`<span class="go" onclick="go('evidence:${i}')">${esc(indName(i))}</span> <span class="code">${i}</span>`).join('; ')||'none'}</p>
+   <p class="small"><b>Sources flagged MISSING:</b> ${miss.map(s=>esc(s.doc_type)+(s.note?' — '+esc(s.note):'')).join('; ')||'none'}</p></div>`;
+  $('tab-report').innerHTML = h;
+}
+
+// ---------------------------------------------------------------- flow
+function renderFlow(){
+  let h = `<h2>Flow checker</h2><p class="muted">Each box is labelled AI (Claude), Script or Human, with this run's real counts. Green = done, grey = not reached, amber = incomplete, red = failed.</p>
+   <pre class="mermaid">${esc(D.mermaid_flow)}</pre>
+   <div class="panel"><table><tr><th>Step</th><th>Who</th><th>Counts</th><th>Status</th></tr>
+   ${D.flow.map(s=>`<tr class="click" onclick="go('${s.go}')"><td>${esc(s.name)}</td><td><span class="who">${esc(s.who)}</span></td><td>${esc(s.count)}</td><td>${status(s.status==='ok'?'PASS':s.status==='fail'?'FAIL':s.status)}</td></tr>`).join('')}</table></div>
+   <h2>Invariants (run_checks.py)</h2><div class="panel"><table><tr><th>Check</th><th>Result</th><th>Problems</th></tr>
+   ${(D.checks.invariants||[]).map(i=>`<tr><td>${esc(i.description)}</td><td>${status(i.pass?'PASS':'FAIL')}</td><td class="small">${esc((i.problems||[]).join('; '))}</td></tr>`).join('')}</table>
+   <p class="small muted">checked ${esc(D.checks.checked_at)}</p></div>`;
+  $('tab-flow').innerHTML = h;
+}
+
+// ---------------------------------------------------------------- sources
+function renderSources(){
+  const rs = D.required_sources;
+  const row = (lvl, r) => { const pres = D.sources.filter(s=>s.doc_type===r.doc_type && s.status==='PRESENT'); const miss = D.sources.filter(s=>s.doc_type===r.doc_type && s.status==='MISSING');
+    const st = pres.length>=r.count ? 'PASS' : (miss.length ? 'MISSING' : (lvl==='required'?'FAIL':'not found'));
+    return `<tr><td>${esc(lvl)}</td><td>${esc(r.label)}</td><td>${pres.length}/${r.count}</td><td><span class="chip ${st==='PASS'?'PASS':st==='FAIL'?'FAIL':'INSUFFICIENT'}">${esc(st)}</span> ${miss.map(m=>esc(m.note)).join('; ')}</td></tr>`; };
+  let h = `<h2>Source checklist (Appendix C)</h2>${howBox('sources')}<div class="panel"><table><tr><th>Priority</th><th>Source</th><th>Present</th><th>Status</th></tr>
+   ${rs.required.map(r=>row('required',r)).join('')}${rs.recommended.map(r=>row('recommended',r)).join('')}${rs.optional.map(r=>row('optional',r)).join('')}</table></div>
+   <h2>Source log</h2><div class="panel"><table><tr><th>ID</th><th>Title</th><th>Type</th><th>${term('tier','Tier')}</th><th>FY</th><th>Pages</th><th>sha256</th><th>${term('CP1','Checkpoint 1')}</th><th>URL</th></tr>
+   ${D.sources.map(s=>`<tr><td>${esc(s.id)}</td><td>${esc(s.title)}</td><td>${esc(s.doc_type)}</td><td>${esc(s.tier)}</td><td>${esc(s.fiscal_year||'')}</td><td>${esc(s.page_count)}${s.low_text_quality?` <span class="chip FAIL" title="${esc((s.text_quality?.flagged||0)+' of '+(s.text_quality?.pages||0)+' pages image-only: '+(s.text_quality?.flagged_pages||[]).join(', '))}">scanned/image PDF – evidence may be missed</span>`:(s.text_quality?.flagged?` <span class="small">${s.text_quality.flagged} image-only</span>`:'')}${s.origin==='manual_inbox'?' <span class="small">manual</span>':''}</td>
+     <td><code title="${esc(s.sha256||'')}">${esc((s.sha256||'—').slice(0,12))}</code></td><td>${s.status==='MISSING'?'<span class="chip INSUFFICIENT">MISSING</span>':status(s.cp1)} <span class="small">${esc(s.cp1_note||'')}</span></td>
+     <td class="small">${s.url&&s.url.startsWith('http')?`<a href="${esc(s.url)}" target="_blank" rel="noopener">link</a>`:esc(s.url||'')}</td></tr>`).join('')}</table></div>
+   <h3>Checkpoint audit trail</h3><div class="panel"><table><tr><th>When</th><th>Who</th><th>What</th><th>Target</th><th>Before → after</th><th>Note</th></tr>
+   ${D.audit.map(a=>`<tr><td class="small">${esc(a.at)}</td><td>${esc(a.who)}</td><td>${esc(a.what)}</td><td>${esc(a.target)}</td><td class="small">${esc(JSON.stringify(a.before))} → ${esc(JSON.stringify(a.after))}</td><td class="small">${esc(a.note)}</td></tr>`).join('')}</table></div>`;
+  $('tab-sources').innerHTML = h;
+}
+
+// ---------------------------------------------------------------- evidence
+const EV = {sub:'cards', fw:'', ind:'', tag:'', cp2:'', q:''};
+function renderEvidence(){
+  const fwOpts = Object.entries(FWKEY).map(([n,k])=>`<option value="${n}" ${EV.fw===n?'selected':''}>Skill ${n} ${esc(D.fw_names[k]||k)}</option>`).join('');
+  const indOpts = Object.keys(IND).map(i=>`<option value="${i}" ${EV.ind===i?'selected':''}>${esc(indName(i))} (${i})</option>`).join('');
+  let rows = D.cards.filter(c => EV.sub==='rejected' ? !c.verified : c.verified);
+  if (EV.fw) rows = rows.filter(c => IND[c.indicator_id].framework_skill===EV.fw);
+  if (EV.ind) rows = rows.filter(c => c.indicator_id===EV.ind);
+  if (EV.tag) rows = rows.filter(c => effTag(c)===EV.tag);
+  if (EV.cp2) rows = rows.filter(c => c.cp2===EV.cp2);
+  if (EV.q) rows = rows.filter(c => (c.quote+' '+c.why).toLowerCase().includes(EV.q.toLowerCase()));
+  let h = `<h2>Evidence</h2>${howBox('evidence')}<div class="subtabs">${[['cards','Cards (quote-verified)'],['rejected','Rejected by quote check'],['notfound','Not found']].map(([k,l])=>`<button class="${EV.sub===k?'on':''}" onclick="EV.sub='${k}';renderEvidence()">${l} (${k==='cards'?D.cards.filter(c=>c.verified).length:k==='rejected'?D.cards.filter(c=>!c.verified).length:D.not_found.length})</button>`).join(' ')}</div>`;
+  if (EV.sub==='notfound'){
+    h += `<div class="panel"><table><tr><th>Document</th><th>Question</th><th>AI log</th></tr>${D.not_found.map(n=>`<tr><td>${src(n.source_id)}</td><td>${ind(n.indicator_id)}</td><td>${esc(n.ai_log_id)}</td></tr>`).join('')||'<tr><td colspan=3 class="muted">none</td></tr>'}</table></div>`;
+    $('tab-evidence').innerHTML = h; return;
+  }
+  h += `<div class="filters"><select onchange="EV.fw=this.value;renderEvidence()"><option value="">All frameworks</option>${fwOpts}</select>
+   <select onchange="EV.ind=this.value;renderEvidence()"><option value="">All questions</option>${indOpts}</select>
+   <select onchange="EV.tag=this.value;renderEvidence()"><option value="">All evidence types</option>${Object.entries(TAGS).map(([t,l])=>`<option value="${t}" ${EV.tag===t?'selected':''}>${l}</option>`).join('')}</select>
+   <select onchange="EV.cp2=this.value;renderEvidence()"><option value="">Any CP2 decision</option>${['accepted','retagged','rejected','pending'].map(t=>`<option ${EV.cp2===t?'selected':''}>${t}</option>`).join('')}</select>
+   <input placeholder="Search quotes" value="${esc(EV.q)}" oninput="EV.q=this.value;clearTimeout(window._t);window._t=setTimeout(renderEvidence,250)">
+   <button class="subtabs" onclick="Object.assign(EV,{fw:'',ind:'',tag:'',cp2:'',q:''});renderEvidence()">Clear</button></div>`;
+  if (EV.ind && D.scores[EV.ind]) { const s=D.scores[EV.ind]; h += `<p class="small">${ind(EV.ind)} score: ${scoreHtml(EV.ind)} ${conf(s.confidence)} — ${esc(plainify(s.working))}</p>`; }
+  h += `<div class="panel"><table><tr><th>Quote</th><th>Question it answers</th><th>Document · page</th><th>Text</th><th>${term('anchor','Level')}</th><th>Evidence type</th><th>${term('quote_check','Quote check')}</th><th>${term('CP2','Checkpoint 2')}</th></tr>
+   ${rows.map(c=>`<tr class="click" onclick="openCard('${c.id}')"><td>${esc(c.id)}</td><td>${ind(c.indicator_id)}</td><td>${src(c.source_id)} p${c.page_no}</td>
+    <td class="small">${esc(c.quote.length>140?c.quote.slice(0,140)+'…':c.quote)}</td><td>${esc(effAnchor(c))}</td><td class="small">${tagLabel(effTag(c))}</td>
+    <td>${c.verified?`<span class="chip ok">${esc(c.match_status)}</span>`:`<span class="chip FAIL">rejected</span>`}</td><td>${status(c.cp2)}</td></tr>`).join('') || '<tr><td colspan=8 class="muted">No cards match.</td></tr>'}</table></div>`;
+  $('tab-evidence').innerHTML = h;
+}
+
+// ---------------------------------------------------------------- scores
+function renderScores(){
+  let h = `<h2>Scores</h2>${howBox('scores', 'Each question is scored 0 (low), 1 (mid) or 2 (high). Click a score to see its quotes.')}`;
+  for (const k of D.fw_order){
+    const f = D.frameworks[k];
+    const ids = k==='change_readiness' ? [] : Object.keys(f.inputs||{});
+    h += `<div class="panel" id="fw-${k}"><h3>${esc(PF[k]?.question || D.fw_names[k])} ${f.result==='INSUFFICIENT'?INS:'<b>'+esc(f.result)+'</b>'} ${conf(f.confidence)}</h3>
+     <div class="q">${fwTitle(k)}</div>${PF[k] ? `<div class="howbox"><b>How it is worked out:</b> ${esc(PF[k].how)}</div>` : ''}
+     <div class="small"><b>For this company:</b></div><div class="calc">${esc(plainify(f.calculation))}</div>`;
+    if (ids.length) h += `<table style="margin-top:8px"><tr><th>Question (hover for how it is scored)</th><th>Score</th><th>${term('confidence','Confidence')}</th><th>Quotes</th><th>Working</th></tr>
+     ${ids.map(i=>{ const s=D.scores[i]||{}; return `<tr><td>${ind(i)} <span class="small muted">(${IND[i].enacted_or_claimed==='claimed'?'what they say':'what they do'})</span></td><td>${scoreHtml(i)}</td><td>${conf(s.confidence)}</td>
+      <td>${s.method==='job_sample' ? esc('job sample: '+(s.sample?.source_ids||[]).join(', ')+' (n='+(s.sample?.n??0)+', matched '+(s.sample?.matched??0)+')') : ((s.evidence_ids||[]).map(cardLink).join(', ')||'—')}</td><td class="small">${esc(plainify(s.working||''))}${s.conflict?` <span class="chip FAIL"${tipA(PT.conflict)}>quotes disagree</span>`:''}</td></tr>`; }).join('')}</table>`;
+    if (k==='structure' && f.dimensions) h += `<p class="small">Dimensions (1 flexible … 3 rigid): ${Object.entries(f.dimensions).map(([d,v])=>`${esc(d.replace('_',' '))}=${v==null?'INSUFFICIENT':v}`).join(' · ')}${f.furthest_dimension?` — furthest from target: <b>${esc(f.furthest_dimension)}</b>`:''}</p>`;
+    if (k==='kotter' && f.stages) h += `<p class="small">Steps: ${Object.entries(f.stages).map(([s,v])=>`${esc(PS[s]||s)}=${v==null?'no evidence':v}`).join(' · ')} — missing (scored 0): ${esc((f.missing||[]).map(s=>PS[s]||s).join(', ')||'none')}; no evidence: ${esc((f.not_evidenced||[]).map(s=>PS[s]||s).join(', ')||'none')}</p>`;
+    if (k==='lewin' && f.forces) h += `<table class="small"><tr><th>Force</th><th>Quote</th><th>Question</th><th>${term('anchor','Level')}</th><th>${term('tier','Tier')}</th><th>Has a number?</th><th>Strength (1–3)</th></tr>${f.forces.map(x=>`<tr><td>${x.side==='driver'?'pushing for change':'holding back'}</td><td>${cardLink(x.card_id)}</td><td>${ind(x.indicator_id)}</td><td>${esc(x.anchor)}</td><td>${x.tier}</td><td>${x.has_number?'yes':'no'}</td><td><b>${x.strength}</b></td></tr>`).join('')}</table>${f.largest_restraint?`<p class="small">Biggest force holding back: ${cardLink(f.largest_restraint.card_id)} (${esc(indName(f.largest_restraint.indicator_id))})</p>`:''}`;
+    if (k==='miles_snow' && f.required_profile) h += `<p class="small">What this strategy needs (Table 4.1): ${Object.entries(f.required_profile).map(([a,b])=>`${esc(a.replace('_',' '))}: <b>${esc(b)}</b>`).join(' · ')}</p>`;
+    h += `</div>`;
+  }
+  $('tab-scores').innerHTML = h;
+}
+
+// ---------------------------------------------------------------- diagnosis
+function renderDiagnosis(){
+  const d = D.diagnosis;
+  let h = `<h2>Diagnosis</h2>${howBox('diagnosis')}<p>${term('overall','Overall verdict')}: <b>${D.overall_visible||!(d.fired||[]).length?esc(d.overall_verdict):'Withheld (trace broken)'}</b> <span class="small muted">${esc(plainify(d.overall_working))}</span></p>
+   <div class="panel"><table><tr><th>Rule</th><th>Verdict</th><th>Status</th><th>Inputs</th><th>Severity and working</th></tr>
+   ${(d.rules||[]).map(r=>`<tr id="rule-${r.id}"><td><b>${rule(r.id)}</b><div class="small muted">${esc(PR[r.id]?.what || plainify(r.condition))}</div></td><td>${esc(r.verdict)}</td>
+    <td>${status(r.status)}${r.hidden?' <span class="chip FAIL">hidden: trace broken</span>':''}<div class="small muted">${esc(plainify(r.reason))}</div></td>
+    <td class="small">${r.inputs.map(i=>`${esc(plainify(i.label))} = <b>${i.value==null?'INSUFFICIENT':esc(i.value)}</b> ${conf(i.confidence)}`).join('<br>')}</td>
+    <td class="small">${r.severity?`<span class="chip ${esc(r.severity)}">${esc(r.severity)}</span> `:''}${esc(plainify(r.severity_working||''))}${r.status==='fired'?`<br><span class="go" onclick="go('trace:${r.id}')">trace →</span>`:''}</td></tr>`).join('')}</table></div>
+   <h2>Problems found (misfits)</h2>${(d.rules||[]).filter(r=>r.status==='fired'&&r.id!=='R8').map(misfitCard).join('')||'<p class="muted">None.</p>'}`;
+  $('tab-diagnosis').innerHTML = h;
+}
+
+// ---------------------------------------------------------------- trace explorer
+const TR = {rule:null};
+function nodeHtml(n){
+  const bad = (n.problems && n.problems.length) || n.ok===false;
+  let label = '', click = '';
+  if (n.type==='verdict') label = esc(n.id);
+  if (n.type==='rule') { label = esc(ruleName(n.id))+' <span class="code">'+esc(n.id)+'</span> ('+esc(n.status)+')'; click=`go('diagnosis:${n.id}')`; }
+  if (n.type==='framework') { label = esc(D.fw_names[n.id]||n.id)+' · '+esc(n.ref)+' = '+esc(n.value); click=`go('scores:${n.id}')`; }
+  if (n.type==='indicator') { label = ind(n.id)+' = '+esc(n.score)+' '+conf(n.confidence); click=`go('evidence:${n.id}')`; }
+  if (n.type==='card') { label = esc(n.id)+' · '+esc(n.tag||'')+' · '+esc(n.anchor||'') + (n.quote?` — “${esc(n.quote.slice(0,70))}…”`:''); click=`openCard('${n.id}')`; }
+  if (n.type==='page') { label = esc(n.title||n.source_id)+' p'+n.page_no+' <span class="code">'+esc(n.source_id)+'</span>'; click=`openPage('${n.source_id}#${n.page_no}')`; }
+  const probs = (n.problems||[]).length ? `<div class="small" style="color:var(--bad)">${n.problems.map(esc).join('; ')}</div>` : '';
+  const kids = (n.children||[]).length ? `<ul>${n.children.map(c=>`<li>${nodeHtml(c)}</li>`).join('')}</ul>` : '';
+  return `<span class="node ${bad?'bad':''}" ${click?`onclick="${click}"`:''}><span class="t">${esc(n.type)}</span>${label}</span>${probs}${kids}`;
+}
+function renderTrace(){
+  const rules = D.trace.rules||[];
+  if (!TR.rule && rules.length) TR.rule = rules[0].rule;
+  const t = rules.find(r=>r.rule===TR.rule);
+  let h = `<h2>Trace explorer</h2>${howBox('trace', 'Every box can be clicked.')}
+   <div class="filters"><select onchange="TR.rule=this.value;renderTrace()">${rules.map(r=>`<option value="${r.rule}" ${r.rule===TR.rule?'selected':''}>${esc(ruleName(r.rule))} (${esc(r.rule)}) — ${r.pass?'complete':'BROKEN'}</option>`).join('')||'<option>No fired rules</option>'}</select></div>`;
+  if (t) h += `<div class="panel">${t.pass?'<span class="chip PASS">chain complete</span>':`<span class="chip FAIL">chain broken</span><div class="calc">${esc(t.broken_reason)}</div>`}
+     <div class="tree" style="margin-top:10px">${nodeHtml(t.chain)}</div>
+     ${(D.trace.options||[]).filter(o=>o.rule===t.rule).map(o=>`<p class="small">Options linked to this rule: ${o.options.map(esc).join(', ')}</p>`).join('')}</div>`;
+  else h += `<p class="muted">No fired rules to trace.</p>`;
+  $('tab-trace').innerHTML = h;
+}
+
+// ---------------------------------------------------------------- evals / ai log / how
+function renderEvals(){
+  const E = D.evals;
+  if (!E) { $('tab-evals').innerHTML = `<h2>Evals</h2><div class="notbuilt">Not built — run <code>evals/run_all_evals.py</code>, then rebuild this dashboard.</div>`; return; }
+  $('tab-evals').innerHTML = `<h2>Evals</h2><p class="muted">From evals/results_latest.json (generated ${esc(E.generated_at)}).</p>
+   <div class="panel"><table><tr><th>#</th><th>Eval</th><th>Method</th><th>Target</th><th>Actual</th><th>Result</th><th>Failures</th></tr>
+   ${E.results.map(r=>`<tr><td>${r.id}</td><td>${esc(r.name)}</td><td class="small">${esc(r.method)}</td><td class="small">${esc(r.target)}</td><td class="small">${esc(r.actual)}</td>
+    <td>${r.pass===true?'<span class="chip PASS">PASS</span>':r.pass===false?'<span class="chip FAIL">FAIL</span>':'<span class="chip INSUFFICIENT">PENDING</span>'}</td>
+    <td class="small">${(r.failures||[]).length?`<details><summary>${r.failures.length}</summary>${r.failures.map(esc).join('<br>')}</details>`:'—'}</td></tr>`).join('')}</table></div>`;
+}
+function renderAILog(){
+  $('tab-ailog').innerHTML = `<h2>AI Use Log</h2><p class="muted">ai_log.jsonl — every extraction and every explanation, with prompt, version, model, pages read, raw output, quote-check result and the consultant's decision (report §7.2).</p>
+   <div class="panel"><table><tr><th>ID</th><th>When</th><th>Step</th><th>Prompt</th><th>Model</th><th>Source / pages</th><th>Quote check</th><th>Consultant decision</th><th>Raw output</th></tr>
+   ${D.ai_log.map(l=>`<tr><td>${esc(l.id)}</td><td class="small">${esc(l.timestamp)}</td><td>${esc(l.step)}</td><td class="small">${esc((l.prompt_file||'').split('/').pop())} v${esc(l.prompt_version)}</td><td class="small">${esc(l.model)}</td>
+    <td class="small">${esc(l.source_id||'')} ${esc((l.pages_read||[]).join(','))}</td><td class="small">${l.quote_match?esc((l.quote_match.verified?'verified ':'rejected ')+l.quote_match.status):'—'}</td>
+    <td class="small">${l.consultant_decision?esc(l.consultant_decision.decision+(l.consultant_decision.by?' by '+l.consultant_decision.by:'')):'—'}</td>
+    <td class="small"><details><summary>show</summary><div class="calc">${esc(l.raw_output)}</div></details></td></tr>`).join('')}</table></div>`;
+}
+function renderHow(){ $('tab-how').innerHTML = D.one_pager_html ? `<div class="panel">${D.one_pager_html}</div>` : `<h2>How it works</h2><div class="notbuilt">Not built — run <code>scripts/build_one_pager.py</code>, then rebuild this dashboard.</div>`; }
+
+// ---------------------------------------------------------------- mermaid (needs internet; falls back to source text)
+function renderMermaidIn(root){
+  if (!window.mermaid) return;
+  const nodes = [...root.querySelectorAll('pre.mermaid:not([data-processed])')];
+  if (!nodes.length) return;
+  // mermaid.run returns a promise: a failure is async, so try/catch alone never caught it
+  const fail = e => { console.warn('DigiFit: diagram could not be drawn; its source is shown instead.', e && (e.message || e.str || e));
+    nodes.forEach(n => { if (!n.querySelector('svg')) n.removeAttribute('data-processed'); }); };
+  try { Promise.resolve(window.mermaid.run({nodes})).catch(fail); } catch(e) { fail(e); }
+}
+
+// ---------------------------------------------------------------- hover help
+const TIP = document.createElement('div'); TIP.id = 'tip'; TIP.setAttribute('role', 'tooltip'); document.body.appendChild(TIP);
+function showTip(el){ TIP.textContent = el.dataset.tip; TIP.style.display = 'block';
+  const r = el.getBoundingClientRect(), w = TIP.offsetWidth, h = TIP.offsetHeight;
+  let x = Math.min(Math.max(8, r.left), window.innerWidth - w - 8), y = r.bottom + 6;
+  if (y + h > window.innerHeight - 8) y = Math.max(8, r.top - h - 6);
+  TIP.style.left = x + 'px'; TIP.style.top = y + 'px'; }
+const hideTip = () => { TIP.style.display = 'none'; };
+document.addEventListener('mouseover', e => { const el = e.target.closest && e.target.closest('[data-tip]'); el ? showTip(el) : hideTip(); });
+document.addEventListener('focusin', e => { const el = e.target.closest && e.target.closest('[data-tip]'); el ? showTip(el) : hideTip(); });
+document.addEventListener('scroll', hideTip, true);
+
+// ---------------------------------------------------------------- boot
+$('hdr').textContent = 'DigiFit — ' + D.run.company;
+$('hdrmeta').textContent = `${D.run.run_id} · status ${D.run.status}`;
+$('nav').innerHTML = TABS.map(([t,l]) => `<button data-t="${t}" onclick="show('${t}')">${l}</button>`).join('');
+renderReport(); renderFlow(); renderSources(); renderEvidence(); renderScores(); renderDiagnosis(); renderTrace(); renderEvals(); renderAILog(); renderHow();
+show((location.hash||'#report').slice(1) in Object.fromEntries(TABS) ? (location.hash||'#report').slice(1) : 'report');
+</script>
+{% endraw %}
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
+<script>
+if (window.mermaid) {
+  const dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+  mermaid.initialize({startOnLoad:false, securityLevel:'loose', theme: dark ? 'dark' : 'default', flowchart:{htmlLabels:true}});
+  renderMermaidIn(document.querySelector('.tab.on'));
+} else {
+  document.querySelectorAll('pre.mermaid').forEach(p => p.insertAdjacentHTML('beforebegin',
+    '<p class="small muted">Offline: Mermaid (cdn.jsdelivr.net) could not load, so the diagram source is shown. Everything else on this page works offline.</p>'));
+}
+</script>
+</body>
+</html>

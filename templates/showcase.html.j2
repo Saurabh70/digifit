@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DigiFit — Under the hood</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.9.0/styles/github.min.css">
+<style>
+:root{--bg:#f7f7f5;--panel:#fff;--ink:#1b1b1b;--muted:#666;--line:#e2e2de;--accent:#e8622c;--accent-soft:#fdeee6;--ok:#2e7d32;--ok-soft:#e3f3e5;
+--bad:#b00020;--bad-soft:#fbe3e6;--grey:#7a7a7a;--grey-soft:#efefef;--code:#f2f2ef;--ai:#fdeee6;--script:#e3f3e5;--human:#e6eefc}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#151515;--panel:#1f1f1f;--ink:#ececec;--muted:#a3a3a3;--line:#333;--accent:#ff8a57;--accent-soft:#3a2418;
+--ok:#7bd88f;--ok-soft:#1d3322;--bad:#ff7a8a;--bad-soft:#3d1c22;--grey:#9a9a9a;--grey-soft:#2a2a2a;--code:#262626;--ai:#3a2418;--script:#1d3322;--human:#1c2540}}
+:root[data-theme="dark"]{--bg:#151515;--panel:#1f1f1f;--ink:#ececec;--muted:#a3a3a3;--line:#333;--accent:#ff8a57;--accent-soft:#3a2418;
+--ok:#7bd88f;--ok-soft:#1d3322;--bad:#ff7a8a;--bad-soft:#3d1c22;--grey:#9a9a9a;--grey-soft:#2a2a2a;--code:#262626;--ai:#3a2418;--script:#1d3322;--human:#1c2540}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+header{padding:16px 24px 6px}header h1{margin:0;font-size:20px}header p{margin:4px 0;color:var(--muted)}
+nav{display:flex;flex-wrap:wrap;gap:4px;padding:0 24px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5}
+nav button{border:0;background:none;color:var(--muted);padding:10px 12px;cursor:pointer;font:inherit;border-bottom:2px solid transparent}
+nav button.on{color:var(--ink);border-bottom-color:var(--accent);font-weight:600}
+main{padding:16px 24px 60px}.sub{display:none}.sub.on{display:block}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px;margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:13px}th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--muted);font-size:12px}
+pre{background:var(--code);padding:10px;border-radius:8px;overflow:auto;font-size:12px;max-height:70vh}
+code{font-family:ui-monospace,Menlo,Consolas,monospace}
+pre.mermaid{background:var(--panel);border:1px solid var(--line)}
+.chip{display:inline-block;border-radius:999px;padding:1px 8px;font-size:12px;font-weight:600}
+.PASS{background:var(--ok-soft);color:var(--ok)}.FAIL{background:var(--bad-soft);color:var(--bad)}.PENDING{background:var(--grey-soft);color:var(--grey)}
+.AI{background:var(--ai)}.Script{background:var(--script)}.Human{background:var(--human)}
+.stages{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.stage{border:1px solid var(--line);border-radius:8px;padding:8px;cursor:pointer}
+.stage b{display:block}
+.files{display:grid;grid-template-columns:280px 1fr;gap:12px}
+.tree{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px;max-height:80vh;overflow:auto;font-size:13px}
+.tree details{margin-left:8px}.tree summary{cursor:pointer;font-weight:600}
+.tree .f{margin-left:22px;cursor:pointer;padding:1px 4px;border-radius:4px}.tree .f:hover,.tree .f.on{background:var(--accent-soft)}
+.viewer{min-width:0}
+.md table{margin:8px 0}.md h1{font-size:18px}.md h2{font-size:16px}.md h3{font-size:14px}
+.fm th{width:140px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.filters input,.filters select{font:inherit;padding:5px 8px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink)}
+.go{color:var(--accent);cursor:pointer;text-decoration:underline dotted}
+.muted{color:var(--muted)}.small{font-size:12px}
+button.t{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:6px;padding:3px 8px;cursor:pointer;font:inherit;font-size:12px}
+@media (max-width:760px){.files{grid-template-columns:1fr}main{padding:12px 16px}nav{padding:0 8px}table{display:block;overflow-x:auto}}
+</style>
+</head>
+<body>
+<header><h1>DigiFit — Under the hood</h1>
+<p>Everything on this page is read from the real repository files when <code>scripts/build_showcase.py</code> runs. Nothing is retyped or summarised by hand. Mermaid diagrams and code colouring need internet (cdn.jsdelivr.net); everything else works offline.</p></header>
+<nav id="nav">
+  <button data-s="how" class="on">How it works</button><button data-s="prompts">All prompts</button><button data-s="files">All skill files</button>
+  <button data-s="evals">Evals</button><button data-s="checks">Checks</button><button data-s="questions">Open questions &amp; spec differences</button>
+</nav>
+<main>
+<section class="sub on" id="s-how">
+  <h2>Pipeline</h2><p class="muted small">Colour: <span class="chip AI">AI (Claude)</span> <span class="chip Script">Script</span> <span class="chip Human">Human</span>. Click a box (or a card below) to see the skill, scripts, files read and files written.</p>
+  <pre class="mermaid" id="mm-flow">{{ esc(mermaid.flow) }}</pre>
+  <div class="stages" id="stagecards"></div>
+  <div class="panel" id="stageinfo"><span class="muted">Select a step.</span></div>
+  <h2>Run state machine</h2><p class="muted small">Edges are labelled with the script that moves the run forward (detected from <code>set_status(...)</code> calls in the scripts).</p>
+  <pre class="mermaid" id="mm-states">{{ esc(mermaid.states) }}</pre>
+  <div class="panel"><table id="statetable"></table></div>
+  <h2>Trace chain</h2>
+  <pre class="mermaid" id="mm-chain">{{ esc(mermaid.chain) }}</pre>
+</section>
+<section class="sub" id="s-prompts">
+  <h2>All prompts</h2>
+  <div class="filters"><input id="pq" placeholder="Search prompts" oninput="renderPrompts()"><select id="pf" onchange="renderPrompts()"><option value="">All frameworks</option></select></div>
+  <p class="small muted">Prompt IDs: {% for p in prompt_ids %}<span class="go" onclick="openPrompt('{{ p }}')">{{ p }}</span>{% if not loop.last %} · {% endif %}{% endfor %}</p>
+  <div id="promptlist"></div>
+</section>
+<section class="sub" id="s-files">
+  <h2>All skill files</h2>
+  <div class="files"><div class="tree" id="tree">{{ tree }}</div><div class="viewer" id="viewer"><div class="panel muted">Pick a file on the left. SKILL.md files show the scripts they call next to them.</div></div></div>
+</section>
+<section class="sub" id="s-evals"></section>
+<section class="sub" id="s-checks"></section>
+<section class="sub" id="s-questions"></section>
+</main>
+<script type="application/json" id="data">{{ data_json }}</script>
+{% raw %}
+<script>
+const D = JSON.parse(document.getElementById('data').textContent);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $ = id => document.getElementById(id);
+const pf = v => v===true?'<span class="chip PASS">PASS</span>':v===false?'<span class="chip FAIL">FAIL</span>':'<span class="chip PENDING">PENDING</span>';
+function show(s){ document.querySelectorAll('.sub').forEach(x=>x.classList.toggle('on', x.id==='s-'+s)); document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on', b.dataset.s===s)); runMermaid(); }
+document.querySelectorAll('nav button').forEach(b => b.onclick = () => show(b.dataset.s));
+function hl(){ if (window.hljs) document.querySelectorAll('pre code:not(.hljs)').forEach(e => { try{ hljs.highlightElement(e);}catch(_){} }); }
+function codeBlock(text, lang){ return `<pre><code class="language-${lang}">${esc(text)}</code></pre>`; }
+
+// --- how it works
+function showStage(id){ const s = D.stages.find(x=>x.id===id); if(!s) return;
+  $('stageinfo').innerHTML = `<h3>${esc(s.name)} <span class="chip ${s.who}">${s.who}</span></h3><table>
+   <tr><th>Skill</th><td>${esc(s.skill)}</td></tr>
+   <tr><th>Scripts</th><td>${s.scripts.map(x=>`<span class="go" onclick="openFile('scripts/${x}')">${esc(x)}</span>`).join(', ')}</td></tr>
+   <tr><th>Reads</th><td>${s.reads.map(esc).join(', ')||'—'}</td></tr><tr><th>Writes</th><td>${s.writes.map(esc).join(', ')||'—'}</td></tr></table>
+   <p class="small muted">Reads/writes detected from the script source (run.load/run.save/append_jsonl … calls).</p>`; }
+window.showStage = showStage;
+$('stagecards').innerHTML = D.stages.map(s=>`<div class="stage ${s.who}" onclick="showStage('${s.id}')"><b>${esc(s.name)}</b><span class="small">${s.who} · ${s.scripts.length} script(s)</span></div>`).join('');
+$('statetable').innerHTML = `<tr><th>Script</th><th>Runs only in status</th><th>Moves run to</th><th>Network?</th></tr>` +
+  Object.entries(D.scripts).filter(([n,s])=>s.allowed_states.length||s.moves_to.length).map(([n,s])=>`<tr><td><span class="go" onclick="openFile('${s.path}')">${esc(n)}</span></td><td class="small">${s.allowed_states.join(', ')}</td><td class="small">${s.moves_to.join(', ')||'—'}</td><td>${s.network?'yes (only allowed here)':'no'}</td></tr>`).join('');
+
+// --- prompts
+const fws = [...new Set(D.prompts.map(p=>p.framework))];
+$('pf').innerHTML += fws.map(f=>`<option>${esc(f)}</option>`).join('');
+function renderPrompts(){
+  const q = $('pq').value.toLowerCase(), f = $('pf').value;
+  const list = D.prompts.filter(p => (!f || p.framework===f) && (!q || (p.id+' '+p.indicator+' '+D.files[p.path].text).toLowerCase().includes(q)));
+  $('promptlist').innerHTML = list.map(p => `<div class="panel" id="p-${esc(p.id)}"><h3>${esc(p.id)} — ${esc(p.indicator)} <span class="small muted">v${esc(p.version)} · ${esc(p.framework)}</span></h3>
+    ${p.anchors.length?`<table><tr><th>Anchor</th><th>Score</th><th>Meaning</th></tr>${p.anchors.map(a=>`<tr><td>${a.anchor}</td><td>${a.score}</td><td>${esc(a.meaning)}</td></tr>`).join('')}</table>`:''}
+    <details><summary>Exact output format</summary>${codeBlock(p.output_format,'markdown')}</details>
+    <details><summary>Full prompt (${esc(p.path)})</summary><div class="md">${D.files[p.path].html||codeBlock(D.files[p.path].text,'markdown')}</div></details>
+    ${p.example?`<details><summary>Example raw output from the latest run (${esc(p.example.run)} · ${esc(p.example.id)} · ${esc(p.example.step)}${p.example.synthetic?' · SYNTHETIC hand-written fixture, not AI':''})</summary>${codeBlock(p.example.raw_output,'json')}</details>`:'<p class="small muted">No ai_log entry for this prompt yet.</p>'}</div>`).join('') || '<p class="muted">No prompt matches.</p>';
+  hl();
+}
+function openPrompt(id){ $('pq').value=''; $('pf').value=''; renderPrompts(); const e=$('p-'+id); if(e) e.scrollIntoView({behavior:'smooth'}); }
+renderPrompts();
+
+// --- files
+function openFile(path){
+  show('files');
+  document.querySelectorAll('.tree .f').forEach(x=>x.classList.toggle('on', x.dataset.path===path));
+  const f = D.files[path]; if (!f) { $('viewer').innerHTML = `<div class="panel">Not in showcase: ${esc(path)}</div>`; return; }
+  let body = '';
+  if (f.kind==='md') body = `<button class="t" onclick="this.nextElementSibling.hidden=!this.nextElementSibling.hidden;this.nextElementSibling.nextElementSibling.hidden=!this.nextElementSibling.nextElementSibling.hidden">view raw / formatted</button><div class="md">${f.html}</div><div hidden>${codeBlock(f.text,'markdown')}</div>`;
+  else if (f.kind==='csv') body = `<table>${f.rows.map((r,i)=>`<tr>${r.map(c=>i?`<td>${esc(c)}</td>`:`<th>${esc(c)}</th>`).join('')}</tr>`).join('')}</table>`;
+  else body = codeBlock(f.text, f.kind==='html'?'xml':f.kind);
+  let side = '';
+  const sk = D.skills.find(s=>s.path===path);
+  if (sk) side = `<div class="panel"><b>Scripts this skill calls</b> ${sk.calls.map(c=>`<span class="go" onclick="openFile('scripts/${c}')">${c}</span>`).join(', ')||'—'}
+     <br><b>Reference files</b> ${sk.refs.map(r=>`<span class="go" onclick="openFile('${r}')">${esc(r.split('/').pop())}</span>`).join(', ')||'—'}</div>
+     ${sk.calls.map(c=>`<details><summary>scripts/${esc(c)}</summary>${codeBlock(D.files['scripts/'+c].text,'python')}</details>`).join('')}`;
+  const sc = D.scripts[path.split('/').pop()];
+  if (sc && path.startsWith('scripts/')) side = `<div class="panel small"><b>Reads:</b> ${sc.reads.map(esc).join(', ')||'—'} · <b>Writes:</b> ${sc.writes.map(esc).join(', ')||'—'} · <b>Status:</b> ${sc.allowed_states.join(', ')||'any'}${sc.moves_to.length?' → '+sc.moves_to.join(', '):''}</div>`;
+  $('viewer').innerHTML = `<div class="panel"><h3>${esc(path)} <span class="small muted">${f.bytes.toLocaleString()} bytes</span></h3>${side}${body}</div>`;
+  hl(); runMermaid();
+}
+
+// --- evals
+(function(){
+  const E = D.evals, P = D.pytest;
+  let h = `<h2>Evals</h2>`;
+  if (!E) h += `<div class="panel">Not built — run evals/run_all_evals.py.</div>`;
+  else h += `<p class="small muted">evals/results_latest.json, generated ${esc(E.generated_at)} — pass ${E.summary.pass}, fail ${E.summary.fail}, pending ${E.summary.pending}.</p><div class="panel"><table>
+    <tr><th>#</th><th>Eval</th><th>Method</th><th>Target</th><th>Actual</th><th>Result</th><th>Last run</th><th>Failures</th><th>Script</th></tr>
+    ${E.results.map(r=>`<tr data-eval="${r.id}"><td>${r.id}</td><td>${esc(r.name)}</td><td class="small">${esc(r.method)}</td><td class="small">${esc(r.target)}</td><td class="small">${esc(r.actual)}</td><td>${pf(r.pass)}</td><td class="small">${esc(r.last_run)}</td>
+     <td class="small">${r.failures.length?`<details><summary>${r.failures.length}</summary>${r.failures.map(esc).join('<br>')}</details>`:'—'}</td><td><span class="go" onclick="openFile('${r.script}')">source</span></td></tr>`).join('')}</table></div>`;
+  h += `<h2>Golden tests (spec §5)</h2>`;
+  if (!P) h += `<div class="panel">No pytest report yet — run pytest.</div>`;
+  else { h += `<p class="small muted">reports/pytest_report.json, written by the conftest hook at ${esc(P.generated_at)} — ${P.summary.passed} passed, ${P.summary.failed} failed.</p><div class="panel"><table><tr><th>Test</th><th>Input</th><th>Expected</th><th>Actual</th><th>Result</th></tr>
+    ${P.golden.map(g=>`<tr><td>${esc(g.name)}<div class="small muted">${esc(g.nodeid)}</div></td><td class="small">${esc(typeof g.input==='string'?g.input:JSON.stringify(g.input))}</td><td class="small">${esc(g.expected)}</td><td class="small">${esc(typeof g.actual==='string'?g.actual:JSON.stringify(g.actual))}</td><td>${pf(g.outcome==='passed'?true:g.outcome==='failed'?false:null)}</td></tr>`).join('')}</table></div>
+    <details class="panel"><summary>All ${P.tests.length} tests</summary><table>${P.tests.map(t=>`<tr><td class="small">${esc(t.nodeid)}</td><td>${pf(t.outcome==='passed'?true:t.outcome==='failed'?false:null)}</td></tr>`).join('')}</table></details>`; }
+  $('s-evals').innerHTML = h;
+})();
+
+// --- checks
+(function(){
+  const runs = [...new Set(D.invariants.flatMap(i=>Object.keys(i.runs)))];
+  let h = `<h2>Checks (run_checks.py)</h2><div class="panel"><table><tr><th>Invariant</th><th>Code that checks it</th>${runs.map(r=>`<th>${esc(r)}</th>`).join('')}</tr>
+   ${D.invariants.map(i=>`<tr data-invariant="${i.id}"><td><b>${esc(i.description)}</b><div class="small muted">${esc(i.id)}</div></td><td><details><summary>show</summary>${codeBlock(i.code,'python')}</details><span class="go small" onclick="openFile('scripts/run_checks.py')">run_checks.py</span></td>
+    ${runs.map(r=>{const x=i.runs[r]; return `<td>${x?pf(x.pass):'—'}${x&&x.problems.length?`<div class="small">${x.problems.map(esc).join('; ')}</div>`:''}</td>`;}).join('')}</tr>`).join('')}</table></div>
+   <h2>Guard tests</h2><div class="panel"><table><tr><th>Test</th><th>Result</th></tr>
+   ${(D.pytest?D.pytest.tests:[]).filter(t=>/test_guards|test_state_machine|test_claimed_vs_enacted/.test(t.nodeid)).map(t=>`<tr><td class="small">${esc(t.nodeid)}</td><td>${pf(t.outcome==='passed'?true:t.outcome==='failed'?false:null)}</td></tr>`).join('')}</table>
+   <p class="small">Sources: ${D.guard_tests.map(g=>`<span class="go" onclick="openFile('${g.split('::')[0]}')">${esc(g)}</span>`).join(' · ')}</p></div>`;
+  $('s-checks').innerHTML = h;
+})();
+
+// --- questions
+$('s-questions').innerHTML = ['docs/OPEN_QUESTIONS.md','docs/SPEC_DIFFS.md'].map(p => D.files[p] ? `<div class="panel md" data-doc="${p}">${D.files[p].html}</div>` : `<div class="panel">${p} missing</div>`).join('');
+
+function runMermaid(){ if (!window.mermaid) return; const n=[...document.querySelectorAll('.sub.on pre.mermaid:not([data-processed])')]; if (!n.length) return; const fail=e=>console.warn('DigiFit: diagram could not be drawn; its source is shown instead.', e&&(e.message||e.str||e));
+  try{ Promise.resolve(mermaid.run({nodes:n})).catch(fail); }catch(e){ fail(e); } }
+</script>
+{% endraw %}
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.9.0/highlight.min.js"></script>
+<script>
+if (window.mermaid) { mermaid.initialize({startOnLoad:false, securityLevel:'loose', theme:(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'default'}); runMermaid(); }
+else document.querySelectorAll('pre.mermaid').forEach(p => p.insertAdjacentHTML('beforebegin','<p class="small muted">Offline: Mermaid could not load from cdn.jsdelivr.net; diagram source shown. The cards and tables below carry the same information.</p>'));
+hl();
+</script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+{
+  "run_id": "RUN-companyx-synthetic",
+  "checked_at": "2026-12-05T19:35:43+05:30",
+  "invariants": [
+    {
+      "id": "required_sources",
+      "description": "Every required source is present or flagged MISSING",
+      "pass": true,
+      "problems": []
+    },
+    {
+      "id": "checkpoint_audit",
+      "description": "CP1 and CP2 both have audit entries",
+      "pass": true,
+      "problems": []
+    },
+    {
+      "id": "accepted_verified",
+      "description": "100% of accepted cards are verified",
+      "pass": true,
+      "problems": []
+    },
+    {
+      "id": "claimed_separation",
+      "description": "Claimed indicators fed only Skill 3",
+      "pass": true,
+      "problems": []
+    },
+    {
+      "id": "fired_rules_traced",
+      "description": "Every fired rule has a complete trace",
+      "pass": true,
+      "problems": []
+    },
+    {
+      "id": "verdicts_map_to_rules",
+      "description": "Every verdict shown maps to a fired rule",
+      "pass": true,
+      "problems": []
+    },
+    {
+      "id": "ai_text_logged",
+      "description": "Every AI-written text is logged in ai_log.jsonl",
+      "pass": true,
+      "problems": []
+    }
+  ],
+  "all_pass": true
+}

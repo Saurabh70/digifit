@@ -1,0 +1,76 @@
+[
+ {
+  "page_no": 1,
+  "indicator_id": "IN-02",
+  "proposed_anchor": "high",
+  "tag": "COMPANY_CLAIM",
+  "quote": "Two new digital platforms, three super-apps and a marketplace are on the way.",
+  "why": "Several new platforms claimed.",
+  "source_id": "SRC-001",
+  "prompt_id": "IN-02",
+  "prompt_version": "fixture",
+  "model": "none — hand-written synthetic fixture (no AI)",
+  "raw_output": "{\"key\": \"B02\", \"file\": \"company_x_investor_deck_fy26.pdf\", \"page_no\": 1, \"indicator_id\": \"IN-02\", \"proposed_anchor\": \"high\", \"tag\": \"COMPANY_CLAIM\", \"quote\": \"Two new digital platforms, three super-apps and a marketplace are on the way.\", \"why\": \"Several new platforms claimed.\"}"
+ },
+ {
+  "page_no": 1,
+  "indicator_id": "IN-03",
+  "proposed_anchor": "high",
+  "tag": "COMPANY_CLAIM",
+  "quote": "Digital is our growth engine: we are building the bank of the future.",
+  "why": "Growth framing.",
+  "source_id": "SRC-001",
+  "prompt_id": "IN-03",
+  "prompt_version": "fixture",
+  "model": "none — hand-written synthetic fixture (no AI)",
+  "raw_output": "{\"key\": \"B03\", \"file\": \"company_x_investor_deck_fy26.pdf\", \"page_no\": 1, \"indicator_id\": \"IN-03\", \"proposed_anchor\": \"high\", \"tag\": \"COMPANY_CLAIM\", \"quote\": \"Digital is our growth engine: we are building the bank of the future.\", \"why\": \"Growth framing.\"}"
+ },
+ {
+  "page_no": 1,
+  "indicator_id": "IN-06",
+  "proposed_anchor": "mid",
+  "tag": "COMPANY_CLAIM",
+  "quote": "Agile squads and product thinking are being embedded everywhere.",
+  "why": "Squads mentioned, not named or staffed.",
+  "source_id": "SRC-001",
+  "prompt_id": "IN-06",
+  "prompt_version": "fixture",
+  "model": "none — hand-written synthetic fixture (no AI)",
+  "raw_output": "{\"key\": \"B04\", \"file\": \"company_x_investor_deck_fy26.pdf\", \"page_no\": 1, \"indicator_id\": \"IN-06\", \"proposed_anchor\": \"mid\", \"tag\": \"COMPANY_CLAIM\", \"quote\": \"Agile squads and product thinking are being embedded everywhere.\", \"why\": \"Squads mentioned, not named or staffed.\"}"
+ },
+ {
+  "page_no": 1,
+  "indicator_id": "IN-07",
+  "proposed_anchor": "high",
+  "tag": "COMPANY_CLAIM",
+  "quote": "A digital council aligns the whole bank behind one vision.",
+  "why": "Digital council claimed.",
+  "source_id": "SRC-001",
+  "prompt_id": "IN-07",
+  "prompt_version": "fixture",
+  "model": "none — hand-written synthetic fixture (no AI)",
+  "raw_output": "{\"key\": \"B05\", \"file\": \"company_x_investor_deck_fy26.pdf\", \"page_no\": 1, \"indicator_id\": \"IN-07\", \"proposed_anchor\": \"high\", \"tag\": \"COMPANY_CLAIM\", \"quote\": \"A digital council aligns the whole bank behind one vision.\", \"why\": \"Digital council claimed.\"}"
+ },
+ {
+  "page_no": 1,
+  "indicator_id": "IN-19",
+  "proposed_anchor": "low",
+  "tag": "COMPANY_CLAIM",
+  "quote": "Leading the transformation journey with a clear digital vision for 2030.",
+  "why": "Slogan only.",
+  "source_id": "SRC-001",
+  "prompt_id": "IN-19",
+  "prompt_version": "fixture",
+  "model": "none — hand-written synthetic fixture (no AI)",
+  "raw_output": "{\"key\": \"B06\", \"file\": \"company_x_investor_deck_fy26.pdf\", \"page_no\": 1, \"indicator_id\": \"IN-19\", \"proposed_anchor\": \"low\", \"tag\": \"COMPANY_CLAIM\", \"quote\": \"Leading the transformation journey with a clear digital vision for 2030.\", \"why\": \"Slogan only.\"}"
+ },
+ {
+  "indicator_id": "IN-04",
+  "not_found": true,
+  "source_id": "SRC-001",
+  "prompt_id": "IN-04",
+  "prompt_version": "fixture",
+  "model": "none — hand-written synthetic fixture (no AI)",
+  "raw_output": "{\"key\": \"NF3\", \"file\": \"company_x_investor_deck_fy26.pdf\", \"indicator_id\": \"IN-04\", \"not_found\": true}"
+ }
+]

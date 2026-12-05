@@ -1,0 +1,9 @@
+id,name,triggered_by,fits_when_text,benefit,risk,assumptions
+OP-01,Separate digital unit or subsidiary,R1;R3,Prospector ambition in a mechanistic core,"Speed, protected exploration",Hard to reintegrate; PSU may need government approval,The core design is too mechanistic to host exploration; leadership can fund and staff a separate unit
+OP-02,Digital embedded in business units,R1;R3,Analyzer with decent horizontal links,Ownership and scale,Core can starve digital,Business units already cooperate across functions; unit heads will own digital targets
+OP-03,Contextual ambidexterity through incentives,R1;R3,Leaders can reset incentives,Little disruption,Slow,Leaders control pay and KPIs; ownership does not block incentive redesign
+OP-04,Cross-functional squads,R2,"Reciprocal initiative, low coordination",Faster joint decisions,Dual reporting confusion,The flagship initiative needs two-way work between four or more functions
+OP-05,Full-time integrator role,R2,Coordination misfit only,Cheap and quick,Another approval layer,The coordination gap is the main misfit; one person can be given cross-functional authority
+OP-06,Digital council,R2;R6,Coordination or tech-only transformation,Visible cross-functional forum,Talk without authority,Senior leaders will attend and the council gets decision rights
+OP-07,Close the missing Kotter stages,R4;R6;R7,Execution stall / say-do gap,Builds on work under way,Needs sustained sponsorship,Early Kotter stages are in place; the sponsor stays for the later stages
+OP-08,Reduce the largest restraining force,R5,Low readiness,Removes resistance at source,May need negotiation,The largest restraint can be acted on by management (e.g. training for attrition)

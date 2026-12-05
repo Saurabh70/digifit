@@ -1,0 +1,41 @@
+kind,key,decision,new_tag,new_anchor,note
+source,company_x_annual_report_fy26.pdf,approve,,,synthetic fixture source
+source,company_x_governance_report_fy26.pdf,approve,,,synthetic fixture source
+source,company_x_brsr_fy26.pdf,approve,,,synthetic fixture source
+source,company_x_news_fy26.pdf,approve,,,synthetic fixture source
+source,company_x_investor_deck_fy26.pdf,approve,,,synthetic fixture source
+card,K01,accept,,,
+card,K02,accept,,,
+card,K03,accept,,,
+card,K04,accept,,,
+card,K05,accept,,,
+card,K06,accept,,,
+card,K07,accept,,,
+card,K08,accept,,,
+card,K09,accept,,,
+card,K10,accept,,,
+card,K11,retag,FACT,,"A platform launch is a verifiable, disclosed event"
+card,K12,accept,,,
+card,K13,accept,,,
+card,K14,accept,,,
+card,K15,accept,,,
+card,K16,accept,,,
+card,K17,accept,,,
+card,K18,accept,,,
+card,K19,accept,,,
+card,K20,accept,,,
+card,K21,accept,,,
+card,K22,accept,,,
+card,K23,accept,,,
+card,K24,accept,,,
+card,K25,accept,,,
+card,K26,reject,,,"Failed quote check"
+card,K27,reject,,,"About overall business growth, not how digital is framed"
+card,N01,accept,,,
+card,N02,accept,,,
+card,B01,accept,,,
+card,B02,accept,,,
+card,B03,accept,,,
+card,B04,accept,,,
+card,B05,accept,,,
+card,B06,accept,,,

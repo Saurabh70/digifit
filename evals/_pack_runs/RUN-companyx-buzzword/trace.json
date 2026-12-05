@@ -1,0 +1,16 @@
+{
+  "run_id": "RUN-companyx-buzzword",
+  "checked_at": "2026-12-05T19:35:47+05:30",
+  "rules": [],
+  "options": [],
+  "overall": {
+    "verdict": "Fit",
+    "pass": true,
+    "fired_rules": []
+  },
+  "summary": {
+    "fired": 0,
+    "passed": 0,
+    "failed": []
+  }
+}

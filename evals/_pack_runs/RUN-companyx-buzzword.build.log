@@ -1,0 +1,178 @@
+$ /Users/saurabhkumar/Desktop/DWO Tool/.venv/bin/python new_run.py --company Company X (synthetic) --sector banking --size large --ownership private --domain company-x.example --synthetic --runs-dir /Users/saurabhkumar/Desktop/DWO Tool/evals/_pack_runs --run-id RUN-companyx-buzzword
+Created RUN-companyx-buzzword at /Users/saurabhkumar/Desktop/DWO Tool/evals/_pack_runs/RUN-companyx-buzzword (status CREATED)
+
+$ /Users/saurabhkumar/Desktop/DWO Tool/.venv/bin/python log_source.py --run /Users/saurabhkumar/Desktop/DWO Tool/evals/_pack_runs/RUN-companyx-buzzword --file /Users/saurabhkumar/Desktop/DWO Tool/fixtures/company_x_synthetic/pdfs/company_x_investor_deck_fy26.pdf --title Company X Bank — Investor Presentation Q4 FY2025-26 (SYNTHETIC) --doc-type investor_deck --fy FY2025-26 --url synthetic://company-x/company_x_investor_deck_fy26.pdf --note SYNTHETIC fixture
+SRC-001 Company X Bank — Investor Presentation Q4 FY2025-26 (SYNTHETIC) | investor_deck tier 2 | FY2025-26 | 1 pages | sha256 d600b72af87e…
+
+$ /Users/saurabhkumar/Desktop/DWO Tool/.venv/bin/python log_source.py --run /Users/saurabhkumar/Desktop/DWO Tool/evals/_pack_runs/RUN-companyx-buzzword --missing annual_report --note not part of the synthetic buzzword pack
+SRC-002 MISSING annual_report (tier 1): not part of the synthetic buzzword pack
+
+$ /Users/saurabhkumar/Desktop/DWO Tool/.venv/bin/python log_source.py --run /Users/saurabhkumar/Desktop/DWO Tool/evals/_pack_runs/RUN-companyx-buzzword --missing governance_report --note not part of the synthetic buzzword pack
+SRC-003 MISSING governance_report (tier 1): not part of the synthetic buzzword pack
+
+$ /Users/saurabhkumar/Desktop/DWO Tool/.venv/bin/python log_source.py --run /Users/saurabhkumar/Desktop/DWO Tool/evals/_pack_runs/RUN-companyx-buzzword --missing brsr --note not part of the synthetic buzzword pack
+SRC-004 MISSING brsr (tier 1): not part of the synthetic buzzword pack
+
+$ /Users/saurabhkumar/Desktop/DWO Tool/.venv/bin/python log_source.py --run /Users/saurabhkumar/Desktop/DWO Tool/evals/_pack_runs/RUN-companyx-buzzword --missing earnings_call --note not part of the synthetic buzzword pack
+SRC-005 MISSING earnings_call (tier 2): not part of the synthetic buzzword pack
+
+$ /Users/saurabhkumar/Desktop/DWO Tool/.venv/bin/python extract_pages.py --run /Users/saurabhkumar/Desktop/DWO Tool/evals/_pack_runs/RUN-companyx-buzzword --all
+SRC-001: 1 pages, 598 chars, 0 image-only page(s)
+
+$ /Users/saurabhkumar/Desktop/DWO Tool/.venv/bin/python apply_review.py --run /Users/saurabhkumar/Desktop/DWO Tool/evals/_pack_runs/RUN-companyx-buzzword --make-cp1
+Wrote /Users/saurabhkumar/Desktop/DWO Tool/evals/_pack_runs/RUN-companyx-buzzword/cp1_review.csv — status CP1_PENDING. Waiting for the consultant.
+  SRC-001  T2  FY2025-26     1p  PRESENT  Company X Bank — Investor Presentation Q4 FY2025-26 (SYNTHETIC)
+  SRC-002  T1  -             0p  MISSING  MISSING — annual_report
+  SRC-003  T1  -             0p  MISSING  MISSING — governance_report
+  SRC-004  T1  -             0p  MISSING  MISSING — brsr
+  SRC-005  T2  -             0p  MISSING  MISSING — earnings_call
+
+$ /Users/saurabhkumar/Desktop/DWO Tool/.venv/bin/python apply_review.py --run /Users/saurabhkumar/Desktop/DWO Tool/evals/_pack_runs/RUN-companyx-buzzword --cp1 --reviewer fixture: review_decisions.csv --decide SRC-001=approve:synthetic fixture source
+CP1 applied by fixture: review_decisions.csv: SRC-001=approved — status EXTRACTING
+
+$ /Users/saurabhkumar/Desktop/DWO Tool/.venv/bin/python find_pages.py /Users/saurabhkumar/Desktop/DWO Tool/evals/_pack_runs/RUN-companyx-buzzword SRC-001 IN-01
+0 keyword hits for IN-01 in SRC-001 → not_found recorded (not_found); no pages read
+
+$ /Users/saurabhkumar/Desktop/DWO Tool/.venv/bin/python find_pages.py /Users/saurabhkumar/Desktop/DWO Tool/evals/_pack_runs/RUN-companyx-buzzword SRC-001 IN-02
+IN-02 in SRC-001: top 1 page(s) — read only these
+  1. p1    3 keyword(s), 3 hit(s) [digital platform×1, app×1, marketplace×1]
+      …egy We are becoming an AI-first, platform-led bank where digital drives half of all growth. Two new digital platforms, three super-apps and a marketplace are on the way. Digital is our growth engine: …
+pages read so far: 1 of 1 total
+
+$ /Users/saurabhkumar/Desktop/DWO Tool/.venv/bin/python find_pages.py /Users/saurabhkumar/Desktop/DWO Tool/evals/_pack_runs/RUN-companyx-buzzword SRC-001 IN-03
+IN-03 in SRC-001: top 1 page(s) — read only these
+  1. p1    5 keyword(s), 10 hit(s) [digital×5, growth×2, growth engine×1, transformation×1, AI×1]
+      …estor Presentation Q4 FY2025-26 SYNTHETIC document for testing DigiFit. Strategy We are becoming an AI-first, platform-led bank where digital drives half of all growth. Two new digital platforms, thre…
+pages read so far: 1 of 1 total
+
+$ /Users/saurabhkumar/Desktop/DWO Tool/.venv/bin/python find_pages.py /Users/saurabhkumar/Desktop/DWO Tool/evals/_pack_runs/RUN-companyx-buzzword SRC-001 IN-06
+IN-06 in SRC-001: top 1 page(s) — read only these
+  1. p1    1 keyword(s), 1 hit(s) [squad×1]
+      …etplace are on the way. Digital is our growth engine: we are building the bank of the future. Agile squads and product thinking are being embedded everywhere. A digital council aligns the whole bank b…
+pages read so far: 1 of 1 total
+
+$ /Users/saurabhkumar/Desktop/DWO Tool/.venv/bin/python find_pages.py /Users/saurabhkumar/Desktop/DWO Tool/evals/_pack_runs/RUN-companyx-buzzword SRC-001 IN-07
+IN-07 in SRC-001: top 1 page(s) — read only these
+  1. p1    2 keyword(s), 2 hit(s) [council×1, digital council×1]
+      …building the bank of the future. Agile squads and product thinking are being embedded everywhere. A digital council aligns the whole bank behind one vision. Leading the transformation journey with a c…
+pages read so far: 1 of 1 total
+
+$ /Users/saurabhkumar/Desktop/DWO Tool/.venv/bin/python find_pages.py /Users/saurabhkumar/Desktop/DWO Tool/evals/_pack_runs/RUN-companyx-buzzword SRC-001 IN-19
+IN-19 in SRC-001: top 1 page(s) — read only these
+  1. p1    1 keyword(s), 2 hit(s) [vision×2]
+      … product thinking are being embedded everywhere. A digital council aligns the whole bank behind one vision. Leading the transformation journey with a clear digital vision for 2030. …
+pages read so far: 1 of 1 total
+
+$ /Users/saurabhkumar/Desktop/DWO Tool/.venv/bin/python find_pages.py /Users/saurabhkumar/Desktop/DWO Tool/evals/_pack_runs/RUN-companyx-buzzword SRC-001 IN-04
+0 keyword hits for IN-04 in SRC-001 → not_found recorded (not_found); no pages read
+
+SKIPPED B01 IN-01 SRC-001 p1: page not returned by find_pages.py (keyword miss)
+$ /Users/saurabhkumar/Desktop/DWO Tool/.venv/bin/python add_card.py --run /Users/saurabhkumar/Desktop/DWO Tool/evals/_pack_runs/RUN-companyx-buzzword --batch /Users/saurabhkumar/Desktop/DWO Tool/evals/_pack_runs/RUN-companyx-buzzword/fixture_batch.json --log --step fixture --model none — hand-written fixture
+EV-001 IN-02 SRC-001 p1 high/COMPANY_CLAIM: VERIFIED (exact, 100.0)
+EV-002 IN-03 SRC-001 p1 high/COMPANY_CLAIM: VERIFIED (exact, 100.0) [off-source doc type]
+EV-003 IN-06 SRC-001 p1 mid/COMPANY_CLAIM: VERIFIED (exact, 100.0) [off-source doc type]
+EV-004 IN-07 SRC-001 p1 high/COMPANY_CLAIM: VERIFIED (exact, 100.0) [off-source doc type]
+EV-005 IN-19 SRC-001 p1 low/COMPANY_CLAIM: VERIFIED (exact, 100.0)
+DUPLICATE: IN-04 SRC-001 — not_found already recorded
+summary: {'added': 5, 'duplicate': 1}
+
+$ /Users/saurabhkumar/Desktop/DWO Tool/.venv/bin/python apply_review.py --run /Users/saurabhkumar/Desktop/DWO Tool/evals/_pack_runs/RUN-companyx-buzzword --make-cp2
+Wrote /Users/saurabhkumar/Desktop/DWO Tool/evals/_pack_runs/RUN-companyx-buzzword/cp2_review.csv — 5 verified card(s) to review, 0 rejected by the quote check. Status CP2_PENDING.
+
+$ /Users/saurabhkumar/Desktop/DWO Tool/.venv/bin/python apply_review.py --run /Users/saurabhkumar/Desktop/DWO Tool/evals/_pack_runs/RUN-companyx-buzzword --cp2 --reviewer fixture: review_decisions.csv --decide EV-001=accept: EV-002=accept: EV-003=accept: EV-004=accept: EV-005=accept:
+CP2 applied by fixture: review_decisions.csv: {'accepted': 5, 'retagged': 0, 'rejected': 0} — status SCORING
+
+$ /Users/saurabhkumar/Desktop/DWO Tool/.venv/bin/python score_miles_snow.py --run /Users/saurabhkumar/Desktop/DWO Tool/evals/_pack_runs/RUN-companyx-buzzword
+[Skill 3] Miles and Snow — RUN-companyx-buzzword
+  IN-01 Digital revenue or growth targets            score=INSUFFICIENT conf=Insufficient cards=-
+  IN-02 New digital products or platforms            score=2            conf=Low          cards=EV-001
+  IN-03 How digital is framed                        score=2            conf=Low          cards=EV-002
+  IN-04 Named digital owner and budget               score=INSUFFICIENT conf=Insufficient cards=-
+  calculation: IN-01=INSUFFICIENT + IN-02=2 + IN-03=2 → INSUFFICIENT (no evidence for IN-01)
+  RESULT: INSUFFICIENT   confidence: Insufficient
+  indicators used: IN-02, IN-03
+
+$ /Users/saurabhkumar/Desktop/DWO Tool/.venv/bin/python score_thompson.py --run /Users/saurabhkumar/Desktop/DWO Tool/evals/_pack_runs/RUN-companyx-buzzword
+[Skill 4] Thompson — RUN-companyx-buzzword
+  IN-05 Functions per flagship initiative            score=INSUFFICIENT conf=Insufficient cards=-
+  IN-06 Cross-functional teams or squads             score=1            conf=Low          cards=EV-003
+  IN-07 Integrator roles or digital council          score=2            conf=Low          cards=EV-004
+  IN-08 Shared KPIs across functions                 score=INSUFFICIENT conf=Insufficient cards=-
+  calculation: required: IN-05=INSUFFICIENT → INSUFFICIENT; actual: IN-06=1, IN-07=2, IN-08=INSUFFICIENT → 3 (reciprocal / mutual adjustment)
+  RESULT: required INSUFFICIENT, actual 3   confidence: Low
+  indicators used: IN-06, IN-07
+
+$ /Users/saurabhkumar/Desktop/DWO Tool/.venv/bin/python score_structure.py --run /Users/saurabhkumar/Desktop/DWO Tool/evals/_pack_runs/RUN-companyx-buzzword
+[Skill 5] Mechanistic/organic — RUN-companyx-buzzword (posture read from miles_snow: INSUFFICIENT)
+  IN-09 Digital head's reporting line                score=INSUFFICIENT conf=Insufficient cards=-
+  IN-10 Delegation of authority                      score=INSUFFICIENT conf=Insufficient cards=-
+  IN-11 Formalisation language                       score=INSUFFICIENT conf=Insufficient cards=-
+  IN-12 Layers between digital teams and CEO         score=INSUFFICIENT conf=Insufficient cards=-
+  IN-13 Product/agile roles in postings              score=INSUFFICIENT conf=Insufficient cards=-
+  calculation: centralisation(IN-10)=INSUFFICIENT, formalisation(IN-11)=INSUFFICIENT, hierarchy(IN-12)=INSUFFICIENT, role_flexibility(IN-13)=INSUFFICIENT, digital_proximity(IN-09)=INSUFFICIENT → 0 scored dimension(s) < 3 → INSUFFICIENT
+  RESULT: INSUFFICIENT   confidence: Insufficient
+  indicators used: -
+
+$ /Users/saurabhkumar/Desktop/DWO Tool/.venv/bin/python score_ambidexterity.py --run /Users/saurabhkumar/Desktop/DWO Tool/evals/_pack_runs/RUN-companyx-buzzword
+[Skill 6] Ambidexterity — RUN-companyx-buzzword
+  IN-14 Separate digital unit or subsidiary          score=INSUFFICIENT conf=Insufficient cards=-
+  IN-15 Dedicated digital budget                     score=INSUFFICIENT conf=Insufficient cards=-
+  IN-16 Links between digital unit and core          score=INSUFFICIENT conf=Insufficient cards=-
+  IN-22 Digital KPIs in KMP remuneration             score=INSUFFICIENT conf=Insufficient cards=-
+  calculation: Structural (IN-14=2 and IN-15≥1): IN-14=INSUFFICIENT, IN-15=INSUFFICIENT → unknown; Integrated (IN-14≤1 and IN-16=2): IN-16=INSUFFICIENT → unknown → IN-14 and IN-16 both missing → INSUFFICIENT
+  RESULT: INSUFFICIENT   confidence: Insufficient
+  indicators used: -
+
+$ /Users/saurabhkumar/Desktop/DWO Tool/.venv/bin/python score_kotter.py --run /Users/saurabhkumar/Desktop/DWO Tool/evals/_pack_runs/RUN-companyx-buzzword
+[Skill 7] Kotter — RUN-companyx-buzzword
+  IN-17 Urgency in chair/CEO letter                  score=INSUFFICIENT conf=Insufficient cards=-
+  IN-18 Guiding coalition                            score=INSUFFICIENT conf=Insufficient cards=-
+  IN-19 Vision with measurable targets               score=0            conf=Low          cards=EV-005
+  IN-20 Consistency across four earnings calls       score=INSUFFICIENT conf=Insufficient cards=-
+  IN-21 Reported digital metrics                     score=INSUFFICIENT conf=Insufficient cards=-
+  IN-22 Digital KPIs in KMP remuneration             score=INSUFFICIENT conf=Insufficient cards=-
+  missing stages (0): ['S3'];  not evidenced (INSUFFICIENT): ['S1', 'S2', 'S4', 'S5', 'S6', 'S7', 'S8']
+  calculation: unfreeze: S1=INSUFFICIENT, S2=INSUFFICIENT, S3=0, S4=INSUFFICIENT → avg 0.0; change: S5=INSUFFICIENT, S6=INSUFFICIENT, S7=INSUFFICIENT → avg INSUFFICIENT; refreeze: S8=INSUFFICIENT → avg INSUFFICIENT → current phase = none (no phase with average ≥ 1)
+  RESULT: none (no phase with average ≥ 1)   confidence: Low
+  indicators used: IN-19
+
+$ /Users/saurabhkumar/Desktop/DWO Tool/.venv/bin/python score_lewin.py --run /Users/saurabhkumar/Desktop/DWO Tool/evals/_pack_runs/RUN-companyx-buzzword
+[Skill 8] Lewin — RUN-companyx-buzzword
+  IN-23 Driving forces cited                         score=INSUFFICIENT conf=Insufficient cards=-
+  IN-24 Workforce restraints                         score=INSUFFICIENT conf=Insufficient cards=-
+  IN-25 Skill restraints                             score=INSUFFICIENT conf=Insufficient cards=-
+  IN-26 Legacy systems as a constraint               score=INSUFFICIENT conf=Insufficient cards=-
+  calculation: no accepted evidence for drivers (IN-23) → INSUFFICIENT (missing is not absent)
+  RESULT: INSUFFICIENT   confidence: Insufficient
+  indicators used: -
+
+$ /Users/saurabhkumar/Desktop/DWO Tool/.venv/bin/python diagnose.py --run /Users/saurabhkumar/Desktop/DWO Tool/evals/_pack_runs/RUN-companyx-buzzword
+[Skill 9] Diagnosis — RUN-companyx-buzzword
+  posture: INSUFFICIENT (Insufficient)   readiness: INSUFFICIENT (Insufficient)
+  R1 Structural misfit                NOT_EVALUABLE  INSUFFICIENT input(s): posture; centralisation (IN-10); formalisation (IN-11)
+  R2 Coordination misfit              NOT_EVALUABLE  INSUFFICIENT input(s): required coordination
+  R3 Ambidexterity gap                NOT_EVALUABLE  INSUFFICIENT input(s): posture; ambidexterity
+  R4 Execution stall                  NOT_EVALUABLE  INSUFFICIENT input(s): avg(S6–S8)
+  R5 Low readiness                    NOT_EVALUABLE  INSUFFICIENT input(s): Lewin net
+  R6 Technology-only transformation   NOT_EVALUABLE  INSUFFICIENT input(s): posture; IN-15 Dedicated digital budget; structure class
+  R7 Say-do gap                       NOT_EVALUABLE  INSUFFICIENT input(s): posture_sum
+  R8 Tension, not resolved            NOT_FIRED      no indicator has conflicting evidence
+  OVERALL VERDICT: Fit  (no misfit rule fired; fired: none; not evaluable: R1, R2, R3, R4, R5, R6, R7)
+
+$ /Users/saurabhkumar/Desktop/DWO Tool/.venv/bin/python select_options.py --run /Users/saurabhkumar/Desktop/DWO Tool/evals/_pack_runs/RUN-companyx-buzzword
+[Skill 9] Options — RUN-companyx-buzzword
+  no misfit rule fired → no options
+
+$ /Users/saurabhkumar/Desktop/DWO Tool/.venv/bin/python trace_check.py --run /Users/saurabhkumar/Desktop/DWO Tool/evals/_pack_runs/RUN-companyx-buzzword
+[trace] RUN-companyx-buzzword: 0/0 fired rule(s) have a complete chain
+
+$ /Users/saurabhkumar/Desktop/DWO Tool/.venv/bin/python run_checks.py --run /Users/saurabhkumar/Desktop/DWO Tool/evals/_pack_runs/RUN-companyx-buzzword
+[checks] RUN-companyx-buzzword
+  PASS  Every required source is present or flagged MISSING
+  PASS  CP1 and CP2 both have audit entries
+  PASS  100% of accepted cards are verified
+  PASS  Claimed indicators fed only Skill 3
+  PASS  Every fired rule has a complete trace
+  PASS  Every verdict shown maps to a fired rule
+  PASS  Every AI-written text is logged in ai_log.jsonl
+

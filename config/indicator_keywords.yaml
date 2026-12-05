@@ -1,0 +1,357 @@
+# Page targeting for Skill 2 (scripts/find_pages.py).
+# Matching: case-insensitive, whole words, plural-tolerant (last word may add s/es; a final y may become ies),
+# any whitespace between words. Ligatures (ﬁ ﬂ) and soft hyphens are normalised first.
+# Ranking: pages with more DIFFERENT keywords hit come first; ties are broken by total hits, then page number
+# (OPEN_QUESTIONS Q26). Pages with zero hits are never returned.
+# These lists were written from the indicator definitions and common Indian filing wording
+# (annual report, CG report, BRSR, investor deck, earnings call), not from any one company's text.
+
+settings:
+  top_n: 12            # pages returned per (source, indicator) unless --top is given
+  snippet_chars: 200   # characters of context shown around the first hit
+
+indicators:
+  IN-01:  # Digital revenue or growth targets
+    - digital revenue
+    - online revenue
+    - online sales
+    - digital sales
+    - e-commerce
+    - ecommerce
+    - digital channel
+    - online channel
+    - omni-channel
+    - omnichannel
+    - share of revenue
+    - target
+    - by FY
+    - digital penetration
+  IN-02:  # New digital products or platforms
+    - launched
+    - new platform
+    - digital platform
+    - mobile app
+    - app
+    - website
+    - marketplace
+    - super-app
+    - digital product
+    - online store
+    - rolled out
+    - went live
+    - developed
+  IN-03:  # How digital is framed
+    - digital
+    - growth engine
+    - growth
+    - efficiency
+    - cost saving
+    - cost optimisation
+    - productivity
+    - transformation
+    - customer experience
+    - automation
+    - artificial intelligence
+    - AI
+  IN-04:  # Named digital owner and budget
+    - Chief Digital Officer
+    - CDO
+    - Chief Technology Officer
+    - CTO
+    - Chief Information Officer
+    - CIO
+    - Head of Digital
+    - Head of Technology
+    - technology budget
+    - digital budget
+    - IT budget
+    - investment in technology
+    - responsible for digital
+  IN-05:  # Functions per flagship initiative
+    - cross-functional
+    - functions
+    - brings together
+    - feed into
+    - end-to-end
+    - journey
+    - merchandising
+    - supply chain
+    - marketing
+    - buying
+    - design
+    - credit
+    - operations
+    - collaboration
+  IN-06:  # Cross-functional teams or squads
+    - squad
+    - cross-functional team
+    - agile team
+    - pod
+    - product team
+    - tribe
+    - scrum
+    - working alongside
+    - data science team
+    - staffed
+    - multidisciplinary
+  IN-07:  # Integrator roles or digital council
+    - Centre of Excellence
+    - Center of Excellence
+    - CoE
+    - steering committee
+    - council
+    - digital council
+    - integrator
+    - programme office
+    - transformation office
+    - PMO
+    - working group
+    - task force
+  IN-08:  # Shared KPIs across functions
+    - KPI
+    - key performance indicator
+    - KRA
+    - key result area
+    - balanced scorecard
+    - scorecard
+    - shared metric
+    - common metric
+    - measured on
+    - performance management
+    - jointly accountable
+  IN-09:  # Digital head's reporting line
+    - reports to
+    - reporting to
+    - reporting line
+    - Executive Committee
+    - management committee
+    - leadership team
+    - senior management
+    - Head of Digital
+    - Chief Digital Officer
+    - Chief Technology Officer
+    - CTO
+    - organisation structure
+    - organizational structure
+  IN-10:  # Delegation of authority
+    - delegation of authority
+    - delegation
+    - delegated
+    - authority matrix
+    - financial limits
+    - approved by the Board
+    - approval of the Board
+    - powers
+    - decentralised
+    - centralised
+    - empowered
+    - sanction
+  IN-11:  # Formalisation language
+    - policy
+    - policies
+    - procedure
+    - standard operating procedure
+    - SOP
+    - framework
+    - guidelines
+    - documented
+    - compliance
+    - agile
+    - iterative
+    - experimentation
+    - test and learn
+  IN-12:  # Layers between digital teams and CEO
+    - reports to
+    - reporting line
+    - layers
+    - hierarchy
+    - organisation structure
+    - organizational structure
+    - levels
+    - span of control
+    - head of
+    - senior management
+    - flat
+  IN-13:  # Product/agile roles in postings
+    - product manager
+    - product owner
+    - scrum master
+    - agile coach
+    - data scientist
+    - data engineer
+    - software engineer
+    - developer
+    - UX
+    - full stack
+    - machine learning
+    - analyst
+  IN-14:  # Separate digital unit or subsidiary
+    - digital unit
+    - Digital Banking Unit
+    - business unit
+    - digital subsidiary
+    - subsidiary
+    - Centre of Excellence
+    - Center of Excellence
+    - digital business
+    - e-commerce business
+    - separate unit
+    - wholly owned subsidiary
+    - digital arm
+    - innovation lab
+    - technology centre
+  IN-15:  # Dedicated digital budget
+    - investment in technology
+    - investments in technology
+    - technology investment
+    - digital investment
+    - capital expenditure
+    - capex
+    - IT spend
+    - technology spend
+    - IT expenditure
+    - budget
+    - allocated
+    - substantial investment
+  IN-16:  # Links between digital unit and core
+    - integration
+    - integrated
+    - embedded
+    - alongside
+    - works with
+    - business teams
+    - core business
+    - business-led
+    - joint
+    - interlock
+    - collaboration
+  IN-17:  # Urgency in chair/CEO letter
+    - Dear Shareholders
+    - Message from the Chairman
+    - Letter from the Managing Director
+    - digital
+    - must
+    - imperative
+    - urgent
+    - no longer optional
+    - transform
+    - technology
+    - future-ready
+    - enabler
+  IN-18:  # Guiding coalition
+    - Board Committee
+    - Committees of the Board
+    - Technology Committee
+    - IT Strategy Committee
+    - Risk Management Committee
+    - Executive Committee
+    - steering committee
+    - Chief Digital Officer
+    - CDO
+    - CTO
+    - Chief Technology Officer
+    - Digital / Technology
+    - technology expertise
+  IN-19:  # Vision with measurable targets
+    - vision
+    - aspire
+    - aspiration
+    - target
+    - by FY
+    - by 2030
+    - goal
+    - roadmap
+    - strategic priorities
+    - milestone
+    - medium term
+  IN-20:  # Consistency across four earnings calls
+    - digital
+    - online
+    - e-commerce
+    - app
+    - technology
+    - omnichannel
+    - omni-channel
+    - AI
+    - platform
+    - website
+    - data
+  IN-21:  # Reported digital metrics
+    - online revenue
+    - online sales
+    - online
+    - digital channels
+    - digital transactions
+    - app downloads
+    - active users
+    - contribution
+    - e-commerce
+    - digital share
+    - members
+    - omnichannel
+  IN-22:  # Digital KPIs in KMP remuneration
+    - remuneration
+    - variable pay
+    - performance linked
+    - incentive
+    - Long Term Incentive
+    - KMP
+    - Key Managerial Personnel
+    - scorecard
+    - commission
+    - bonus
+    - Nomination and Remuneration
+    - performance evaluation
+  IN-23:  # Driving forces cited
+    - digitalisation
+    - digitization
+    - e-commerce
+    - competition
+    - consumer preferences
+    - quick commerce
+    - artificial intelligence
+    - generative AI
+    - disruption
+    - customers increasingly
+    - fintech
+    - UPI
+    - technology adoption
+  IN-24:  # Workforce restraints
+    - union
+    - trade union
+    - strike
+    - layoff
+    - retrenchment
+    - voluntary retirement
+    - VRS
+    - industrial relations
+    - labour dispute
+    - lockout
+    - collective bargaining
+    - workforce reduction
+  IN-25:  # Skill restraints
+    - attrition
+    - turnover rate
+    - permanent employees
+    - training
+    - skill upgradation
+    - training hours
+    - employees trained
+    - retention
+    - learning and development
+    - upskilling
+    - reskilling
+    - talent
+  IN-26:  # Legacy systems as a constraint
+    - legacy
+    - legacy system
+    - core banking
+    - ERP
+    - outdated
+    - modernisation
+    - modernization
+    - migration
+    - technical debt
+    - mainframe
+    - SAP
+    - constraint

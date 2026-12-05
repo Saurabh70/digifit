@@ -1,0 +1,206 @@
+{
+  "miles_snow": {
+    "result": "Prospector",
+    "posture_sum": 5,
+    "indicators_used": [
+      "IN-01",
+      "IN-02",
+      "IN-03",
+      "IN-04"
+    ],
+    "calculation": "IN-01=2 + IN-02=2 + IN-03=1 = 5 → Prospector (Reactor test: IN-01=2, IN-04=1 → not Reactor)",
+    "inputs": {
+      "IN-01": 2,
+      "IN-02": 2,
+      "IN-03": 1,
+      "IN-04": 1
+    },
+    "confidence": "Low",
+    "required_profile": {
+      "centralisation": "Low",
+      "coordination": "Mutual adjustment, teams",
+      "digital_housing": "Integrated or strong separate unit",
+      "structure_target": "organic"
+    },
+    "computed_at": "2026-12-05T19:31:09+05:30"
+  },
+  "thompson": {
+    "result": "required 2, actual INSUFFICIENT",
+    "required": 2,
+    "actual": null,
+    "actual_lower_bound": null,
+    "indicators_used": [
+      "IN-05"
+    ],
+    "calculation": "required: IN-05=1 → 2 (sequential / plans); actual: IN-06=INSUFFICIENT, IN-07=INSUFFICIENT, IN-08=INSUFFICIENT → INSUFFICIENT",
+    "inputs": {
+      "IN-05": 1,
+      "IN-06": "INSUFFICIENT",
+      "IN-07": "INSUFFICIENT",
+      "IN-08": "INSUFFICIENT"
+    },
+    "confidence": "Low",
+    "computed_at": "2026-12-05T19:31:09+05:30"
+  },
+  "structure": {
+    "result": "INSUFFICIENT",
+    "average": null,
+    "dimensions": {
+      "centralisation": null,
+      "formalisation": null,
+      "hierarchy": null,
+      "role_flexibility": null,
+      "digital_proximity": null
+    },
+    "furthest_dimension": null,
+    "indicators_used": [],
+    "calculation": "centralisation(IN-10)=INSUFFICIENT, formalisation(IN-11)=INSUFFICIENT, hierarchy(IN-12)=INSUFFICIENT, role_flexibility(IN-13)=INSUFFICIENT, digital_proximity(IN-09)=INSUFFICIENT → 0 scored dimension(s) < 3 → INSUFFICIENT",
+    "inputs": {
+      "IN-09": "INSUFFICIENT",
+      "IN-10": "INSUFFICIENT",
+      "IN-11": "INSUFFICIENT",
+      "IN-12": "INSUFFICIENT",
+      "IN-13": "INSUFFICIENT"
+    },
+    "dimension_map": {
+      "centralisation": "IN-10",
+      "formalisation": "IN-11",
+      "hierarchy": "IN-12",
+      "role_flexibility": "IN-13",
+      "digital_proximity": "IN-09"
+    },
+    "confidence": "Insufficient",
+    "computed_at": "2026-12-05T19:31:09+05:30"
+  },
+  "ambidexterity": {
+    "result": "INSUFFICIENT",
+    "indicators_used": [
+      "IN-14",
+      "IN-15"
+    ],
+    "calculation": "Structural (IN-14=2 and IN-15≥1): IN-14=1, IN-15=1 → false; Integrated (IN-14≤1 and IN-16=2): IN-16=INSUFFICIENT → unknown → class undecided because of missing evidence → INSUFFICIENT",
+    "inputs": {
+      "IN-14": 1,
+      "IN-15": 1,
+      "IN-16": "INSUFFICIENT",
+      "IN-22": "INSUFFICIENT"
+    },
+    "confidence": "Insufficient",
+    "computed_at": "2026-12-05T19:31:09+05:30"
+  },
+  "kotter": {
+    "result": "change",
+    "stages": {
+      "S1": 1,
+      "S2": null,
+      "S3": 2,
+      "S4": 2,
+      "S5": null,
+      "S6": 2,
+      "S7": null,
+      "S8": null
+    },
+    "phase_averages": {
+      "unfreeze": 1.7,
+      "change": 2.0,
+      "refreeze": null
+    },
+    "missing": [],
+    "not_evidenced": [
+      "S2",
+      "S5",
+      "S7",
+      "S8"
+    ],
+    "avg_S1_S3": 1.5,
+    "avg_S6_S8": 2.0,
+    "calculation": "unfreeze: S1=1, S2=INSUFFICIENT, S3=2, S4=2 → avg 1.7; change: S5=INSUFFICIENT, S6=2, S7=INSUFFICIENT → avg 2.0; refreeze: S8=INSUFFICIENT → avg INSUFFICIENT → current phase = change",
+    "stage_map": {
+      "S1": "IN-17",
+      "S2": "IN-18",
+      "S3": "IN-19",
+      "S4": "IN-20",
+      "S5": null,
+      "S6": "IN-21",
+      "S7": null,
+      "S8": "IN-22"
+    },
+    "indicators_used": [
+      "IN-17",
+      "IN-19",
+      "IN-20",
+      "IN-21"
+    ],
+    "inputs": {
+      "IN-17": 1,
+      "IN-18": "INSUFFICIENT",
+      "IN-19": 2,
+      "IN-20": 2,
+      "IN-21": 2,
+      "IN-22": "INSUFFICIENT"
+    },
+    "confidence": "Low",
+    "computed_at": "2026-12-05T19:31:09+05:30"
+  },
+  "lewin": {
+    "result": "High",
+    "drivers_total": 5,
+    "restraints_total": 3,
+    "net": 2,
+    "calculation": "drivers [EV-022(IN-23)=3 + EV-023(IN-23)=2] = 5; restraints [EV-025(IN-25)=3] = 3; drivers 5 − restraints 3 = +2 → High",
+    "forces": [
+      {
+        "card_id": "EV-022",
+        "indicator_id": "IN-23",
+        "side": "driver",
+        "anchor": "high",
+        "tier": 1,
+        "has_number": true,
+        "strength": 3,
+        "quote": "Supported by 1.03 billion internet users, 660 million smartphones, and a digital payments ecosystem processing nearly 640 million UPI transactions daily, India is now the third-largest digitalised country in the world in terms of economy-wide digitalisation, according to the State of India’s Digital Economy Report 2025."
+      },
+      {
+        "card_id": "EV-023",
+        "indicator_id": "IN-23",
+        "side": "driver",
+        "anchor": "mid",
+        "tier": 1,
+        "has_number": false,
+        "strength": 2,
+        "quote": "Existing and new competitors may introduce differentiated products, alternative pricing or business models, or invest significantly in promotions and capacity, particularly in the quick commerce segment."
+      },
+      {
+        "card_id": "EV-025",
+        "indicator_id": "IN-25",
+        "side": "restraint",
+        "anchor": "high",
+        "tier": 1,
+        "has_number": true,
+        "strength": 3,
+        "quote": "Table: Turnover rate → Permanent Employees / Total = 33.37%"
+      }
+    ],
+    "largest_restraint": {
+      "card_id": "EV-025",
+      "indicator_id": "IN-25",
+      "side": "restraint",
+      "anchor": "high",
+      "tier": 1,
+      "has_number": true,
+      "strength": 3,
+      "quote": "Table: Turnover rate → Permanent Employees / Total = 33.37%"
+    },
+    "indicators_used": [
+      "IN-23",
+      "IN-25"
+    ],
+    "inputs": {
+      "IN-23": 1,
+      "IN-24": "INSUFFICIENT",
+      "IN-25": 2,
+      "IN-26": "INSUFFICIENT"
+    },
+    "confidence": "Low",
+    "computed_at": "2026-12-05T19:31:09+05:30"
+  }
+}

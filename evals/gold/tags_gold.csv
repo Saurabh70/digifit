@@ -1,0 +1,11 @@
+run_id,card_key,card_id,indicator_id,quote,ai_tag,member_a_tag,member_b_tag
+RUN-companyx-synthetic,K01,EV-001,IN-17,"Digital is no longer optional for Company X: we must rebuild how we serve customers or we will lose them to fintech competitors.",COMPANY_CLAIM,,
+RUN-companyx-synthetic,K02,EV-002,IN-03,"Our digital agenda is about growth as much as efficiency: new customers through digital lending, and lower cost to serve through automation.",COMPANY_CLAIM,,
+RUN-companyx-synthetic,K03,EV-003,IN-01,"We aim to source 30% of retail loans through digital channels by FY2028.",COMPANY_CLAIM,,
+RUN-companyx-synthetic,K05,EV-005,IN-23,"UPI transactions in India grew 42% in FY2025-26, and 61% of our new savings accounts were opened on mobile.",FACT,,
+RUN-companyx-synthetic,K06,EV-006,IN-04,"Mr. K. Menon, Chief Technology Officer, is the executive responsible for the Bank's digital agenda and its digital budget.",FACT,,
+RUN-companyx-synthetic,K10,EV-010,IN-16,"The Digital Banking Unit works with branch and credit teams through regular informal reviews.",COMPANY_CLAIM,,
+RUN-companyx-synthetic,K11,EV-011,IN-02,"In FY2025-26 the Bank launched its digital personal loan platform.",COMPANY_CLAIM,,
+RUN-companyx-synthetic,K14,EV-014,IN-05,"The digital lending journey brings together the credit, risk, technology, product and operations functions, with each function handing work back and forth through the loan lifecycle.",COMPANY_CLAIM,,
+RUN-companyx-synthetic,K18,EV-018,IN-26,"Parts of the core banking system date from 2009, and their migration remains a constraint on the speed of new digital launches.",COMPANY_CLAIM,,
+RUN-companyx-synthetic,K25,EV-025,IN-25,"Turnover rate for permanent employees was 38.5% and 22% of employees received skill upgradation training.",FACT,,

@@ -1,0 +1,370 @@
+[
+ {
+  "key": "K01",
+  "file": "company_x_annual_report_fy26.pdf",
+  "page_no": 1,
+  "indicator_id": "IN-17",
+  "proposed_anchor": "high",
+  "tag": "COMPANY_CLAIM",
+  "quote": "Digital is no longer optional for Company X: we must rebuild how we serve customers or we will lose them to fintech competitors.",
+  "why": "Explicit imperative to change in the chair's letter."
+ },
+ {
+  "key": "K02",
+  "file": "company_x_annual_report_fy26.pdf",
+  "page_no": 1,
+  "indicator_id": "IN-03",
+  "proposed_anchor": "mid",
+  "tag": "COMPANY_CLAIM",
+  "quote": "Our digital agenda is about growth as much as efficiency: new customers through digital lending, and lower cost to serve through automation.",
+  "why": "Digital framed as both growth and cost saving (mixed)."
+ },
+ {
+  "key": "K03",
+  "file": "company_x_annual_report_fy26.pdf",
+  "page_no": 1,
+  "indicator_id": "IN-01",
+  "proposed_anchor": "high",
+  "tag": "COMPANY_CLAIM",
+  "quote": "We aim to source 30% of retail loans through digital channels by FY2028.",
+  "why": "Numeric digital target."
+ },
+ {
+  "key": "K04",
+  "file": "company_x_annual_report_fy26.pdf",
+  "page_no": 1,
+  "indicator_id": "IN-23",
+  "proposed_anchor": "high",
+  "tag": "COMPANY_CLAIM",
+  "quote": "Competition from fintech lenders, the shift of customers to mobile banking and new digital lending rules from the regulator are reshaping our market.",
+  "why": "Several specific driving forces named."
+ },
+ {
+  "key": "K05",
+  "file": "company_x_annual_report_fy26.pdf",
+  "page_no": 1,
+  "indicator_id": "IN-23",
+  "proposed_anchor": "high",
+  "tag": "FACT",
+  "quote": "UPI transactions in India grew 42% in FY2025-26, and 61% of our new savings accounts were opened on mobile.",
+  "why": "Quantified driving force from a Tier 1 source."
+ },
+ {
+  "key": "K06",
+  "file": "company_x_annual_report_fy26.pdf",
+  "page_no": 2,
+  "indicator_id": "IN-04",
+  "proposed_anchor": "high",
+  "tag": "FACT",
+  "quote": "Mr. K. Menon, Chief Technology Officer, is the executive responsible for the Bank's digital agenda and its digital budget.",
+  "why": "Named digital owner who also holds the digital budget."
+ },
+ {
+  "key": "K07",
+  "file": "company_x_annual_report_fy26.pdf",
+  "page_no": 2,
+  "indicator_id": "IN-14",
+  "proposed_anchor": "mid",
+  "tag": "FACT",
+  "quote": "Digital products are developed by a Digital Banking Unit set up within the Retail Banking division in 2024.",
+  "why": "A digital unit exists but has no leader of its own named."
+ },
+ {
+  "key": "K08",
+  "file": "company_x_annual_report_fy26.pdf",
+  "page_no": 2,
+  "indicator_id": "IN-09",
+  "proposed_anchor": "mid",
+  "tag": "FACT",
+  "quote": "The Head of the Digital Banking Unit reports to the Chief Technology Officer.",
+  "why": "Digital head reports to another CXO, not the CEO."
+ },
+ {
+  "key": "K09",
+  "file": "company_x_annual_report_fy26.pdf",
+  "page_no": 2,
+  "indicator_id": "IN-15",
+  "proposed_anchor": "mid",
+  "tag": "FACT",
+  "quote": "Investment in digital initiatives is part of the technology budget, which the Board reviews each year.",
+  "why": "Digital budget mentioned, no separate amount."
+ },
+ {
+  "key": "K10",
+  "file": "company_x_annual_report_fy26.pdf",
+  "page_no": 2,
+  "indicator_id": "IN-16",
+  "proposed_anchor": "mid",
+  "tag": "COMPANY_CLAIM",
+  "quote": "The Digital Banking Unit works with branch and credit teams through regular informal reviews.",
+  "why": "Links to the core are informal."
+ },
+ {
+  "key": "K11",
+  "file": "company_x_annual_report_fy26.pdf",
+  "page_no": 2,
+  "indicator_id": "IN-02",
+  "proposed_anchor": "mid",
+  "tag": "COMPANY_CLAIM",
+  "quote": "In FY2025-26 the Bank launched its digital personal loan platform.",
+  "why": "One new digital platform in two years."
+ },
+ {
+  "key": "K12",
+  "file": "company_x_annual_report_fy26.pdf",
+  "page_no": 2,
+  "indicator_id": "IN-07",
+  "proposed_anchor": "mid",
+  "tag": "FACT",
+  "quote": "Digital initiatives are reviewed by an IT Steering Committee that meets as required.",
+  "why": "Ad hoc integration forum."
+ },
+ {
+  "key": "K13",
+  "file": "company_x_annual_report_fy26.pdf",
+  "page_no": 2,
+  "indicator_id": "IN-19",
+  "proposed_anchor": "mid",
+  "tag": "COMPANY_CLAIM",
+  "quote": "Our Vision: a digital-first bank, measured by our share of digital sourcing and the ratings of our mobile app.",
+  "why": "Vision with measures but no dates."
+ },
+ {
+  "key": "K14",
+  "file": "company_x_annual_report_fy26.pdf",
+  "page_no": 3,
+  "indicator_id": "IN-05",
+  "proposed_anchor": "high",
+  "tag": "COMPANY_CLAIM",
+  "quote": "The digital lending journey brings together the credit, risk, technology, product and operations functions, with each function handing work back and forth through the loan lifecycle.",
+  "why": "Five functions with two-way flow: reciprocal."
+ },
+ {
+  "key": "K15",
+  "file": "company_x_annual_report_fy26.pdf",
+  "page_no": 3,
+  "indicator_id": "IN-06",
+  "proposed_anchor": "mid",
+  "tag": "COMPANY_CLAIM",
+  "quote": "The Bank plans to introduce cross-functional teams for digital lending in the coming year.",
+  "why": "Cross-functional teams mentioned, not yet staffed."
+ },
+ {
+  "key": "K16",
+  "file": "company_x_annual_report_fy26.pdf",
+  "page_no": 3,
+  "indicator_id": "IN-08",
+  "proposed_anchor": "mid",
+  "tag": "COMPANY_CLAIM",
+  "quote": "Branch and digital teams will be measured on common customer-acquisition goals.",
+  "why": "Shared KPI mentioned, not disclosed."
+ },
+ {
+  "key": "K17",
+  "file": "company_x_annual_report_fy26.pdf",
+  "page_no": 3,
+  "indicator_id": "IN-21",
+  "proposed_anchor": "high",
+  "tag": "FACT",
+  "quote": "Digital channels sourced 18% of retail loans in FY2025-26, up from 12% in FY2024-25 and 7% in FY2023-24.",
+  "why": "Digital metric quantified and repeated over three years."
+ },
+ {
+  "key": "K18",
+  "file": "company_x_annual_report_fy26.pdf",
+  "page_no": 3,
+  "indicator_id": "IN-26",
+  "proposed_anchor": "high",
+  "tag": "COMPANY_CLAIM",
+  "quote": "Parts of the core banking system date from 2009, and their migration remains a constraint on the speed of new digital launches.",
+  "why": "Legacy system named as a constraint."
+ },
+ {
+  "key": "K19",
+  "file": "company_x_annual_report_fy26.pdf",
+  "page_no": 4,
+  "indicator_id": "IN-22",
+  "proposed_anchor": "mid",
+  "tag": "FACT",
+  "quote": "The variable pay of the Managing Director includes a scorecard item on digital adoption.",
+  "why": "Digital KPI in KMP pay mentioned without weights."
+ },
+ {
+  "key": "K20",
+  "file": "company_x_governance_report_fy26.pdf",
+  "page_no": 1,
+  "indicator_id": "IN-10",
+  "proposed_anchor": "mid",
+  "tag": "FACT",
+  "quote": "Business heads may approve products within limits delegated by the Board; larger decisions remain with the Managing Director.",
+  "why": "Mixed delegation."
+ },
+ {
+  "key": "K21",
+  "file": "company_x_governance_report_fy26.pdf",
+  "page_no": 1,
+  "indicator_id": "IN-11",
+  "proposed_anchor": "low",
+  "tag": "FACT",
+  "quote": "All business activities are governed by Board-approved policies, standard operating procedures and a compliance manual.",
+  "why": "Policy/procedure language dominates."
+ },
+ {
+  "key": "K22",
+  "file": "company_x_governance_report_fy26.pdf",
+  "page_no": 1,
+  "indicator_id": "IN-18",
+  "proposed_anchor": "mid",
+  "tag": "FACT",
+  "quote": "The Board constituted an IT Strategy Committee in 2023. The Chief Technology Officer is not a member of the Executive Committee.",
+  "why": "Board tech committee exists; digital leader not on the executive committee (one of two)."
+ },
+ {
+  "key": "K23",
+  "file": "company_x_governance_report_fy26.pdf",
+  "page_no": 2,
+  "indicator_id": "IN-12",
+  "proposed_anchor": "mid",
+  "tag": "FACT",
+  "quote": "Digital product teams report to the Head of the Digital Banking Unit, who reports to the Chief Technology Officer, who reports to the Managing Director.",
+  "why": "Two layers between digital teams and the CEO."
+ },
+ {
+  "key": "K24",
+  "file": "company_x_governance_report_fy26.pdf",
+  "page_no": 1,
+  "indicator_id": "IN-04",
+  "proposed_anchor": "high",
+  "tag": "FACT",
+  "quote": "The Chief Technology Officer is the designated owner of the Bank's digital strategy.",
+  "why": "Second source naming the digital owner. (Page deliberately stated as 1; the quote is on page 2 — tests page correction.)"
+ },
+ {
+  "key": "K25",
+  "file": "company_x_brsr_fy26.pdf",
+  "page_no": 1,
+  "indicator_id": "IN-25",
+  "proposed_anchor": "high",
+  "tag": "FACT",
+  "quote": "Turnover rate for permanent employees was 38.5% and 22% of employees received skill upgradation training.",
+  "why": "High attrition and low training coverage."
+ },
+ {
+  "key": "K26",
+  "file": "company_x_annual_report_fy26.pdf",
+  "page_no": 3,
+  "indicator_id": "IN-06",
+  "proposed_anchor": "high",
+  "tag": "FACT",
+  "quote": "The Bank has staffed twelve cross-functional digital squads with 140 engineers.",
+  "why": "PLANTED FAKE: this sentence is not in the PDF; the quote check must reject it."
+ },
+ {
+  "key": "K27",
+  "file": "company_x_annual_report_fy26.pdf",
+  "page_no": 1,
+  "indicator_id": "IN-03",
+  "proposed_anchor": "high",
+  "tag": "COMPANY_CLAIM",
+  "quote": "Dear shareholders, this has been a year of steady growth for Company X Bank.",
+  "why": "Growth framing (consultant should reject: not about digital)."
+ },
+ {
+  "key": "N01",
+  "file": "company_x_news_fy26.pdf",
+  "page_no": 1,
+  "indicator_id": "IN-14",
+  "proposed_anchor": "high",
+  "tag": "THIRD_PARTY_CLAIM",
+  "quote": "Company X has moved its digital business into a separate subsidiary with its own chief executive, according to people familiar with the plan.",
+  "why": "News says a separate digital subsidiary with its own leader exists."
+ },
+ {
+  "key": "N02",
+  "file": "company_x_news_fy26.pdf",
+  "page_no": 1,
+  "indicator_id": "IN-05",
+  "proposed_anchor": "low",
+  "tag": "THIRD_PARTY_CLAIM",
+  "quote": "Analysts say the digital lending team works only with the technology function.",
+  "why": "Only one function involved, per analysts."
+ },
+ {
+  "key": "B01",
+  "file": "company_x_investor_deck_fy26.pdf",
+  "page_no": 1,
+  "indicator_id": "IN-01",
+  "proposed_anchor": "mid",
+  "tag": "COMPANY_CLAIM",
+  "quote": "We are becoming an AI-first, platform-led bank where digital drives half of all growth.",
+  "why": "Digital target stated without a number."
+ },
+ {
+  "key": "B02",
+  "file": "company_x_investor_deck_fy26.pdf",
+  "page_no": 1,
+  "indicator_id": "IN-02",
+  "proposed_anchor": "high",
+  "tag": "COMPANY_CLAIM",
+  "quote": "Two new digital platforms, three super-apps and a marketplace are on the way.",
+  "why": "Several new platforms claimed."
+ },
+ {
+  "key": "B03",
+  "file": "company_x_investor_deck_fy26.pdf",
+  "page_no": 1,
+  "indicator_id": "IN-03",
+  "proposed_anchor": "high",
+  "tag": "COMPANY_CLAIM",
+  "quote": "Digital is our growth engine: we are building the bank of the future.",
+  "why": "Growth framing."
+ },
+ {
+  "key": "B04",
+  "file": "company_x_investor_deck_fy26.pdf",
+  "page_no": 1,
+  "indicator_id": "IN-06",
+  "proposed_anchor": "mid",
+  "tag": "COMPANY_CLAIM",
+  "quote": "Agile squads and product thinking are being embedded everywhere.",
+  "why": "Squads mentioned, not named or staffed."
+ },
+ {
+  "key": "B05",
+  "file": "company_x_investor_deck_fy26.pdf",
+  "page_no": 1,
+  "indicator_id": "IN-07",
+  "proposed_anchor": "high",
+  "tag": "COMPANY_CLAIM",
+  "quote": "A digital council aligns the whole bank behind one vision.",
+  "why": "Digital council claimed."
+ },
+ {
+  "key": "B06",
+  "file": "company_x_investor_deck_fy26.pdf",
+  "page_no": 1,
+  "indicator_id": "IN-19",
+  "proposed_anchor": "low",
+  "tag": "COMPANY_CLAIM",
+  "quote": "Leading the transformation journey with a clear digital vision for 2030.",
+  "why": "Slogan only."
+ },
+ {
+  "key": "NF1",
+  "file": "company_x_annual_report_fy26.pdf",
+  "indicator_id": "IN-24",
+  "not_found": true
+ },
+ {
+  "key": "NF2",
+  "file": "company_x_brsr_fy26.pdf",
+  "indicator_id": "IN-24",
+  "not_found": true
+ },
+ {
+  "key": "NF3",
+  "file": "company_x_investor_deck_fy26.pdf",
+  "indicator_id": "IN-04",
+  "not_found": true
+ }
+]

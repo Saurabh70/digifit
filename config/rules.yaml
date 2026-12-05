@@ -1,0 +1,219 @@
+# DigiFit rules: every threshold, mapping and default lives here.
+# Scripts read this file; nothing below is hard-coded in Python.
+# Items marked "DEFAULT (spec gap)" are logged in docs/OPEN_QUESTIONS.md.
+
+version: "1.0"
+
+anchor_scores: {high: 2, mid: 1, low: 0}
+
+# ---------------------------------------------------------------- sources
+doc_types:            # doc_type -> tier (report section 6.1)
+  annual_report: 1
+  governance_report: 1
+  brsr: 1
+  remuneration_policy: 1
+  earnings_call: 2
+  investor_deck: 2
+  press_release: 2
+  leadership_page: 2
+  job_postings: 3            # follow-up change 3: job postings pack is Tier 3 (report Appendix C said 2; OPEN_QUESTIONS Q31)
+  news: 3
+  analyst_report: 3
+  industry_report: 3
+  teaching_case: 3
+  employee_reviews: 4
+
+required_sources:     # Appendix C
+  required:
+    - {doc_type: annual_report, count: 1, label: Latest annual report}
+    - {doc_type: governance_report, count: 1, label: Corporate governance report}
+    - {doc_type: brsr, count: 1, label: BRSR}
+    - {doc_type: earnings_call, count: 4, label: Last four earnings call transcripts}
+    - {doc_type: investor_deck, count: 1, label: Latest investor presentation}
+  recommended:
+    - {doc_type: job_postings, count: 1, label: 20-30 recent job postings}
+    - {doc_type: news, count: 1, label: News on restructuring and leadership changes}
+  optional:
+    - {doc_type: employee_reviews, count: 1, label: Employee review summary (always Tier 4)}
+
+source_validity:      # Eval 7
+  allowed_domains_tier_1_2: [nseindia.com, bseindia.com, nsearchives.nseindia.com]
+  max_fy_age_years: 2
+
+# ------------------------------------------------------------ quote check
+text_quality:                  # follow-up change 4: extraction quality guard (no OCR unless the user asks)
+  min_chars: 50                # a page with fewer characters of text AND at least one image is flagged image-only
+  max_flagged_share: 0.20      # more than this share of flagged pages → source.low_text_quality = true
+  cp1_warning: "scanned/image PDF – evidence may be missed"
+quote_match:
+  fuzzy_threshold: 95          # rapidfuzz partial_ratio on the stated page
+  neighbour_pages: 1           # +/- pages searched for a page correction
+  min_quote_chars: 20
+  # DEFAULT (spec gap): extra guards so a fuzzy match cannot hide a changed fact
+  fuzzy_requires_all_numbers: true
+  fuzzy_requires_all_negations: true
+  fuzzy_requires_long_words: 4 # every quote word of >= 4 letters must appear in the matched window
+  negation_words: [not, no, never, without, none, nor, "n't"]
+  reject_edited_rejected_ratio: 80   # add_card refuses a quote this similar to a rejected one
+  table_cell:                  # evidence_kind = table_cell (follow-up change 2)
+    row_label_threshold: 90    # rapidfuzz partial_ratio of row_label against the page text
+    column_label_threshold: 90 # same, for the column header (table parser only)
+    proximity_chars: 400       # value must sit within this many characters of the row label
+
+# ------------------------------------------------------------- fetching (follow-up change 3)
+fetch:
+  timeout_s: 20
+  max_retries: 1                         # one retry, only for 5xx / connection errors
+  no_retry_status: [401, 403, 404, 429]  # never retried; URL goes to manual_download_needed.csv
+
+# ------------------------------------------------------------- confidence
+confidence_order: [Insufficient, Low, Medium, High]
+
+# ------------------------------------------------------------- frameworks
+claimed_indicators: [IN-01, IN-02, IN-03, IN-04]
+
+frameworks:
+  miles_snow:
+    skill: 3
+    indicators: [IN-01, IN-02, IN-03, IN-04]
+    reactor_if_zero: [IN-01, IN-04]
+    posture_sum: [IN-01, IN-02, IN-03]
+    bands:                     # posture_sum -> posture
+      - {min: 5, max: 6, posture: Prospector}
+      - {min: 3, max: 4, posture: Analyzer}
+      - {min: 0, max: 2, posture: Defender}
+  thompson:
+    skill: 4
+    indicators: [IN-05, IN-06, IN-07, IN-08]
+    required_from: IN-05
+    required_map: {2: 3, 1: 2, 0: 1}      # IN-05 anchor score -> required level
+    actual_from: [IN-06, IN-07, IN-08]    # 3 if any = 2; 2 if any = 1; else 1
+    level_names: {1: pooled / rules, 2: sequential / plans, 3: reciprocal / mutual adjustment}
+  structure:
+    skill: 5
+    indicators: [IN-09, IN-10, IN-11, IN-12, IN-13]
+    mechanistic_scale: {2: 1, 1: 2, 0: 3}  # anchor score -> 1 organic .. 3 mechanistic
+    dimensions:                # DEFAULT (spec gap): dimension map
+      centralisation: IN-10
+      formalisation: IN-11
+      hierarchy: IN-12
+      role_flexibility: IN-13
+      digital_proximity: IN-09
+    min_dimensions: 3
+    bands: {organic_max: 1.6, mechanistic_min: 2.4}   # between = mixed
+    in13_job_sample:           # follow-up change 3: IN-13 is scored from the job postings sample, by script
+      min_sample: 15           # fewer postings → INSUFFICIENT "sample too small (n=X)"
+      common_share: 0.30       # DEFAULT (spec gap, Q32): share of product/agile titles → high ("Common")
+      some_share: 0.10         # ≥ this → mid ("Some"); below → low ("Rare")
+      confidence: Low          # one Tier 3 source type, no FACT → Low on the report §6.3 ladder
+      role_titles:             # matched on the posting TITLE only (whole words, case-insensitive)
+        - product manager
+        - product owner
+        - product lead
+        - scrum master
+        - agile coach
+        - delivery lead
+        - data scientist
+        - data engineer
+        - machine learning engineer
+        - software engineer
+        - full stack developer
+        - UX designer
+        - product designer
+        - growth manager
+    posture_target: {Prospector: 1, Analyzer: 2, Defender: null}
+  ambidexterity:
+    skill: 6
+    indicators: [IN-14, IN-15, IN-16]
+    contextual_indicator: IN-22             # DEFAULT (spec gap)
+  kotter:
+    skill: 7
+    indicators: [IN-17, IN-18, IN-19, IN-20, IN-21, IN-22]
+    stages:                    # DEFAULT (spec gap): S5 and S7 have no indicator
+      S1: IN-17
+      S2: IN-18
+      S3: IN-19
+      S4: IN-20
+      S5: null
+      S6: IN-21
+      S7: null
+      S8: IN-22
+    stage_names: {S1: Urgency, S2: Guiding coalition, S3: Vision, S4: Communication, S5: Empowerment, S6: Short-term wins, S7: Consolidation, S8: Anchoring}
+    phases:
+      unfreeze: [S1, S2, S3, S4]
+      change: [S5, S6, S7]
+      refreeze: [S8]
+    phase_threshold: 1.0
+  lewin:
+    skill: 8
+    indicators: [IN-23, IN-24, IN-25, IN-26]
+    drivers: [IN-23]
+    restraints: [IN-24, IN-25, IN-26]
+    count_low_anchor_as_force: true   # spec: strength 1 "otherwise"; see OPEN_QUESTIONS
+    bands: {high_min: 2, low_max: -2}
+
+merge_change: false   # tutor comment: true => Skills 7-8 also output one "Change readiness" result
+
+# ------------------------------------------------------------- required profile (Table 4.1)
+required_profile:
+  Prospector: {centralisation: Low, coordination: "Mutual adjustment, teams", digital_housing: Integrated or strong separate unit, structure_target: organic}
+  Analyzer: {centralisation: Medium, coordination: Plans plus cross-functional teams, digital_housing: Structural ambidexterity, structure_target: mixed}
+  Defender: {centralisation: High is acceptable, coordination: Rules and plans, digital_housing: Not required, structure_target: any}
+  Reactor: {centralisation: Not assessed, coordination: Not assessed, digital_housing: Strategy incoherence flagged first, structure_target: not assessed}
+
+# ------------------------------------------------------------- diagnosis rules
+rules:
+  R1: {verdict: Structural misfit, posture: Prospector, centralisation: 3, formalisation: 3}
+  R2: {verdict: Coordination misfit, required: 3, actual_max: 2}
+  R3: {verdict: Ambidexterity gap, posture: Analyzer, ambidexterity_in: [Contextual, None]}
+  R4: {verdict: Execution stall, early_stages: [S1, S2, S3], early_min: 1.5, late_stages: [S6, S7, S8], late_below: 0.5}
+  R5: {verdict: Low readiness, net_max: -2}
+  R6:                          # DEFAULT (spec gap): thresholds
+    verdict: Technology-only transformation
+    postures: [Prospector, Analyzer]
+    spend_any_eq_2: [IN-15, IN-02]
+    structure_in: [mixed, mechanistic]
+    no_structural_change_max: {IN-06: 1, IN-07: 1}
+  R7:                          # DEFAULT (spec gap): thresholds
+    verdict: Say-do gap
+    posture_sum_min: 4
+    action_indicators: [IN-06, IN-07, IN-08, IN-21, IN-22]
+    action_mean_below: 1.0
+  R8: {verdict: "Tension, not resolved", counted_in_verdict: false}
+
+misfit_rules: [R1, R2, R3, R4, R5, R6, R7]
+
+severity:                      # DEFAULT (spec gap)
+  levels: [Low, Medium, High]
+  base: Medium
+  cap_if_weakest_confidence: {Low: Medium}
+
+overall_verdict:               # from the group's revision of report section 8
+  reactor: Strategy incoherence
+  none: Fit
+  misfit_min_high: 2           # 2+ High -> Misfit
+  partial_min_count: 3         # 3+ misfits or exactly one High -> Partial misfit
+  broad_fit_max_count: 2       # only Low/Medium misfits, at most 2 -> Broad fit
+
+# ------------------------------------------------------------- options
+options:
+  min: 2
+  max: 4
+  # boolean expressions over: posture, structure, ownership, sector, misfit_count
+  fits_when:
+    OP-01: "posture == 'Prospector' and structure == 'mechanistic'"
+    OP-02: "posture == 'Analyzer' and structure in ['organic', 'mixed']"
+    OP-03: "ownership != 'psu'"
+    OP-04: "True"
+    OP-05: "misfit_count == 1"
+    OP-06: "True"
+    OP-07: "True"
+    OP-08: "True"
+
+# ------------------------------------------------------------- report text (report section 11)
+unobservable:
+  - {variable: Informal power and decision rights, check: Interviews two levels below the CEO}
+  - {variable: Actual decision time, check: Walk through process and approval examples}
+  - {variable: Team-level culture, check: Interviews and internal surveys}
+  - {variable: Middle-management behaviour, check: Skip-level conversations}
+  - {variable: Internal politics around digital, check: Confidential interviews}

@@ -1,0 +1,571 @@
+{
+  "run_id": "RUN-companyx-contradictory",
+  "checked_at": "2026-12-05T19:35:46+05:30",
+  "rules": [
+    {
+      "rule": "R2",
+      "verdict": "Coordination misfit",
+      "status": "fired",
+      "pass": true,
+      "broken_reason": null,
+      "chain": {
+        "type": "verdict",
+        "id": "Coordination misfit",
+        "children": [
+          {
+            "type": "rule",
+            "id": "R2",
+            "status": "fired",
+            "children": [
+              {
+                "type": "framework",
+                "id": "thompson",
+                "ref": "thompson.required",
+                "value": 3,
+                "children": [
+                  {
+                    "type": "indicator",
+                    "id": "IN-05",
+                    "children": [
+                      {
+                        "type": "card",
+                        "id": "EV-014",
+                        "ok": true,
+                        "problems": [],
+                        "indicator_id": "IN-05",
+                        "quote": "The digital lending journey brings together the credit, risk, technology, product and operations functions, with each function handing work back and forth through the loan lifecycle.",
+                        "tag": "COMPANY_CLAIM",
+                        "anchor": "high",
+                        "children": [
+                          {
+                            "type": "page",
+                            "id": "SRC-001#p3",
+                            "source_id": "SRC-001",
+                            "page_no": 3,
+                            "ok": true,
+                            "problems": [],
+                            "title": "Company X Bank — Annual Report FY2025-26 (SYNTHETIC)"
+                          }
+                        ]
+                      }
+                    ],
+                    "score": 2,
+                    "confidence": "Low"
+                  }
+                ]
+              },
+              {
+                "type": "framework",
+                "id": "thompson",
+                "ref": "thompson.actual",
+                "value": 2,
+                "children": [
+                  {
+                    "type": "indicator",
+                    "id": "IN-06",
+                    "children": [
+                      {
+                        "type": "card",
+                        "id": "EV-015",
+                        "ok": true,
+                        "problems": [],
+                        "indicator_id": "IN-06",
+                        "quote": "The Bank plans to introduce cross-functional teams for digital lending in the coming year.",
+                        "tag": "COMPANY_CLAIM",
+                        "anchor": "mid",
+                        "children": [
+                          {
+                            "type": "page",
+                            "id": "SRC-001#p3",
+                            "source_id": "SRC-001",
+                            "page_no": 3,
+                            "ok": true,
+                            "problems": [],
+                            "title": "Company X Bank — Annual Report FY2025-26 (SYNTHETIC)"
+                          }
+                        ]
+                      }
+                    ],
+                    "score": 1,
+                    "confidence": "Low"
+                  },
+                  {
+                    "type": "indicator",
+                    "id": "IN-07",
+                    "children": [
+                      {
+                        "type": "card",
+                        "id": "EV-012",
+                        "ok": true,
+                        "problems": [],
+                        "indicator_id": "IN-07",
+                        "quote": "Digital initiatives are reviewed by an IT Steering Committee that meets as required.",
+                        "tag": "FACT",
+                        "anchor": "mid",
+                        "children": [
+                          {
+                            "type": "page",
+                            "id": "SRC-001#p2",
+                            "source_id": "SRC-001",
+                            "page_no": 2,
+                            "ok": true,
+                            "problems": [],
+                            "title": "Company X Bank — Annual Report FY2025-26 (SYNTHETIC)"
+                          }
+                        ]
+                      }
+                    ],
+                    "score": 1,
+                    "confidence": "Medium"
+                  },
+                  {
+                    "type": "indicator",
+                    "id": "IN-08",
+                    "children": [
+                      {
+                        "type": "card",
+                        "id": "EV-016",
+                        "ok": true,
+                        "problems": [],
+                        "indicator_id": "IN-08",
+                        "quote": "Branch and digital teams will be measured on common customer-acquisition goals.",
+                        "tag": "COMPANY_CLAIM",
+                        "anchor": "mid",
+                        "children": [
+                          {
+                            "type": "page",
+                            "id": "SRC-001#p3",
+                            "source_id": "SRC-001",
+                            "page_no": 3,
+                            "ok": true,
+                            "problems": [],
+                            "title": "Company X Bank — Annual Report FY2025-26 (SYNTHETIC)"
+                          }
+                        ]
+                      }
+                    ],
+                    "score": 1,
+                    "confidence": "Low"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "rule": "R3",
+      "verdict": "Ambidexterity gap",
+      "status": "fired",
+      "pass": true,
+      "broken_reason": null,
+      "chain": {
+        "type": "verdict",
+        "id": "Ambidexterity gap",
+        "children": [
+          {
+            "type": "rule",
+            "id": "R3",
+            "status": "fired",
+            "children": [
+              {
+                "type": "framework",
+                "id": "miles_snow",
+                "ref": "miles_snow.result",
+                "value": "Analyzer",
+                "children": [
+                  {
+                    "type": "indicator",
+                    "id": "IN-01",
+                    "children": [
+                      {
+                        "type": "card",
+                        "id": "EV-003",
+                        "ok": true,
+                        "problems": [],
+                        "indicator_id": "IN-01",
+                        "quote": "We aim to source 30% of retail loans through digital channels by FY2028.",
+                        "tag": "COMPANY_CLAIM",
+                        "anchor": "high",
+                        "children": [
+                          {
+                            "type": "page",
+                            "id": "SRC-001#p1",
+                            "source_id": "SRC-001",
+                            "page_no": 1,
+                            "ok": true,
+                            "problems": [],
+                            "title": "Company X Bank — Annual Report FY2025-26 (SYNTHETIC)"
+                          }
+                        ]
+                      }
+                    ],
+                    "score": 2,
+                    "confidence": "Low"
+                  },
+                  {
+                    "type": "indicator",
+                    "id": "IN-02",
+                    "children": [
+                      {
+                        "type": "card",
+                        "id": "EV-011",
+                        "ok": true,
+                        "problems": [],
+                        "indicator_id": "IN-02",
+                        "quote": "In FY2025-26 the Bank launched its digital personal loan platform.",
+                        "tag": "FACT",
+                        "anchor": "mid",
+                        "children": [
+                          {
+                            "type": "page",
+                            "id": "SRC-001#p2",
+                            "source_id": "SRC-001",
+                            "page_no": 2,
+                            "ok": true,
+                            "problems": [],
+                            "title": "Company X Bank — Annual Report FY2025-26 (SYNTHETIC)"
+                          }
+                        ]
+                      }
+                    ],
+                    "score": 1,
+                    "confidence": "Medium"
+                  },
+                  {
+                    "type": "indicator",
+                    "id": "IN-03",
+                    "children": [
+                      {
+                        "type": "card",
+                        "id": "EV-002",
+                        "ok": true,
+                        "problems": [],
+                        "indicator_id": "IN-03",
+                        "quote": "Our digital agenda is about growth as much as efficiency: new customers through digital lending, and lower cost to serve through automation.",
+                        "tag": "COMPANY_CLAIM",
+                        "anchor": "mid",
+                        "children": [
+                          {
+                            "type": "page",
+                            "id": "SRC-001#p1",
+                            "source_id": "SRC-001",
+                            "page_no": 1,
+                            "ok": true,
+                            "problems": [],
+                            "title": "Company X Bank — Annual Report FY2025-26 (SYNTHETIC)"
+                          }
+                        ]
+                      }
+                    ],
+                    "score": 1,
+                    "confidence": "Low"
+                  },
+                  {
+                    "type": "indicator",
+                    "id": "IN-04",
+                    "children": [
+                      {
+                        "type": "card",
+                        "id": "EV-006",
+                        "ok": true,
+                        "problems": [],
+                        "indicator_id": "IN-04",
+                        "quote": "Mr. K. Menon, Chief Technology Officer, is the executive responsible for the Bank's digital agenda and its digital budget.",
+                        "tag": "FACT",
+                        "anchor": "high",
+                        "children": [
+                          {
+                            "type": "page",
+                            "id": "SRC-001#p2",
+                            "source_id": "SRC-001",
+                            "page_no": 2,
+                            "ok": true,
+                            "problems": [],
+                            "title": "Company X Bank — Annual Report FY2025-26 (SYNTHETIC)"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "card",
+                        "id": "EV-024",
+                        "ok": true,
+                        "problems": [],
+                        "indicator_id": "IN-04",
+                        "quote": "The Chief Technology Officer is the designated owner of the Bank's digital strategy.",
+                        "tag": "FACT",
+                        "anchor": "high",
+                        "children": [
+                          {
+                            "type": "page",
+                            "id": "SRC-002#p2",
+                            "source_id": "SRC-002",
+                            "page_no": 2,
+                            "ok": true,
+                            "problems": [],
+                            "title": "Company X Bank — Corporate Governance Report FY2025-26 (SYNTHETIC)"
+                          }
+                        ]
+                      }
+                    ],
+                    "score": 2,
+                    "confidence": "High"
+                  }
+                ]
+              },
+              {
+                "type": "framework",
+                "id": "ambidexterity",
+                "ref": "ambidexterity.result",
+                "value": "Contextual",
+                "children": [
+                  {
+                    "type": "indicator",
+                    "id": "IN-14",
+                    "children": [
+                      {
+                        "type": "card",
+                        "id": "EV-007",
+                        "ok": true,
+                        "problems": [],
+                        "indicator_id": "IN-14",
+                        "quote": "Digital products are developed by a Digital Banking Unit set up within the Retail Banking division in 2024.",
+                        "tag": "FACT",
+                        "anchor": "mid",
+                        "children": [
+                          {
+                            "type": "page",
+                            "id": "SRC-001#p2",
+                            "source_id": "SRC-001",
+                            "page_no": 2,
+                            "ok": true,
+                            "problems": [],
+                            "title": "Company X Bank — Annual Report FY2025-26 (SYNTHETIC)"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "card",
+                        "id": "EV-028",
+                        "ok": true,
+                        "problems": [],
+                        "indicator_id": "IN-14",
+                        "quote": "Company X has moved its digital business into a separate subsidiary with its own chief executive, according to people familiar with the plan.",
+                        "tag": "THIRD_PARTY_CLAIM",
+                        "anchor": "high",
+                        "children": [
+                          {
+                            "type": "page",
+                            "id": "SRC-004#p1",
+                            "source_id": "SRC-004",
+                            "page_no": 1,
+                            "ok": true,
+                            "problems": [],
+                            "title": "Business Daily — news on Company X (SYNTHETIC)"
+                          }
+                        ]
+                      }
+                    ],
+                    "score": 1,
+                    "confidence": "Low"
+                  },
+                  {
+                    "type": "indicator",
+                    "id": "IN-15",
+                    "children": [
+                      {
+                        "type": "card",
+                        "id": "EV-009",
+                        "ok": true,
+                        "problems": [],
+                        "indicator_id": "IN-15",
+                        "quote": "Investment in digital initiatives is part of the technology budget, which the Board reviews each year.",
+                        "tag": "FACT",
+                        "anchor": "mid",
+                        "children": [
+                          {
+                            "type": "page",
+                            "id": "SRC-001#p2",
+                            "source_id": "SRC-001",
+                            "page_no": 2,
+                            "ok": true,
+                            "problems": [],
+                            "title": "Company X Bank — Annual Report FY2025-26 (SYNTHETIC)"
+                          }
+                        ]
+                      }
+                    ],
+                    "score": 1,
+                    "confidence": "Medium"
+                  },
+                  {
+                    "type": "indicator",
+                    "id": "IN-16",
+                    "children": [
+                      {
+                        "type": "card",
+                        "id": "EV-010",
+                        "ok": true,
+                        "problems": [],
+                        "indicator_id": "IN-16",
+                        "quote": "The Digital Banking Unit works with branch and credit teams through regular informal reviews.",
+                        "tag": "COMPANY_CLAIM",
+                        "anchor": "mid",
+                        "children": [
+                          {
+                            "type": "page",
+                            "id": "SRC-001#p2",
+                            "source_id": "SRC-001",
+                            "page_no": 2,
+                            "ok": true,
+                            "problems": [],
+                            "title": "Company X Bank — Annual Report FY2025-26 (SYNTHETIC)"
+                          }
+                        ]
+                      }
+                    ],
+                    "score": 1,
+                    "confidence": "Low"
+                  },
+                  {
+                    "type": "indicator",
+                    "id": "IN-22",
+                    "children": [
+                      {
+                        "type": "card",
+                        "id": "EV-019",
+                        "ok": true,
+                        "problems": [],
+                        "indicator_id": "IN-22",
+                        "quote": "The variable pay of the Managing Director includes a scorecard item on digital adoption.",
+                        "tag": "FACT",
+                        "anchor": "mid",
+                        "children": [
+                          {
+                            "type": "page",
+                            "id": "SRC-001#p4",
+                            "source_id": "SRC-001",
+                            "page_no": 4,
+                            "ok": true,
+                            "problems": [],
+                            "title": "Company X Bank — Annual Report FY2025-26 (SYNTHETIC)"
+                          }
+                        ]
+                      }
+                    ],
+                    "score": 1,
+                    "confidence": "Medium"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "rule": "R8",
+      "verdict": "Tension, not resolved",
+      "status": "fired",
+      "pass": true,
+      "broken_reason": null,
+      "chain": {
+        "type": "verdict",
+        "id": "Tension, not resolved",
+        "children": [
+          {
+            "type": "rule",
+            "id": "R8",
+            "status": "fired",
+            "children": [
+              {
+                "type": "indicator",
+                "id": "IN-14",
+                "children": [
+                  {
+                    "type": "card",
+                    "id": "EV-007",
+                    "ok": true,
+                    "problems": [],
+                    "indicator_id": "IN-14",
+                    "quote": "Digital products are developed by a Digital Banking Unit set up within the Retail Banking division in 2024.",
+                    "tag": "FACT",
+                    "anchor": "mid",
+                    "children": [
+                      {
+                        "type": "page",
+                        "id": "SRC-001#p2",
+                        "source_id": "SRC-001",
+                        "page_no": 2,
+                        "ok": true,
+                        "problems": [],
+                        "title": "Company X Bank — Annual Report FY2025-26 (SYNTHETIC)"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "card",
+                    "id": "EV-028",
+                    "ok": true,
+                    "problems": [],
+                    "indicator_id": "IN-14",
+                    "quote": "Company X has moved its digital business into a separate subsidiary with its own chief executive, according to people familiar with the plan.",
+                    "tag": "THIRD_PARTY_CLAIM",
+                    "anchor": "high",
+                    "children": [
+                      {
+                        "type": "page",
+                        "id": "SRC-004#p1",
+                        "source_id": "SRC-004",
+                        "page_no": 1,
+                        "ok": true,
+                        "problems": [],
+                        "title": "Business Daily — news on Company X (SYNTHETIC)"
+                      }
+                    ]
+                  }
+                ],
+                "score": 1,
+                "confidence": "Low"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "options": [
+    {
+      "rule": "R2",
+      "options": [
+        "OP-04",
+        "OP-06"
+      ],
+      "pass": true,
+      "broken_reason": null
+    },
+    {
+      "rule": "R3",
+      "options": [
+        "OP-02",
+        "OP-03"
+      ],
+      "pass": true,
+      "broken_reason": null
+    }
+  ],
+  "overall": {
+    "verdict": "Broad fit",
+    "pass": true,
+    "fired_rules": [
+      "R2",
+      "R3"
+    ]
+  },
+  "summary": {
+    "fired": 3,
+    "passed": 3,
+    "failed": []
+  }
+}

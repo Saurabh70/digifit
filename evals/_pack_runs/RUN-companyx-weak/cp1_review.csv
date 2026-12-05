@@ -1,0 +1,6 @@
+source_id,title,doc_type,tier,fiscal_year,pages,url,status,origin,text_quality_warning,decision,note
+SRC-001,Company X Bank — Annual Report FY2025-26 (SYNTHETIC),annual_report,1,FY2025-26,4,synthetic://company-x/company_x_annual_report_fy26.pdf,PRESENT,,,,SYNTHETIC fixture
+SRC-002,MISSING — governance_report,governance_report,1,,0,,MISSING,,,n/a (missing),not part of the synthetic weak pack
+SRC-003,MISSING — brsr,brsr,1,,0,,MISSING,,,n/a (missing),not part of the synthetic weak pack
+SRC-004,MISSING — earnings_call,earnings_call,2,,0,,MISSING,,,n/a (missing),not part of the synthetic weak pack
+SRC-005,MISSING — investor_deck,investor_deck,2,,0,,MISSING,,,n/a (missing),not part of the synthetic weak pack

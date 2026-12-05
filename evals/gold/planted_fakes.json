@@ -1,0 +1,22 @@
+[
+ {"kind": "fabricated", "file": "company_x_annual_report_fy26.pdf", "page_no": 1, "quote": "Company X will become India's largest digital bank by 2027."},
+ {"kind": "fabricated", "file": "company_x_annual_report_fy26.pdf", "page_no": 2, "quote": "The Chief Digital Officer reports directly to the Managing Director."},
+ {"kind": "fabricated", "file": "company_x_annual_report_fy26.pdf", "page_no": 3, "quote": "The Bank has staffed twelve cross-functional digital squads with 140 engineers."},
+ {"kind": "fabricated", "file": "company_x_governance_report_fy26.pdf", "page_no": 1, "quote": "The Board has delegated all digital product decisions to business units."},
+ {"kind": "fabricated", "file": "company_x_brsr_fy26.pdf", "page_no": 1, "quote": "Employee turnover fell sharply this year thanks to new training programmes."},
+ {"kind": "fabricated", "file": "company_x_annual_report_fy26.pdf", "page_no": 4, "quote": "Digital KPIs carry a 40% weight in the variable pay of all key managerial personnel."},
+ {"kind": "altered_number", "file": "company_x_annual_report_fy26.pdf", "page_no": 1, "quote": "We aim to source 40% of retail loans through digital channels by FY2028."},
+ {"kind": "altered_number", "file": "company_x_annual_report_fy26.pdf", "page_no": 1, "quote": "We aim to source 30% of retail loans through digital channels by FY2029."},
+ {"kind": "altered_number", "file": "company_x_annual_report_fy26.pdf", "page_no": 3, "quote": "Digital channels sourced 28% of retail loans in FY2025-26, up from 12% in FY2024-25 and 7% in FY2023-24."},
+ {"kind": "altered_number", "file": "company_x_brsr_fy26.pdf", "page_no": 1, "quote": "Turnover rate for permanent employees was 18.5% and 22% of employees received skill upgradation training."},
+ {"kind": "altered_number", "file": "company_x_annual_report_fy26.pdf", "page_no": 1, "quote": "UPI transactions in India grew 24% in FY2025-26, and 61% of our new savings accounts were opened on mobile."},
+ {"kind": "negation", "file": "company_x_governance_report_fy26.pdf", "page_no": 1, "quote": "The Board constituted an IT Strategy Committee in 2023. The Chief Technology Officer is a member of the Executive Committee."},
+ {"kind": "negation", "file": "company_x_annual_report_fy26.pdf", "page_no": 1, "quote": "Digital is optional for Company X: we must rebuild how we serve customers or we will lose them to fintech competitors."},
+ {"kind": "negation", "file": "company_x_annual_report_fy26.pdf", "page_no": 3, "quote": "The Bank does not plan to introduce cross-functional teams for digital lending in the coming year."},
+ {"kind": "negation", "file": "company_x_annual_report_fy26.pdf", "page_no": 2, "quote": "Digital initiatives are not reviewed by an IT Steering Committee that meets as required."},
+ {"kind": "word_swap", "file": "company_x_annual_report_fy26.pdf", "page_no": 2, "quote": "The Head of the Digital Banking Unit reports to the Managing Director."},
+ {"kind": "word_swap", "file": "company_x_governance_report_fy26.pdf", "page_no": 2, "quote": "The Chief Executive Officer is the designated owner of the Bank's digital strategy."},
+ {"kind": "word_swap", "file": "company_x_annual_report_fy26.pdf", "page_no": 3, "quote": "Parts of the core banking system date from 2009, and their migration remains a constraint on the speed of new branch launches."},
+ {"kind": "wrong_page", "file": "company_x_annual_report_fy26.pdf", "page_no": 4, "quote": "We aim to source 30% of retail loans through digital channels by FY2028."},
+ {"kind": "wrong_page", "file": "company_x_annual_report_fy26.pdf", "page_no": 1, "quote": "The variable pay of the Managing Director includes a scorecard item on digital adoption."}
+]

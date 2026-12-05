@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DigiFit — which company today?</title>
+<link rel="icon" href="data:,">
+<style>
+  :root {
+    --brand:#f26b1d; --brand-dark:#c2510c; --tint:#fff6ee; --ink:#222; --muted:#6a6a6a; --line:#ebebeb; --soft:#f7f7f7;
+    --ok:#008a05; --you:#c2410c; --wait:#b45309; --radius:16px;
+    --shadow:0 6px 20px rgba(0,0,0,.08); --shadow-lg:0 12px 32px rgba(0,0,0,.14);
+  }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; font:15px/1.45 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", "Segoe UI", Roboto, sans-serif;
+         color:var(--ink); background:var(--tint); -webkit-font-smoothing:antialiased; }
+  a { color:inherit; }
+  button, input, select, textarea { font:inherit; color:inherit; }
+  .wrap { max-width:1180px; margin:0 auto; padding:0 28px; }
+  .small, .muted { color:var(--muted); font-size:13px; }
+  code { font:12.5px ui-monospace, Menlo, monospace; background:var(--soft); padding:1px 6px; border-radius:6px; }
+
+  /* nav */
+  .nav { position:sticky; top:0; z-index:20; background:rgba(255,255,255,.92); backdrop-filter:saturate(180%) blur(12px);
+         border-bottom:1px solid var(--line); }
+  .nav .wrap { display:flex; align-items:center; gap:24px; height:72px; }
+  .logo { display:flex; align-items:center; gap:8px; color:var(--brand); font-weight:800; font-size:22px; letter-spacing:-.02em; text-decoration:none; }
+  .links { display:flex; gap:4px; margin:0 auto; }
+  .links a { white-space:nowrap; text-decoration:none; padding:10px 16px; border-radius:999px; font-weight:600; color:var(--ink); }
+  .links a:hover { background:var(--soft); }
+  .links .count { display:inline-block; min-width:20px; padding:0 6px; margin-left:4px; border-radius:999px; background:var(--brand); color:#fff; font-size:12px; text-align:center; }
+  .live { display:flex; align-items:center; gap:10px; font-size:13px; color:var(--muted); white-space:nowrap; margin-left:auto; }
+  .live .dot { width:8px; height:8px; border-radius:50%; background:var(--ok); box-shadow:0 0 0 0 rgba(0,138,5,.5); animation:ping 2s infinite; }
+  .live.paused .dot { background:var(--wait); animation:none; }
+  .pill-btn { border:1px solid #ddd; background:#fff; border-radius:999px; padding:7px 14px; font-weight:600; font-size:13px; cursor:pointer; }
+  .pill-btn:hover { box-shadow:var(--shadow); border-color:#bbb; }
+  @keyframes ping { 70% { box-shadow:0 0 0 8px rgba(0,138,5,0); } 100% { box-shadow:0 0 0 0 rgba(0,138,5,0); } }
+
+  /* hero + search */
+  .hero { padding:48px 0 28px; text-align:center; }
+  .hero h1 { font-size:44px; line-height:1.1; letter-spacing:-.03em; margin:0 0 10px; }
+  .hero .lead { color:var(--muted); font-size:17px; max-width:680px; margin:0 auto 30px; }
+  .search { display:flex; align-items:stretch; max-width:1000px; margin:0 auto; background:#fff; border:1px solid #ddd;
+            border-radius:999px; box-shadow:var(--shadow); transition:box-shadow .2s; }
+  .search:focus-within { box-shadow:var(--shadow-lg); }
+  .seg { flex:1 1 0; min-width:0; display:flex; flex-direction:column; justify-content:center; text-align:left; padding:12px 22px;
+         border-radius:999px; cursor:text; position:relative; transition:background .15s; }
+  .seg + .seg::before { content:""; position:absolute; left:0; top:22%; height:56%; border-left:1px solid var(--line); }
+  .seg:hover { background:var(--soft); }
+  .seg:focus-within { background:#fff; box-shadow:var(--shadow-lg); z-index:1; }
+  .seg:hover::before, .seg:focus-within::before, .seg:hover + .seg::before, .seg:focus-within + .seg::before { border-color:transparent; }
+  .seg.main { flex:1.8 1 0; }
+  .seg .k { font-size:12px; font-weight:700; letter-spacing:.01em; }
+  .seg input, .seg select { border:0; outline:0; background:transparent; padding:2px 0 0; font-size:14px; width:100%; text-overflow:ellipsis; }
+  .seg.main input { font-size:16px; }
+  .seg input::placeholder { color:#8a8a8a; }
+  .seg select { -webkit-appearance:none; appearance:none; cursor:pointer; color:#555; }
+  .search button[type=submit] { margin:8px 8px 8px 4px; border:0; border-radius:999px; padding:0 26px; min-height:52px; cursor:pointer;
+            background:linear-gradient(90deg, #f7931e, #f26b1d 45%, #e4570f); color:#fff; font-weight:700; font-size:16px;
+            display:flex; align-items:center; gap:8px; transition:transform .1s; }
+  .search button[type=submit]:active { transform:scale(.97); }
+  .search button[type=submit]::before { content:""; width:16px; height:16px; background:#fff;
+            -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='none' stroke='black' stroke-width='4' d='M13 24a11 11 0 1 0 0-22 11 11 0 0 0 0 22zm8-3 8 8'/%3E%3C/svg%3E") center/contain no-repeat;
+                    mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='none' stroke='black' stroke-width='4' d='M13 24a11 11 0 1 0 0-22 11 11 0 0 0 0 22zm8-3 8 8'/%3E%3C/svg%3E") center/contain no-repeat; }
+  .error { color:var(--you); margin-top:10px; font-weight:600; }
+  .error:empty { margin:0; }
+  .cats { display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin:18px auto 0; max-width:900px; }
+  .cat { border:1px solid var(--line); background:#fff; border-radius:999px; padding:7px 14px; font-size:13px; cursor:pointer; color:var(--muted); }
+  .cat:hover { border-color:var(--ink); color:var(--ink); }
+  .cat.on { background:var(--ink); color:#fff; border-color:var(--ink); }
+
+  .reply { display:none; max-width:760px; margin:18px auto 0; text-align:left; background:#fff; border:1px solid var(--line);
+           border-radius:var(--radius); padding:16px 18px; box-shadow:var(--shadow); animation:rise .25s ease-out; }
+  .reply label { font-weight:700; display:block; margin-bottom:8px; }
+  .reply textarea { width:100%; font:14px/1.45 ui-monospace, Menlo, monospace; padding:12px; border:1px solid var(--line); border-radius:12px;
+                    background:var(--soft); resize:vertical; }
+  .reply .hint { color:var(--ok); font-weight:600; }
+  .reply .row-actions { display:flex; align-items:center; gap:12px; margin-top:10px; }
+  @keyframes rise { from { opacity:0; transform:translateY(6px); } to { opacity:1; transform:none; } }
+
+  /* how it works */
+  .how { display:grid; grid-template-columns:repeat(4, 1fr); gap:16px; margin:28px 0 8px; }
+  .how div { padding:18px; border-radius:var(--radius); background:var(--soft); }
+  .how b { display:block; margin:8px 0 2px; }
+  .how .n { width:28px; height:28px; border-radius:50%; background:#fff; display:inline-flex; align-items:center; justify-content:center;
+            font-weight:700; font-size:13px; box-shadow:0 1px 3px rgba(0,0,0,.12); }
+
+  section { padding:36px 0 8px; }
+  section > .wrap > h2, .sechead h2 { font-size:26px; letter-spacing:-.02em; margin:0; }
+  .sechead { display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; margin-bottom:20px; }
+
+  /* active run cards */
+  .runcard { border:1px solid var(--line); border-radius:24px; padding:24px; margin-bottom:24px; box-shadow:var(--shadow); background:#fff; }
+  .runtop { display:flex; align-items:center; gap:16px; flex-wrap:wrap; }
+  .avatar { width:56px; height:56px; border-radius:16px; flex:none; display:flex; align-items:center; justify-content:center;
+            color:#fff; font-weight:800; font-size:20px; letter-spacing:.02em;
+            background:linear-gradient(135deg, hsl(var(--h) 75% 58%), hsl(calc(var(--h) + 40) 70% 45%)); }
+  .runtop h3 { margin:0; font-size:20px; letter-spacing:-.01em; }
+  .runtop .meta { color:var(--muted); font-size:13px; }
+  .status { margin-left:auto; display:inline-flex; align-items:center; gap:6px; font-size:12px; font-weight:700; padding:6px 12px;
+            border-radius:999px; background:var(--soft); }
+  .status.ok { background:#e7f6e8; color:var(--ok); } .status.wait { background:#fff4e5; color:var(--wait); }
+  .status.bad { background:#fdecea; color:var(--you); } .status.now { background:#eef3ff; color:#2d5bd7; }
+  .bar { margin:20px 0 6px; height:8px; border-radius:999px; background:var(--soft); overflow:hidden; }
+  .bar i { display:block; height:100%; border-radius:999px; background:linear-gradient(90deg, #f7931e, #e4570f); transition:width .8s ease; }
+  .barlabel { display:flex; justify-content:space-between; gap:10px; font-size:13px; color:var(--muted); }
+  .barlabel b { color:var(--ink); }
+  .chip { display:inline-block; font-size:12px; font-weight:600; padding:2px 9px; border-radius:999px; background:var(--soft); color:var(--muted); white-space:nowrap; }
+  .chip.you { background:#fff0ed; color:var(--you); } .chip.now { background:#eef3ff; color:#2d5bd7; }
+  .chip.ok { background:#e7f6e8; color:var(--ok); } .chip.bad { background:#fdecea; color:var(--you); }
+  .chip.syn { background:#f3e8ff; color:#7e22ce; }
+
+  .tabs { display:flex; gap:6px; margin:20px 0 0; border-bottom:1px solid var(--line); }
+  .tab { border:0; background:none; padding:12px 14px; font-weight:600; color:var(--muted); cursor:pointer; border-bottom:2px solid transparent; margin-bottom:-1px; }
+  .tab:hover { color:var(--ink); }
+  .tab.on { color:var(--ink); border-color:var(--ink); }
+  .tab .badge { display:inline-block; min-width:20px; padding:0 6px; margin-left:6px; border-radius:999px; background:var(--brand); color:#fff; font-size:11px; }
+  .pane { display:none; padding-top:18px; animation:rise .2s ease-out; }
+  .pane.on { display:block; }
+
+  .steps { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(4, 1fr); gap:12px; }
+  .steps li { position:relative; padding:14px; border-radius:14px; border:1px solid var(--line); background:#fff; }
+  .steps li.todo { background:var(--soft); border-color:transparent; color:var(--muted); }
+  .steps li.now { border-color:#2d5bd7; } .steps li.you { border-color:var(--brand); box-shadow:0 0 0 3px rgba(242,107,29,.14); }
+  .steps .dot { width:24px; height:24px; border-radius:50%; display:inline-flex; align-items:center; justify-content:center; font-size:12px; font-weight:800;
+                color:#fff; background:#cfcfcf; margin-bottom:8px; }
+  .steps .done .dot, .steps li.done .dot { background:var(--ink); }
+  .steps li.now .dot { background:#2d5bd7; animation:pulse 1.4s infinite; } .steps li.you .dot { background:var(--brand); }
+  .steps b { display:block; font-size:14px; }
+  .steps .small { margin-top:4px; }
+  @keyframes pulse { 50% { opacity:.45; } }
+
+  .brief { max-width:760px; }
+  .brief .note { font-size:13px; color:var(--muted); background:var(--soft); border-radius:12px; padding:10px 14px; margin:0 0 6px; }
+  .brief h5 { font-size:15px; margin:18px 0 4px; }
+  .brief p { margin:0; line-height:1.6; }
+  .feed { list-style:none; margin:0; padding:0; }
+  .feed li { display:flex; gap:14px; padding:10px 0; border-bottom:1px solid var(--line); font-size:14px; }
+  .feed li:last-child { border:0; }
+  .feed time { color:var(--muted); font:12.5px ui-monospace, Menlo, monospace; padding-top:2px; flex:none; }
+
+  /* approvals */
+  .panel h4 { font-size:17px; margin:0 0 4px; }
+  .items { display:grid; gap:10px; margin:14px 0; }
+  .item { display:grid; grid-template-columns:1fr auto; gap:10px 18px; align-items:center; padding:14px 16px; border:1px solid var(--line);
+          border-radius:14px; transition:border-color .15s, box-shadow .15s, opacity .15s; }
+  .item:hover { box-shadow:var(--shadow); }
+  .item.rejected { border-color:#f3b8b0; background:#fffafa; }
+  .item.retag { border-color:#f5c98a; background:#fffcf6; }
+  .item.off { opacity:.55; }
+  .item .t { font-weight:600; }
+  .item .q { font-size:15px; line-height:1.5; }
+  .item .q::before { content:"“"; color:var(--brand); font-weight:800; font-size:20px; margin-right:2px; }
+  .item .q::after { content:"”"; color:var(--brand); font-weight:800; font-size:20px; margin-left:2px; }
+  .item .full { grid-column:1 / -1; display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
+  .item input[type=text] { flex:1; min-width:200px; border:1px solid #ddd; border-radius:10px; padding:9px 12px; }
+  .item input[type=text]:focus, .item select:focus { outline:none; border-color:var(--ink); }
+  .item select { border:1px solid #ddd; border-radius:10px; padding:8px 10px; background:#fff; }
+  .url { font:12px ui-monospace, Menlo, monospace; color:var(--muted); word-break:break-all; }
+  .segc { display:inline-flex; background:var(--soft); border-radius:999px; padding:3px; gap:2px; }
+  .segc button { border:0; background:none; border-radius:999px; padding:6px 14px; font-weight:600; font-size:13px; color:var(--muted); cursor:pointer; }
+  .segc button.on { background:#fff; color:var(--ink); box-shadow:0 1px 4px rgba(0,0,0,.15); }
+  .segc button.on[data-v=reject] { color:var(--you); } .segc button.on[data-v=retag] { color:var(--wait); }
+  .switch { -webkit-appearance:none; appearance:none; width:44px; height:26px; border-radius:999px; background:#ccc; position:relative; cursor:pointer;
+            transition:background .2s; flex:none; margin:0; }
+  .switch::after { content:""; position:absolute; top:3px; left:3px; width:20px; height:20px; border-radius:50%; background:#fff;
+                   box-shadow:0 1px 3px rgba(0,0,0,.3); transition:transform .2s; }
+  .switch:checked { background:var(--ink); } .switch:checked::after { transform:translateX(18px); }
+  .panelfoot { display:flex; align-items:center; gap:14px; flex-wrap:wrap; }
+  .primary { border:0; border-radius:12px; padding:13px 22px; font-weight:700; cursor:pointer; color:#fff;
+             background:linear-gradient(90deg, #f7931e, #f26b1d 45%, #e4570f); }
+  .primary:active { transform:scale(.98); }
+  .panel .reply { margin:14px 0 0; max-width:none; }
+  .panel + .panel { margin-top:26px; padding-top:22px; border-top:1px solid var(--line); }
+  .bulk { display:flex; gap:8px; }
+
+  /* all runs: listing cards */
+  .filters { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+  .filters .cat { color:var(--ink); } .filters .cat.on { color:#fff; }
+  .filters input { border:1px solid #ddd; border-radius:999px; padding:8px 16px; min-width:220px; }
+  .filters input:focus { outline:none; border-color:var(--ink); }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(260px, 1fr)); gap:28px 24px; }
+  .listing { text-decoration:none; color:inherit; display:block; }
+  .cover { position:relative; aspect-ratio:20 / 13; border-radius:var(--radius); overflow:hidden; display:flex; align-items:center; justify-content:center;
+           background:radial-gradient(120% 90% at 0% 0%, hsl(var(--h) 85% 72%), transparent 60%),
+                      radial-gradient(120% 90% at 100% 100%, hsl(calc(var(--h) + 60) 80% 55%), transparent 60%),
+                      linear-gradient(135deg, hsl(var(--h) 70% 60%), hsl(calc(var(--h) + 30) 65% 42%)); }
+  .cover .big { color:rgba(255,255,255,.95); font-size:56px; font-weight:800; letter-spacing:-.03em; text-shadow:0 4px 18px rgba(0,0,0,.18);
+                transition:transform .35s ease; }
+  .listing:hover .cover .big { transform:scale(1.08); }
+  .cover .tag { position:absolute; top:12px; left:12px; background:#fff; border-radius:999px; padding:4px 10px; font-size:12px; font-weight:700;
+                box-shadow:0 2px 6px rgba(0,0,0,.15); }
+  .cover .tag.ok { color:var(--ok); } .cover .tag.wait { color:var(--wait); } .cover .tag.bad { color:var(--you); }
+  .cover .syn { position:absolute; top:12px; right:12px; }
+  .cover .prog { position:absolute; left:12px; right:12px; bottom:12px; height:6px; border-radius:999px; background:rgba(255,255,255,.4); overflow:hidden; }
+  .cover .prog i { display:block; height:100%; background:#fff; }
+  .lbody { padding:12px 2px 0; }
+  .lbody .top { display:flex; justify-content:space-between; gap:10px; font-weight:700; }
+  .lbody .top span { font-weight:600; font-size:13px; white-space:nowrap; }
+  .lbody p { margin:2px 0 0; color:var(--muted); font-size:14px; }
+  .lbody .cta { display:inline-block; margin-top:8px; font-weight:700; text-decoration:underline; text-underline-offset:3px; }
+  .empty { text-align:center; padding:48px; border:1px dashed #ddd; border-radius:var(--radius); color:var(--muted); }
+
+  footer { margin-top:56px; background:var(--soft); border-top:1px solid var(--line); padding:26px 0 40px; font-size:13px; color:var(--muted); }
+  .toast { position:fixed; left:50%; bottom:28px; transform:translate(-50%, 20px); opacity:0; background:var(--ink); color:#fff; padding:12px 20px;
+           border-radius:12px; font-weight:600; box-shadow:var(--shadow-lg); transition:all .25s; pointer-events:none; z-index:50; }
+  .toast.on { opacity:1; transform:translate(-50%, 0); }
+
+  @media (max-width:980px) {
+    .search { display:grid; grid-template-columns:1fr 1fr; border-radius:24px; padding:8px; gap:2px; }
+    .seg { border-radius:14px; } .seg + .seg::before { display:none; } .seg.main { grid-column:1 / -1; }
+    .search button[type=submit] { grid-column:1 / -1; margin:6px 0 0; justify-content:center; }
+    .steps { grid-template-columns:repeat(2, 1fr); } .how { grid-template-columns:repeat(2, 1fr); }
+    .links { display:none; } .live span.txt { display:none; }
+  }
+  @media (max-width:560px) { .hero h1 { font-size:32px; } .item { grid-template-columns:1fr; } .wrap { padding:0 16px; } }
+</style>
+</head>
+<body>
+<nav class="nav">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="DigiFit home">
+      {% include "logo.svg.j2" %}
+      DigiFit</a>
+    <div class="links">
+      <a href="#top">Start</a>
+      {% if active %}<a href="#progress">In progress<span class="count">{{ active|length }}</span></a>{% endif %}
+      <a href="#runs">All runs</a>
+      <a href="how_it_works.html">How it works</a>
+    </div>
+    {% if active %}
+    <div class="live" id="refreshbar"><span class="dot"></span>
+      <span class="txt" id="refreshmsg" title="Live: this page reloads every 10 seconds while a run is in progress.">Live · reloads every 10 seconds</span>
+      <button class="pill-btn" type="button" id="refreshnow">Refresh now</button></div>
+    {% else %}
+    <div class="live small">Updated {{ built_at[11:16] }}</div>
+    {% endif %}
+  </div>
+</nav>
+
+<main id="top">
+  <div class="wrap">
+    <div class="hero">
+      <h1>Which company today?</h1>
+      <p class="lead">Type a company and press Start. DigiFit finds its public filings, asks you before every download,
+        stops for your review at two checkpoints, and builds the dashboard. You can watch it happen here.</p>
+      <form id="start" autocomplete="off">
+        <div class="search">
+          <label class="seg main"><span class="k">Company</span>
+            <input id="company" placeholder="Search a company, e.g. Trent Limited" maxlength="120" {% if not active %}autofocus{% endif %}></label>
+          <label class="seg"><span class="k">Sector</span>
+            <input id="sector" list="sectors" maxlength="40" placeholder="Claude proposes">
+            <datalist id="sectors">{% for s in sectors %}<option value="{{ s }}">{% endfor %}</datalist></label>
+          <label class="seg"><span class="k">Size</span>
+            <select id="size"><option value="">Claude proposes</option>{% for s in sizes %}<option>{{ s }}</option>{% endfor %}</select></label>
+          <label class="seg"><span class="k">Ownership</span>
+            <select id="ownership"><option value="">Claude proposes</option>{% for s in ownerships %}<option>{{ s }}</option>{% endfor %}</select></label>
+          <label class="seg"><span class="k">Website</span>
+            <input id="domain" maxlength="100" placeholder="company.com"></label>
+          <button type="submit">Start</button>
+        </div>
+        <div class="cats" aria-label="Pick a sector">
+          {% for s in sectors %}<button type="button" class="cat" data-sector="{{ s }}">{{ s|replace('_', ' ') }}</button>{% endfor %}
+        </div>
+        <div class="error" id="err"></div>
+      </form>
+      <div class="reply" id="startreply">
+        <label>Your request <span class="hint" data-copied></span></label>
+        <textarea rows="2" readonly></textarea>
+        <div class="row-actions"><button class="pill-btn" type="button" data-copy>Copy again</button>
+          <span class="small">Paste it into the Claude Code chat for <code>{{ project_name }}</code> and press Enter.</span></div>
+      </div>
+    </div>
+
+    <div class="how">
+      <div><span class="n">1</span><b>Start</b><span class="small">Claude confirms sector, size and ownership with you.</span></div>
+      <div><span class="n">2</span><b>Approve downloads</b><span class="small">Only official filings, only what you tick.</span></div>
+      <div><span class="n">3</span><b>Review at CP1 and CP2</b><span class="small">You check every source and every quote.</span></div>
+      <div><span class="n">4</span><b>Dashboard</b><span class="small">Scripts score, diagnose and trace every verdict.</span></div>
+    </div>
+  </div>
+
+  {% if active %}
+  <section id="progress">
+    <div class="wrap">
+      <div class="sechead"><h2>In progress</h2><span class="small">Page built {{ built_at }}</span></div>
+      {% for r in active %}
+      {% set ap = r.approvals %}
+      {% set n_wait = (r.waiting_downloads if ap.downloads else 0) + ap.cp1|length + ap.cp2|length %}
+      <article class="runcard" id="run-{{ r.run_id }}" data-run="{{ r.run_id }}">
+        <div class="runtop">
+          <div class="avatar" style="--h:{{ r.hue }}">{{ r.initials }}</div>
+          <div><h3>{{ r.company }}{% if r.synthetic %} <span class="chip syn">SYNTHETIC</span>{% endif %}</h3>
+            <div class="meta">{{ r.sector|replace('_', ' ') }} · {{ r.size }} · {{ r.ownership }} · {{ r.run_id }}</div></div>
+          <span class="status {{ r.status_class or 'now' }}">{{ r.status|replace('_', ' ') }}</span>
+        </div>
+        <div class="bar"><i style="width:{{ r.pct }}%"></i></div>
+        <div class="barlabel"><span><b>{{ r.pct }}%</b> done{% if r.now_label %} · now: {{ r.now_label }}{% endif %}</span>
+          {% if r.now_state == 'you' %}<span class="chip you">waiting for you</span>{% elif r.now_state == 'now' %}<span class="chip now">working</span>{% endif %}</div>
+
+        <div class="tabs" role="tablist">
+          {% if n_wait %}<button class="tab" type="button" data-tab="approve">Your approval<span class="badge">{{ n_wait }}</span></button>{% endif %}
+          {% if r.brief %}<button class="tab" type="button" data-tab="brief">While you wait</button>{% endif %}
+          <button class="tab" type="button" data-tab="steps">Progress</button>
+          <button class="tab" type="button" data-tab="activity">Activity</button>
+        </div>
+
+        {% if r.brief %}
+        <div class="pane" data-pane="brief">
+          {% if r.brief.status == 'ok' %}
+          <div class="brief">
+            <p class="note"><b>AI-written background, not evidence.</b> Written by a free model ({{ r.brief.model }}) via OpenRouter
+              {% if r.brief.basis == 'sources' %}from {{ r.brief.pages_used|length }} pages of this run's own documents{% else %}from the model's general knowledge, so it may be out of date{% endif %}.
+              Nothing here is scored or checked; the diagnosis uses only the quotes you approve at CP2.</p>
+            {% for s in r.brief.sections %}<h5>{{ s.title }}</h5><p>{{ s.text }}</p>{% endfor %}
+          </div>
+          {% else %}<p class="small">The background brief could not be written this time ({{ r.brief.error }}). It does not affect the run.</p>{% endif %}
+        </div>
+        {% endif %}
+
+        <div class="pane" data-pane="steps">
+          <ol class="steps">
+            {% for s in r.progress %}
+            <li class="{{ s.state }}"><span class="dot">{% if s.state == 'done' %}✓{% elif s.state == 'you' %}!{% else %}{{ loop.index }}{% endif %}</span>
+              <b>{{ s.label }}</b>{% if s.state == 'you' %}<span class="chip you">waiting for you</span>{% elif s.state == 'now' %}<span class="chip now">working</span>{% endif %}
+              {% if s.detail %}<div class="small">{{ s.detail }}</div>{% endif %}</li>
+            {% endfor %}
+          </ol>
+        </div>
+
+        <div class="pane" data-pane="activity">
+          <ul class="feed">{% for a in r.activity %}<li><time>{{ a.at }}</time><span>{{ a.text }}</span></li>{% else %}<li class="small">Nothing yet.</li>{% endfor %}</ul>
+          <p class="small">Run folder: <code>{{ r.folder }}</code></p>
+        </div>
+
+        {% if n_wait %}
+        <div class="pane" data-pane="approve">
+          {% if ap.downloads and r.waiting_downloads %}
+          <div class="panel" data-run="{{ r.run_id }}" data-kind="downloads">
+            <h4>Approve downloads</h4>
+            <p class="small">Switch off anything you do not want. Only <code>fetch_source.py</code> downloads, and only what you approve in the chat.</p>
+            <div class="items">
+              {% for d in ap.downloads %}
+              <div class="item{% if d.state != 'pending' %} off{% endif %}">
+                <div><div class="t">#{{ d.n }} · {{ d.title }}{% if d.fy %} <span class="chip">{{ d.fy }}</span>{% endif %}</div>
+                  <div class="small">{{ d.doc_type|replace('_', ' ') }} · tier {{ d.tier }} · {{ d.host }}{% if d.note %} · {{ d.note }}{% endif %}</div>
+                  <div class="url">{{ d.url }}</div></div>
+                {% if d.state == 'pending' %}<input class="switch" type="checkbox" checked data-id="{{ d.n }}" aria-label="Download #{{ d.n }}">{% else %}<span class="chip ok">{{ d.state }}</span>{% endif %}
+              </div>
+              {% endfor %}
+            </div>
+            <div class="panelfoot"><button class="primary" type="button" data-build>Build my reply</button><div class="error"></div></div>
+            <div class="reply"><label>Your reply <span class="hint" data-copied></span></label><textarea rows="2" readonly></textarea>
+              <div class="row-actions"><button class="pill-btn" type="button" data-copy>Copy again</button><span class="small">Paste it into the chat and press Enter.</span></div></div>
+          </div>
+          {% endif %}
+
+          {% if ap.cp1 %}
+          <div class="panel" data-run="{{ r.run_id }}" data-kind="cp1">
+            <h4>CP1 — approve or reject each source</h4>
+            <p class="small">A rejection needs a short note saying why.</p>
+            <div class="items">
+              {% for s in ap.cp1 %}
+              <div class="item" data-row data-id="{{ s.id }}">
+                <div><div class="t">{{ s.id }} · {{ s.title }}</div>
+                  <div class="small">{{ s.doc_type|replace('_', ' ') }} · tier {{ s.tier }} · {{ s.fy }} · {{ s.pages }} pages
+                    {% if s.origin == 'manual_inbox' %}<span class="chip">manual</span>{% else %}<span class="chip">auto</span>{% endif %}
+                    {% if s.warn %}<span class="chip bad">scanned/image PDF – evidence may be missed</span>{% endif %}</div></div>
+                <div class="segc" data-decision data-value="approve"><button type="button" data-v="approve" class="on">Approve</button><button type="button" data-v="reject">Reject</button></div>
+                <div class="full"><input type="text" data-note maxlength="200" placeholder="Note (needed to reject)"></div>
+              </div>
+              {% endfor %}
+            </div>
+            <div class="panelfoot"><button class="primary" type="button" data-build>Build my reply</button>
+              <div class="bulk"><button class="pill-btn" type="button" data-all="approve">Approve all</button></div><div class="error"></div></div>
+            <div class="reply"><label>Your reply <span class="hint" data-copied></span></label><textarea rows="3" readonly></textarea>
+              <div class="row-actions"><button class="pill-btn" type="button" data-copy>Copy again</button><span class="small">Paste it into the chat and press Enter.</span></div></div>
+          </div>
+          {% endif %}
+
+          {% if ap.cp2 %}
+          <div class="panel" data-run="{{ r.run_id }}" data-kind="cp2">
+            <h4>CP2 — accept, reject or retag each card</h4>
+            <p class="small">Each quote was matched to its page by <code>quote_match.py</code>. Rejecting or retagging needs a note.</p>
+            <div class="items">
+              {% for c in ap.cp2 %}
+              <div class="item" data-row data-id="{{ c.id }}">
+                <div><div class="q">{{ c.quote }}</div>
+                  <div class="small" style="margin-top:6px"><b>{{ c.id }}</b> · {{ c.indicator }} · {{ c.source }} p{{ c.page }} ·
+                    <span class="chip">{{ c.anchor }}</span> <span class="chip">{{ c.tag }}</span>{% if c.off_source %} <span class="chip bad">off-source</span>{% endif %}</div>
+                  {% if c.why %}<div class="small">{{ c.why }}</div>{% endif %}</div>
+                <div class="segc" data-decision data-value="accept"><button type="button" data-v="accept" class="on">Accept</button><button type="button" data-v="reject">Reject</button><button type="button" data-v="retag">Retag</button></div>
+                <div class="full">
+                  <span data-retag style="display:none">
+                    <select data-tag><option value="">tag…</option><option>FACT</option><option>COMPANY_CLAIM</option><option>THIRD_PARTY_CLAIM</option><option>INFERENCE</option></select>
+                    <select data-anchor><option value="">anchor…</option><option>high</option><option>mid</option><option>low</option></select></span>
+                  <input type="text" data-note maxlength="200" placeholder="Note (needed to reject or retag)"></div>
+              </div>
+              {% endfor %}
+            </div>
+            <div class="panelfoot"><button class="primary" type="button" data-build>Build my reply</button>
+              <div class="bulk"><button class="pill-btn" type="button" data-all="accept">Accept all</button></div><div class="error"></div></div>
+            <div class="reply"><label>Your reply <span class="hint" data-copied></span></label><textarea rows="4" readonly></textarea>
+              <div class="row-actions"><button class="pill-btn" type="button" data-copy>Copy again</button><span class="small">Paste it into the chat and press Enter.</span></div></div>
+          </div>
+          {% endif %}
+        </div>
+        {% endif %}
+      </article>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+
+  <section id="runs">
+    <div class="wrap">
+      <div class="sechead"><h2>All runs</h2>
+        {% if runs %}
+        <div class="filters">
+          <button class="cat on" type="button" data-filter="all">All</button>
+          <button class="cat" type="button" data-filter="active">In progress</button>
+          <button class="cat" type="button" data-filter="ready">Ready</button>
+          <button class="cat" type="button" data-filter="failed">Failed</button>
+          <input id="filtertext" type="search" placeholder="Find a company" aria-label="Find a company">
+        </div>
+        {% endif %}
+      </div>
+      {% if runs %}
+      <div class="grid">
+        {% for r in runs %}
+        {% set kind = 'active' if r.active else ('failed' if r.status == 'FAILED' else 'ready') %}
+        {% if r.dashboard %}<a class="listing" data-kind="{{ kind }}" data-name="{{ r.company|lower }}" href="{{ r.dashboard }}" data-abs="{{ r.dashboard_abs }}">
+        {% elif r.active %}<a class="listing" data-kind="{{ kind }}" data-name="{{ r.company|lower }}" href="#run-{{ r.run_id }}">
+        {% else %}<div class="listing" data-kind="{{ kind }}" data-name="{{ r.company|lower }}">{% endif %}
+          <div class="cover" style="--h:{{ r.hue }}">
+            <span class="tag {{ r.status_class }}">{{ r.status|replace('_', ' ') }}</span>
+            {% if r.synthetic %}<span class="chip syn syn">SYNTHETIC</span>{% endif %}
+            <span class="big">{{ r.initials }}</span>
+            {% if r.active %}<span class="prog"><i style="width:{{ r.pct }}%"></i></span>{% endif %}
+          </div>
+          <div class="lbody">
+            <div class="top">{{ r.company }}{% if r.readiness %}<span>Readiness {{ r.readiness }}</span>{% endif %}</div>
+            <p>{{ r.sector|replace('_', ' ') }} · {{ r.size }} · {{ r.ownership }}</p>
+            <p>{% if r.posture %}{{ r.posture }} · {{ r.verdict }}{% if r.fired %} · fired {{ r.fired|join(', ') }}{% endif %}{% elif r.active %}{{ r.pct }}% · {{ r.now_label }}{% else %}{{ r.summary }}{% endif %}</p>
+            <p class="small">{{ r.created }} · {{ r.run_id }}</p>
+            {% if r.dashboard %}<span class="cta">Open dashboard</span>{% elif r.active %}<span class="cta">See progress</span>{% else %}<span class="small">not built</span>{% endif %}
+          </div>
+        {% if r.dashboard or r.active %}</a>{% else %}</div>{% endif %}
+        {% endfor %}
+      </div>
+      <p class="empty" id="nomatch" style="display:none">No run matches.</p>
+      {% else %}
+      <div class="empty">No runs yet. Type a company above to start the first one.</div>
+      {% endif %}
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">Built by <code>scripts/build_home.py</code>, rebuilt by every pipeline step. This page runs nothing by itself and sends
+    nothing anywhere; it only writes replies for you to paste into Claude Code. Approvals count only when you send them in the chat.</div>
+</footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script id="digifit-logic">
+// Pure functions (tested in tests/test_home.py with node).
+const ALLOWED = {{ allowed_json|safe }};
+function clean(s) { return String(s || "").replace(/[\u0000-\u001f`"]/g, " ").replace(/\s+/g, " ").trim(); }
+function cleanDomain(s) {
+  return clean(s).toLowerCase().replace(/^https?:\/\//, "").replace(/^www\./, "").split(/[\/?#]/)[0];
+}
+function buildRequest(f) {
+  const company = clean(f.company);
+  if (company.length < 2) return { ok: false, error: "Type the company name." };
+  if (company.length > 120) return { ok: false, error: "Company name is too long." };
+  const parts = [];
+  const sector = clean(f.sector).toLowerCase();
+  if (sector) {
+    if (!/^[a-z][a-z_ &-]{1,39}$/.test(sector)) return { ok: false, error: "Sector: use a word like retail or banking." };
+    parts.push("sector: " + sector.replace(/[ &-]+/g, "_"));
+  }
+  if (f.size) {
+    if (!ALLOWED.size.includes(f.size)) return { ok: false, error: "Size must be one of " + ALLOWED.size.join(", ") + "." };
+    parts.push("size: " + f.size);
+  }
+  if (f.ownership) {
+    if (!ALLOWED.ownership.includes(f.ownership)) return { ok: false, error: "Ownership must be one of " + ALLOWED.ownership.join(", ") + "." };
+    parts.push("ownership: " + f.ownership);
+  }
+  const domain = cleanDomain(f.domain);
+  if (domain) {
+    if (!/^[a-z0-9-]+(\.[a-z0-9-]+)+$/.test(domain)) return { ok: false, error: "Website: give a domain like trentlimited.com." };
+    parts.push("website: " + domain);
+  }
+  return { ok: true, text: "run DigiFit on " + company + (parts.length ? " (" + parts.join("; ") + ")" : "") };
+}
+function buildDownloadsReply(runId, picks) {
+  // picks: [{id: 1, approve: true}, ...] for the pending proposals
+  if (!picks.length) return { ok: false, error: "Nothing is waiting for approval." };
+  const yes = picks.filter(p => p.approve).map(p => "#" + p.id), no = picks.filter(p => !p.approve).map(p => "#" + p.id);
+  let t = "Downloads for " + runId + ": " + (yes.length ? "approve " + yes.join(", ") : "approve none");
+  if (no.length) t += "; do not download " + no.join(", ");
+  return { ok: true, text: t };
+}
+function buildCp1Reply(runId, rows) {
+  // rows: [{id, decision: approve|reject, note}]
+  if (!rows.length) return { ok: false, error: "No sources to review." };
+  const bad = rows.find(r => r.decision === "reject" && !clean(r.note));
+  if (bad) return { ok: false, error: "Add a note to say why " + bad.id + " is rejected." };
+  const yes = rows.filter(r => r.decision === "approve").map(r => r.id);
+  const no = rows.filter(r => r.decision === "reject").map(r => r.id + ': "' + clean(r.note) + '"');
+  let t = "CP1 for " + runId + ": " + (yes.length ? "approve " + yes.join(", ") : "approve none");
+  if (no.length) t += "; reject " + no.join("; reject ");
+  return { ok: true, text: t };
+}
+function buildCp2Reply(runId, rows) {
+  // rows: [{id, decision: accept|reject|retag, note, tag, anchor}]
+  if (!rows.length) return { ok: false, error: "No cards to review." };
+  for (const r of rows) {
+    if (r.decision !== "accept" && !clean(r.note)) return { ok: false, error: "Add a note to say why " + r.id + " is " + (r.decision === "reject" ? "rejected" : "retagged") + "." };
+    if (r.decision === "retag" && !r.tag && !r.anchor) return { ok: false, error: "Pick a new tag or anchor for " + r.id + "." };
+  }
+  const acc = rows.filter(r => r.decision === "accept").map(r => r.id);
+  const parts = [acc.length ? "accept " + acc.join(", ") : "accept none"];
+  rows.filter(r => r.decision === "reject").forEach(r => parts.push("reject " + r.id + ': "' + clean(r.note) + '"'));
+  rows.filter(r => r.decision === "retag").forEach(r => parts.push("retag " + r.id + (r.tag ? " tag=" + r.tag : "") + (r.anchor ? " anchor=" + r.anchor : "") + ': "' + clean(r.note) + '"'));
+  return { ok: true, text: "CP2 for " + runId + ": " + parts.join("; ") };
+}
+if (typeof module !== "undefined") module.exports = { buildRequest, cleanDomain, clean, buildDownloadsReply, buildCp1Reply, buildCp2Reply };
+</script>
+<script>
+(function () {
+  if (typeof document === "undefined") return;
+  const $ = id => document.getElementById(id);
+  const all = (sel, root) => [...(root || document).querySelectorAll(sel)];
+  const store = window.sessionStorage;
+
+  function toast(msg) {
+    const t = $("toast"); t.textContent = msg; t.classList.add("on");
+    clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove("on"), 2200);
+  }
+  function show(box, text) {
+    const ta = box.querySelector("textarea"), note = box.querySelector("[data-copied]");
+    ta.value = text; box.style.display = "block";
+    const done = ok => { note.textContent = ok ? "— copied" : "— select it and copy (⌘C)"; toast(ok ? "Copied. Paste it into the Claude Code chat." : "Select the text and copy it"); };
+    const fallback = () => { ta.focus(); ta.select(); let ok = false; try { ok = document.execCommand("copy"); } catch (e) {} done(ok); };
+    if (navigator.clipboard && window.isSecureContext !== false) navigator.clipboard.writeText(text).then(() => done(true), fallback);
+    else fallback();
+    box.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  }
+  all("[data-copy]").forEach(b => b.addEventListener("click", () => {
+    const box = b.closest(".reply"); show(box, box.querySelector("textarea").value);
+  }));
+
+  // links: relative paths work from disk and from the local server; a snapshot (data:/about:) needs the absolute file:// address
+  if (!/^(file|https?):$/.test(location.protocol)) all("a[data-abs]").forEach(a => { a.href = a.dataset.abs; });
+
+  // live refresh: reload every 10 s while a run is active, but never while you are filling something in
+  let busy = false;
+  const bar = $("refreshbar");
+  function markBusy() {
+    if (busy || !bar) return; busy = true; bar.classList.add("paused");
+    $("refreshmsg").textContent = "Paused while you fill this in";
+    $("refreshmsg").title = "Auto-refresh is paused. Press Refresh now when you are done (your choices on this page will be cleared).";
+  }
+  all("#start input, #start select, .panel input, .panel select, #filtertext").forEach(el => ["focus", "input", "change"].forEach(ev => el.addEventListener(ev, markBusy)));
+  try { const y = store.getItem("digifit-scroll"); if (y) { window.scrollTo(0, +y); store.removeItem("digifit-scroll"); } } catch (e) {}
+  function reload() { try { store.setItem("digifit-scroll", String(window.scrollY)); } catch (e) {} location.reload(); }
+  if (bar) {
+    $("refreshnow").addEventListener("click", reload);
+    setInterval(() => { if (!busy && !document.hidden) reload(); }, 10000);
+  }
+
+  // start form
+  $("start").addEventListener("submit", e => {
+    e.preventDefault();
+    const f = { company: $("company").value, sector: $("sector").value, size: $("size").value, ownership: $("ownership").value, domain: $("domain").value };
+    const r = buildRequest(f);
+    let err = r.ok ? "" : r.error;
+    $("err").textContent = err;
+    if (err) { if ($("startreply")) $("startreply").style.display = "none"; $("company").focus(); return; }
+    show($("startreply"), r.text);
+  });
+  all(".cats .cat").forEach(c => c.addEventListener("click", () => {
+    const on = !c.classList.contains("on");
+    all(".cats .cat").forEach(x => x.classList.remove("on"));
+    if (on) c.classList.add("on");
+    $("sector").value = on ? c.dataset.sector : ""; markBusy();
+  }));
+  $("sector").addEventListener("input", () => all(".cats .cat").forEach(x => x.classList.toggle("on", x.dataset.sector === $("sector").value.trim().toLowerCase())));
+  document.addEventListener("keydown", e => {
+    if (e.key === "/" && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) { e.preventDefault(); $("company").focus(); }
+  });
+
+  // tabs inside each run card (remembered across reloads)
+  all(".runcard").forEach(card => {
+    const key = "digifit-tab-" + card.dataset.run, tabs = all(".tab", card);
+    function open(name) {
+      tabs.forEach(t => t.classList.toggle("on", t.dataset.tab === name));
+      all(".pane", card).forEach(p => p.classList.toggle("on", p.dataset.pane === name));
+      try { store.setItem(key, name); } catch (e) {}
+    }
+    tabs.forEach(t => t.addEventListener("click", () => open(t.dataset.tab)));
+    let saved = null; try { saved = store.getItem(key); } catch (e) {}
+    open(tabs.some(t => t.dataset.tab === saved) ? saved : tabs[0].dataset.tab);
+  });
+
+  // approval panels
+  function setDecision(seg, v) {
+    seg.dataset.value = v;
+    all("button", seg).forEach(b => b.classList.toggle("on", b.dataset.v === v));
+    const item = seg.closest(".item");
+    item.classList.toggle("rejected", v === "reject"); item.classList.toggle("retag", v === "retag");
+    const rt = item.querySelector("[data-retag]"); if (rt) rt.style.display = v === "retag" ? "inline-flex" : "none";
+    if (v !== "approve" && v !== "accept") { const n = item.querySelector("[data-note]"); if (n && !n.value) n.focus(); }
+  }
+  all(".panel").forEach(panel => {
+    const run = panel.dataset.run, kind = panel.dataset.kind, err = panel.querySelector(".error"), box = panel.querySelector(".reply");
+    all("[data-decision]", panel).forEach(seg => all("button", seg).forEach(b => b.addEventListener("click", () => { markBusy(); setDecision(seg, b.dataset.v); })));
+    all("[data-all]", panel).forEach(b => b.addEventListener("click", () => { markBusy(); all("[data-decision]", panel).forEach(s => setDecision(s, b.dataset.all)); }));
+    all("input.switch", panel).forEach(sw => sw.addEventListener("change", () => sw.closest(".item").classList.toggle("off", !sw.checked)));
+    const buildBtn = panel.querySelector("[data-build]");
+    buildBtn.addEventListener("click", () => {
+      let r, rows = [];
+      if (kind === "downloads") {
+        r = buildDownloadsReply(run, all("input[type=checkbox][data-id]", panel).map(c => ({ id: c.dataset.id, approve: c.checked })));
+      } else {
+        rows = all("[data-row]", panel).map(it => ({
+          id: it.dataset.id, decision: it.querySelector("[data-decision]").dataset.value, note: it.querySelector("[data-note]").value,
+          tag: (it.querySelector("[data-tag]") || {}).value || "", anchor: (it.querySelector("[data-anchor]") || {}).value || "" }));
+        r = kind === "cp1" ? buildCp1Reply(run, rows) : buildCp2Reply(run, rows);
+      }
+      err.textContent = r.ok ? "" : r.error;
+      if (!r.ok) { if (box) box.style.display = "none"; toast(r.error); return; }
+      show(box, r.text);
+    });
+  });
+
+
+  // all-runs filters
+  const fbtn = all("[data-filter]"), ftext = $("filtertext");
+  let fkind = "all";
+  function applyFilter() {
+    const q = (ftext ? ftext.value : "").trim().toLowerCase(); let shown = 0;
+    all(".grid .listing").forEach(l => {
+      const ok = (fkind === "all" || l.dataset.kind === fkind) && (!q || l.dataset.name.includes(q));
+      l.style.display = ok ? "" : "none"; shown += ok;
+    });
+    if ($("nomatch")) $("nomatch").style.display = shown ? "none" : "block";
+  }
+  fbtn.forEach(b => b.addEventListener("click", () => { fkind = b.dataset.filter; fbtn.forEach(x => x.classList.toggle("on", x === b)); applyFilter(); }));
+  if (ftext) ftext.addEventListener("input", applyFilter);
+})();
+</script>
+</body>
+</html>

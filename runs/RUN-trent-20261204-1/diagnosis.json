@@ -1,0 +1,355 @@
+{
+  "posture": "Analyzer",
+  "posture_confidence": "Low",
+  "readiness": "Low",
+  "readiness_confidence": "Low",
+  "context": {
+    "sector": "retail",
+    "turbulence": "high",
+    "size": "large",
+    "ownership": "private"
+  },
+  "overall_verdict": "Broad fit",
+  "overall_working": "1 Low/Medium misfit(s) (≤ 2), no High; fired: R5; not evaluable: R1, R2, R3, R6",
+  "fired": [
+    "R5"
+  ],
+  "tensions": [
+    "IN-11",
+    "IN-21",
+    "IN-23",
+    "IN-25"
+  ],
+  "rules": [
+    {
+      "id": "R1",
+      "verdict": "Structural misfit",
+      "condition": "Prospector AND centralisation = 3 AND formalisation = 3",
+      "inputs": [
+        {
+          "ref": "miles_snow.result",
+          "label": "posture",
+          "value": "Analyzer",
+          "framework": "miles_snow",
+          "indicator_ids": [
+            "IN-01",
+            "IN-02",
+            "IN-03",
+            "IN-04"
+          ],
+          "confidence": "Low"
+        },
+        {
+          "ref": "structure.dimensions.centralisation",
+          "label": "centralisation (IN-10)",
+          "value": null,
+          "framework": "structure",
+          "indicator_ids": [
+            "IN-10"
+          ],
+          "confidence": "Insufficient"
+        },
+        {
+          "ref": "structure.dimensions.formalisation",
+          "label": "formalisation (IN-11)",
+          "value": 3,
+          "framework": "structure",
+          "indicator_ids": [
+            "IN-11"
+          ],
+          "confidence": "Low"
+        }
+      ],
+      "severity": null,
+      "severity_working": null,
+      "status": "not_evaluable",
+      "reason": "INSUFFICIENT input(s): centralisation (IN-10)"
+    },
+    {
+      "id": "R2",
+      "verdict": "Coordination misfit",
+      "condition": "required coordination 3 AND actual ≤ 2",
+      "inputs": [
+        {
+          "ref": "thompson.required",
+          "label": "required coordination",
+          "value": 3,
+          "framework": "thompson",
+          "indicator_ids": [
+            "IN-05"
+          ],
+          "confidence": "Low"
+        },
+        {
+          "ref": "thompson.actual",
+          "label": "actual coordination",
+          "value": null,
+          "framework": "thompson",
+          "indicator_ids": [
+            "IN-06",
+            "IN-07"
+          ],
+          "confidence": "Low"
+        }
+      ],
+      "severity": null,
+      "severity_working": null,
+      "status": "not_evaluable",
+      "reason": "INSUFFICIENT input(s): actual coordination"
+    },
+    {
+      "id": "R3",
+      "verdict": "Ambidexterity gap",
+      "condition": "Analyzer AND ambidexterity ∈ {Contextual, None}",
+      "inputs": [
+        {
+          "ref": "miles_snow.result",
+          "label": "posture",
+          "value": "Analyzer",
+          "framework": "miles_snow",
+          "indicator_ids": [
+            "IN-01",
+            "IN-02",
+            "IN-03",
+            "IN-04"
+          ],
+          "confidence": "Low"
+        },
+        {
+          "ref": "ambidexterity.result",
+          "label": "ambidexterity",
+          "value": null,
+          "framework": "ambidexterity",
+          "indicator_ids": [
+            "IN-14",
+            "IN-15",
+            "IN-16"
+          ],
+          "confidence": "Insufficient"
+        }
+      ],
+      "severity": null,
+      "severity_working": null,
+      "status": "not_evaluable",
+      "reason": "INSUFFICIENT input(s): ambidexterity"
+    },
+    {
+      "id": "R4",
+      "verdict": "Execution stall",
+      "condition": "avg(S1–S3) ≥ 1.5 AND avg(S6–S8) < 0.5",
+      "inputs": [
+        {
+          "ref": "kotter.avg_S1_S3",
+          "label": "avg(S1–S3)",
+          "value": 1.0,
+          "framework": "kotter",
+          "indicator_ids": [
+            "IN-17"
+          ],
+          "confidence": "Low"
+        },
+        {
+          "ref": "kotter.avg_S6_S8",
+          "label": "avg(S6–S8)",
+          "value": 1.0,
+          "framework": "kotter",
+          "indicator_ids": [
+            "IN-21"
+          ],
+          "confidence": "Low"
+        }
+      ],
+      "severity": null,
+      "severity_working": null,
+      "status": "not_fired",
+      "reason": "condition not met: avg(S1–S3)=1.0, avg(S6–S8)=1.0"
+    },
+    {
+      "id": "R5",
+      "verdict": "Low readiness",
+      "condition": "Lewin net ≤ −2",
+      "inputs": [
+        {
+          "ref": "lewin.net",
+          "label": "Lewin net",
+          "value": -2,
+          "framework": "lewin",
+          "indicator_ids": [
+            "IN-23",
+            "IN-25",
+            "IN-26"
+          ],
+          "confidence": "Low"
+        }
+      ],
+      "severity": "Medium",
+      "severity_working": "base Medium +1 high-turbulence sector (retail) → High ; weakest input confidence Low → capped at Medium",
+      "status": "fired",
+      "reason": "condition met: Lewin net=-2",
+      "weakest_confidence": "Low"
+    },
+    {
+      "id": "R6",
+      "verdict": "Technology-only transformation",
+      "condition": "posture ∈ {Prospector, Analyzer} AND (IN-15 = 2 OR IN-02 = 2) AND structure ∈ {mixed, mechanistic} AND IN-06 ≤ 1 AND IN-07 ≤ 1",
+      "inputs": [
+        {
+          "ref": "miles_snow.result",
+          "label": "posture",
+          "value": "Analyzer",
+          "framework": "miles_snow",
+          "indicator_ids": [
+            "IN-01",
+            "IN-02",
+            "IN-03",
+            "IN-04"
+          ],
+          "confidence": "Low"
+        },
+        {
+          "ref": "IN-15",
+          "label": "IN-15 Dedicated digital budget",
+          "value": 1,
+          "framework": null,
+          "indicator_ids": [
+            "IN-15"
+          ],
+          "confidence": "Low"
+        },
+        {
+          "ref": "IN-02",
+          "label": "IN-02 New digital products or platforms",
+          "value": 1,
+          "framework": null,
+          "indicator_ids": [
+            "IN-02"
+          ],
+          "confidence": "Medium"
+        },
+        {
+          "ref": "structure.result",
+          "label": "structure class",
+          "value": null,
+          "framework": "structure",
+          "indicator_ids": [
+            "IN-11"
+          ],
+          "confidence": "Insufficient"
+        },
+        {
+          "ref": "IN-06",
+          "label": "IN-06 Cross-functional teams or squads",
+          "value": 1,
+          "framework": null,
+          "indicator_ids": [
+            "IN-06"
+          ],
+          "confidence": "Low"
+        },
+        {
+          "ref": "IN-07",
+          "label": "IN-07 Integrator roles or digital council",
+          "value": 1,
+          "framework": null,
+          "indicator_ids": [
+            "IN-07"
+          ],
+          "confidence": "Low"
+        }
+      ],
+      "severity": null,
+      "severity_working": null,
+      "status": "not_evaluable",
+      "reason": "INSUFFICIENT input(s): structure class"
+    },
+    {
+      "id": "R7",
+      "verdict": "Say-do gap",
+      "condition": "posture_sum ≥ 4 AND mean of scored (IN-06, 07, 08, 21, 22) < 1.0",
+      "inputs": [
+        {
+          "ref": "miles_snow.posture_sum",
+          "label": "posture_sum",
+          "value": 3,
+          "framework": "miles_snow",
+          "indicator_ids": [
+            "IN-01",
+            "IN-02",
+            "IN-03"
+          ],
+          "confidence": "Low"
+        },
+        {
+          "ref": "R7.action_mean",
+          "label": "mean of scored (IN-06, IN-07, IN-08, IN-21, IN-22)",
+          "value": 1.0,
+          "framework": null,
+          "indicator_ids": [
+            "IN-06",
+            "IN-07",
+            "IN-21"
+          ],
+          "confidence": "Low",
+          "working": "IN-06=1 + IN-07=1 + IN-21=1 / 3 = 1.0"
+        }
+      ],
+      "severity": null,
+      "severity_working": null,
+      "status": "not_fired",
+      "reason": "condition not met: posture_sum=3, mean of scored (IN-06, IN-07, IN-08, IN-21, IN-22)=1.0"
+    },
+    {
+      "id": "R8",
+      "verdict": "Tension, not resolved",
+      "condition": "any indicator with conflict = true",
+      "status": "fired",
+      "reason": "conflicting cards on IN-11, IN-21, IN-23, IN-25 → to the consultant",
+      "inputs": [
+        {
+          "ref": "IN-11",
+          "label": "IN-11",
+          "value": "conflict: EV-010=low (T1), EV-011=mid (T1) → Tier 1 anchor 'low' used (Tier-1 cards also disagree; lower anchor used)",
+          "framework": null,
+          "indicator_ids": [
+            "IN-11"
+          ],
+          "confidence": "Low"
+        },
+        {
+          "ref": "IN-21",
+          "label": "IN-21",
+          "value": "conflict: EV-017=high (T2), EV-018=mid (T1) → Tier 1 anchor 'mid' used",
+          "framework": null,
+          "indicator_ids": [
+            "IN-21"
+          ],
+          "confidence": "Low"
+        },
+        {
+          "ref": "IN-23",
+          "label": "IN-23",
+          "value": "conflict: EV-020=high (T1), EV-021=mid (T1), EV-022=mid (T1) → Tier 1 anchor 'mid' used (Tier-1 cards also disagree; lower anchor used); confidence lowered one step for the conflict → Low",
+          "framework": null,
+          "indicator_ids": [
+            "IN-23"
+          ],
+          "confidence": "Low"
+        },
+        {
+          "ref": "IN-25",
+          "label": "IN-25",
+          "value": "conflict: EV-023=high (T1), EV-024=high (T1), EV-025=low (T1) → Tier 1 anchor 'low' used (Tier-1 cards also disagree; lower anchor used)",
+          "framework": null,
+          "indicator_ids": [
+            "IN-25"
+          ],
+          "confidence": "Low"
+        }
+      ],
+      "severity": null,
+      "severity_working": "not counted in the verdict; goes to the consultant",
+      "counted_in_verdict": false
+    }
+  ],
+  "computed_at": "2026-12-04T22:48:24+05:30"
+}

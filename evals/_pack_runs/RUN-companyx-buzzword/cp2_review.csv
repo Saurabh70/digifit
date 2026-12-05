@@ -1,0 +1,6 @@
+card_id,framework,indicator_id,source_id,page_no,quote,proposed_anchor,tag,match_status,verified,decision,new_tag,new_anchor,note
+EV-001,miles_snow,IN-02,SRC-001,1,"Two new digital platforms, three super-apps and a marketplace are on the way.",high,COMPANY_CLAIM,exact,True,,,,
+EV-002,miles_snow,IN-03,SRC-001,1,Digital is our growth engine: we are building the bank of the future.,high,COMPANY_CLAIM,exact,True,,,,
+EV-003,thompson,IN-06,SRC-001,1,Agile squads and product thinking are being embedded everywhere.,mid,COMPANY_CLAIM,exact,True,,,,
+EV-004,thompson,IN-07,SRC-001,1,A digital council aligns the whole bank behind one vision.,high,COMPANY_CLAIM,exact,True,,,,
+EV-005,kotter,IN-19,SRC-001,1,Leading the transformation journey with a clear digital vision for 2030.,low,COMPANY_CLAIM,exact,True,,,,

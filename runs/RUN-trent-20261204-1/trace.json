@@ -1,0 +1,489 @@
+{
+  "run_id": "RUN-trent-20261204-1",
+  "checked_at": "2026-12-04T22:48:35+05:30",
+  "rules": [
+    {
+      "rule": "R5",
+      "verdict": "Low readiness",
+      "status": "fired",
+      "pass": true,
+      "broken_reason": null,
+      "chain": {
+        "type": "verdict",
+        "id": "Low readiness",
+        "children": [
+          {
+            "type": "rule",
+            "id": "R5",
+            "status": "fired",
+            "children": [
+              {
+                "type": "framework",
+                "id": "lewin",
+                "ref": "lewin.net",
+                "value": -2,
+                "children": [
+                  {
+                    "type": "indicator",
+                    "id": "IN-23",
+                    "children": [
+                      {
+                        "type": "card",
+                        "id": "EV-020",
+                        "ok": true,
+                        "problems": [],
+                        "indicator_id": "IN-23",
+                        "quote": "India’s fashion and lifestyle sector is undergoing a transformative phase, propelled by digitalisation, evolving consumer preferences, and increased global access and exposure.",
+                        "tag": "COMPANY_CLAIM",
+                        "anchor": "high",
+                        "children": [
+                          {
+                            "type": "page",
+                            "id": "SRC-001#p114",
+                            "source_id": "SRC-001",
+                            "page_no": 114,
+                            "ok": true,
+                            "problems": [],
+                            "title": "Trent Integrated Annual Report FY2025-26"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "card",
+                        "id": "EV-021",
+                        "ok": true,
+                        "problems": [],
+                        "indicator_id": "IN-23",
+                        "quote": "As customers increasingly view e-commerce as a preferred and convenient channel, brands must deliver a seamless and frictionless purchasing journey through thoughtful digital integration.",
+                        "tag": "COMPANY_CLAIM",
+                        "anchor": "mid",
+                        "children": [
+                          {
+                            "type": "page",
+                            "id": "SRC-001#p74",
+                            "source_id": "SRC-001",
+                            "page_no": 74,
+                            "ok": true,
+                            "problems": [],
+                            "title": "Trent Integrated Annual Report FY2025-26"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "card",
+                        "id": "EV-022",
+                        "ok": true,
+                        "problems": [],
+                        "indicator_id": "IN-23",
+                        "quote": "At the same time, the ability to rapidly adopt and deploy evolving generative AI and machine learning solutions is becoming a critical determinant of strategic agility and operational effectiveness.",
+                        "tag": "COMPANY_CLAIM",
+                        "anchor": "mid",
+                        "children": [
+                          {
+                            "type": "page",
+                            "id": "SRC-001#p74",
+                            "source_id": "SRC-001",
+                            "page_no": 74,
+                            "ok": true,
+                            "problems": [],
+                            "title": "Trent Integrated Annual Report FY2025-26"
+                          }
+                        ]
+                      }
+                    ],
+                    "score": 1,
+                    "confidence": "Low"
+                  },
+                  {
+                    "type": "indicator",
+                    "id": "IN-25",
+                    "children": [
+                      {
+                        "type": "card",
+                        "id": "EV-023",
+                        "ok": true,
+                        "problems": [],
+                        "indicator_id": "IN-25",
+                        "quote": "Turnover rate for permanent employees and workers (in percentage) FY 2025-26 FY 2024-25 FY 2023-24 Male Female Total Male Female Total Male Female Total Permanent Employees 64.46 50.23 59.28",
+                        "tag": "FACT",
+                        "anchor": "high",
+                        "children": [
+                          {
+                            "type": "page",
+                            "id": "SRC-001#p142",
+                            "source_id": "SRC-001",
+                            "page_no": 142,
+                            "ok": true,
+                            "problems": [],
+                            "title": "Trent Integrated Annual Report FY2025-26"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "card",
+                        "id": "EV-024",
+                        "ok": true,
+                        "problems": [],
+                        "indicator_id": "IN-25",
+                        "quote": "Rising attrition and escalating talent costs are making talent strategy a key business priority.",
+                        "tag": "COMPANY_CLAIM",
+                        "anchor": "high",
+                        "children": [
+                          {
+                            "type": "page",
+                            "id": "SRC-001#p75",
+                            "source_id": "SRC-001",
+                            "page_no": 75,
+                            "ok": true,
+                            "problems": [],
+                            "title": "Trent Integrated Annual Report FY2025-26"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "card",
+                        "id": "EV-025",
+                        "ok": true,
+                        "problems": [],
+                        "indicator_id": "IN-25",
+                        "quote": "30,000+ Employees Trained 3,97,000+ Training Hours",
+                        "tag": "COMPANY_CLAIM",
+                        "anchor": "low",
+                        "children": [
+                          {
+                            "type": "page",
+                            "id": "SRC-001#p95",
+                            "source_id": "SRC-001",
+                            "page_no": 95,
+                            "ok": true,
+                            "problems": [],
+                            "title": "Trent Integrated Annual Report FY2025-26"
+                          }
+                        ]
+                      }
+                    ],
+                    "score": 0,
+                    "confidence": "Low"
+                  },
+                  {
+                    "type": "indicator",
+                    "id": "IN-26",
+                    "children": [
+                      {
+                        "type": "card",
+                        "id": "EV-026",
+                        "ok": true,
+                        "problems": [],
+                        "indicator_id": "IN-26",
+                        "quote": "As part of infrastructure modernization, the Company rolled out Software-Deﬁned Wide Area Network (SD-WAN) across all stores and DCs. SD-WAN has enabled more reliable, secure, and high-bandwidth connectivity while reducing reliance on traditional MPLS links.",
+                        "tag": "COMPANY_CLAIM",
+                        "anchor": "mid",
+                        "children": [
+                          {
+                            "type": "page",
+                            "id": "SRC-001#p111",
+                            "source_id": "SRC-001",
+                            "page_no": 111,
+                            "ok": true,
+                            "problems": [],
+                            "title": "Trent Integrated Annual Report FY2025-26"
+                          }
+                        ]
+                      }
+                    ],
+                    "score": 1,
+                    "confidence": "Low"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "rule": "R8",
+      "verdict": "Tension, not resolved",
+      "status": "fired",
+      "pass": true,
+      "broken_reason": null,
+      "chain": {
+        "type": "verdict",
+        "id": "Tension, not resolved",
+        "children": [
+          {
+            "type": "rule",
+            "id": "R8",
+            "status": "fired",
+            "children": [
+              {
+                "type": "indicator",
+                "id": "IN-11",
+                "children": [
+                  {
+                    "type": "card",
+                    "id": "EV-010",
+                    "ok": true,
+                    "problems": [],
+                    "indicator_id": "IN-11",
+                    "quote": "The framework is supported by documented policies, procedures, and process guidelines across key functions.",
+                    "tag": "COMPANY_CLAIM",
+                    "anchor": "low",
+                    "children": [
+                      {
+                        "type": "page",
+                        "id": "SRC-001#p68",
+                        "source_id": "SRC-001",
+                        "page_no": 68,
+                        "ok": true,
+                        "problems": [],
+                        "title": "Trent Integrated Annual Report FY2025-26"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "card",
+                    "id": "EV-011",
+                    "ok": true,
+                    "problems": [],
+                    "indicator_id": "IN-11",
+                    "quote": "Our focus is on building an operating model that remains agile, disciplined, and adaptable across cycles.",
+                    "tag": "COMPANY_CLAIM",
+                    "anchor": "mid",
+                    "children": [
+                      {
+                        "type": "page",
+                        "id": "SRC-001#p77",
+                        "source_id": "SRC-001",
+                        "page_no": 77,
+                        "ok": true,
+                        "problems": [],
+                        "title": "Trent Integrated Annual Report FY2025-26"
+                      }
+                    ]
+                  }
+                ],
+                "score": 0,
+                "confidence": "Low"
+              },
+              {
+                "type": "indicator",
+                "id": "IN-21",
+                "children": [
+                  {
+                    "type": "card",
+                    "id": "EV-017",
+                    "ok": true,
+                    "problems": [],
+                    "indicator_id": "IN-21",
+                    "quote": "In H1FY27, online revenues grew by 20% and contributed to over 6% of Westside revenues.",
+                    "tag": "COMPANY_CLAIM",
+                    "anchor": "high",
+                    "children": [
+                      {
+                        "type": "page",
+                        "id": "SRC-002#p10",
+                        "source_id": "SRC-002",
+                        "page_no": 10,
+                        "ok": true,
+                        "problems": [],
+                        "title": "Trent Investor Presentation Q2 FY27"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "card",
+                    "id": "EV-018",
+                    "ok": true,
+                    "problems": [],
+                    "indicator_id": "IN-21",
+                    "quote": "Our customers continue to increasingly leverage the convenience of digital access, with the online channel contributing to around 6% of Westside revenues in FY26.",
+                    "tag": "COMPANY_CLAIM",
+                    "anchor": "mid",
+                    "children": [
+                      {
+                        "type": "page",
+                        "id": "SRC-001#p117",
+                        "source_id": "SRC-001",
+                        "page_no": 117,
+                        "ok": true,
+                        "problems": [],
+                        "title": "Trent Integrated Annual Report FY2025-26"
+                      }
+                    ]
+                  }
+                ],
+                "score": 1,
+                "confidence": "Low"
+              },
+              {
+                "type": "indicator",
+                "id": "IN-23",
+                "children": [
+                  {
+                    "type": "card",
+                    "id": "EV-020",
+                    "ok": true,
+                    "problems": [],
+                    "indicator_id": "IN-23",
+                    "quote": "India’s fashion and lifestyle sector is undergoing a transformative phase, propelled by digitalisation, evolving consumer preferences, and increased global access and exposure.",
+                    "tag": "COMPANY_CLAIM",
+                    "anchor": "high",
+                    "children": [
+                      {
+                        "type": "page",
+                        "id": "SRC-001#p114",
+                        "source_id": "SRC-001",
+                        "page_no": 114,
+                        "ok": true,
+                        "problems": [],
+                        "title": "Trent Integrated Annual Report FY2025-26"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "card",
+                    "id": "EV-021",
+                    "ok": true,
+                    "problems": [],
+                    "indicator_id": "IN-23",
+                    "quote": "As customers increasingly view e-commerce as a preferred and convenient channel, brands must deliver a seamless and frictionless purchasing journey through thoughtful digital integration.",
+                    "tag": "COMPANY_CLAIM",
+                    "anchor": "mid",
+                    "children": [
+                      {
+                        "type": "page",
+                        "id": "SRC-001#p74",
+                        "source_id": "SRC-001",
+                        "page_no": 74,
+                        "ok": true,
+                        "problems": [],
+                        "title": "Trent Integrated Annual Report FY2025-26"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "card",
+                    "id": "EV-022",
+                    "ok": true,
+                    "problems": [],
+                    "indicator_id": "IN-23",
+                    "quote": "At the same time, the ability to rapidly adopt and deploy evolving generative AI and machine learning solutions is becoming a critical determinant of strategic agility and operational effectiveness.",
+                    "tag": "COMPANY_CLAIM",
+                    "anchor": "mid",
+                    "children": [
+                      {
+                        "type": "page",
+                        "id": "SRC-001#p74",
+                        "source_id": "SRC-001",
+                        "page_no": 74,
+                        "ok": true,
+                        "problems": [],
+                        "title": "Trent Integrated Annual Report FY2025-26"
+                      }
+                    ]
+                  }
+                ],
+                "score": 1,
+                "confidence": "Low"
+              },
+              {
+                "type": "indicator",
+                "id": "IN-25",
+                "children": [
+                  {
+                    "type": "card",
+                    "id": "EV-023",
+                    "ok": true,
+                    "problems": [],
+                    "indicator_id": "IN-25",
+                    "quote": "Turnover rate for permanent employees and workers (in percentage) FY 2025-26 FY 2024-25 FY 2023-24 Male Female Total Male Female Total Male Female Total Permanent Employees 64.46 50.23 59.28",
+                    "tag": "FACT",
+                    "anchor": "high",
+                    "children": [
+                      {
+                        "type": "page",
+                        "id": "SRC-001#p142",
+                        "source_id": "SRC-001",
+                        "page_no": 142,
+                        "ok": true,
+                        "problems": [],
+                        "title": "Trent Integrated Annual Report FY2025-26"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "card",
+                    "id": "EV-024",
+                    "ok": true,
+                    "problems": [],
+                    "indicator_id": "IN-25",
+                    "quote": "Rising attrition and escalating talent costs are making talent strategy a key business priority.",
+                    "tag": "COMPANY_CLAIM",
+                    "anchor": "high",
+                    "children": [
+                      {
+                        "type": "page",
+                        "id": "SRC-001#p75",
+                        "source_id": "SRC-001",
+                        "page_no": 75,
+                        "ok": true,
+                        "problems": [],
+                        "title": "Trent Integrated Annual Report FY2025-26"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "card",
+                    "id": "EV-025",
+                    "ok": true,
+                    "problems": [],
+                    "indicator_id": "IN-25",
+                    "quote": "30,000+ Employees Trained 3,97,000+ Training Hours",
+                    "tag": "COMPANY_CLAIM",
+                    "anchor": "low",
+                    "children": [
+                      {
+                        "type": "page",
+                        "id": "SRC-001#p95",
+                        "source_id": "SRC-001",
+                        "page_no": 95,
+                        "ok": true,
+                        "problems": [],
+                        "title": "Trent Integrated Annual Report FY2025-26"
+                      }
+                    ]
+                  }
+                ],
+                "score": 0,
+                "confidence": "Low"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "options": [
+    {
+      "rule": "R5",
+      "options": [
+        "OP-08"
+      ],
+      "pass": true,
+      "broken_reason": null
+    }
+  ],
+  "overall": {
+    "verdict": "Broad fit",
+    "pass": true,
+    "fired_rules": [
+      "R5"
+    ]
+  },
+  "summary": {
+    "fired": 2,
+    "passed": 2,
+    "failed": []
+  }
+}
