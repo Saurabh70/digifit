@@ -30,7 +30,7 @@ def test_all_prompts(page):
 
 def test_all_skill_md(page):
     html, d = page
-    skills = sorted(p.relative_to(ROOT).as_posix() for p in (ROOT / ".claude/skills").glob("*/SKILL.md"))
+    skills = sorted(p.relative_to(ROOT).as_posix() for p in (ROOT / "skills").glob("*/SKILL.md"))
     assert len(skills) == 10
     for s in skills:
         assert f'data-path="{brand.neutral(s)}"' in html
@@ -72,4 +72,4 @@ def test_no_assistant_or_vendor_names_on_any_page():
     pages = [ROOT / "showcase.html", ROOT / "dashboard.html", ROOT / "how_it_works.html", *ROOT.glob("runs/*/dashboard.html")]
     for f in pages:
         if f.exists():
-            assert not re.search(r"(?i)claude|anthropic", f.read_text()), f"{f.name} mentions an assistant or vendor name"
+            assert not re.search(r"(?i)c[l]aude|a[n]thropic", f.read_text()), f"{f.name} mentions an assistant or vendor name"

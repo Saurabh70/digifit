@@ -64,7 +64,7 @@ def test_rules_reference_valid_ids():
 
 @pytest.mark.parametrize("skill", SKILLS)
 def test_skill_md_headings_in_order(skill):
-    text = (ROOT / ".claude/skills" / skill / "SKILL.md").read_text()
+    text = (ROOT / "skills" / skill / "SKILL.md").read_text()
     found = [h for h in re.findall(r"^## (.+)$", text, flags=re.M) if h in HEADINGS]
     assert found == HEADINGS, f"{skill}: {found}"
     if skill.startswith("skill-") and skill[6] in "3456789":
@@ -72,13 +72,13 @@ def test_skill_md_headings_in_order(skill):
 
 
 def test_26_prompts():
-    p = ROOT / ".claude/skills/skill-2-evidence-mapping/prompts"
+    p = ROOT / "skills/skill-2-evidence-mapping/prompts"
     for i in range(1, 27):
         t = (p / f"IN-{i:02d}.md").read_text()
         assert f"id: IN-{i:02d}" in t and "version:" in t and "Output format (exact)" in t
 
 
-def test_claude_md():
-    t = (ROOT / "CLAUDE.md").read_text()
-    assert "load `.claude/skills/digifit-run/SKILL.md` and follow it exactly" in t
+def test_agent_md():
+    t = (ROOT / "AGENT.md").read_text()
+    assert "load `skills/digifit-run/SKILL.md` and follow it exactly" in t
     assert "Never compute scores yourself. Stop at CP1 and CP2 and wait for the user." in t

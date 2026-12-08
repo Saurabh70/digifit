@@ -1,6 +1,6 @@
-# DigiFit — instructions for Claude Code
+# DigiFit — instructions for the AI assistant
 
-When the user says **run DigiFit on <company>**, load `.claude/skills/digifit-run/SKILL.md` and follow it exactly. Never compute scores yourself. Stop at CP1 and CP2 and wait for the user.
+When the user says **run DigiFit on <company>**, load `skills/digifit-run/SKILL.md` and follow it exactly. Never compute scores yourself. Stop at CP1 and CP2 and wait for the user.
 
 ## Ground rules (from the build spec)
 

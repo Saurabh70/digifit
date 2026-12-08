@@ -21,7 +21,7 @@ import common as C
 import mdlite
 import run_checks
 
-INCLUDE = ["CLAUDE.md", "README.md", "requirements.txt", "setup.sh", ".claude/skills/**/*.md", "config/*", "scripts/*.py",
+INCLUDE = ["AGENT.md", "README.md", "requirements.txt", "setup.sh", "skills/**/*.md", "config/*", "scripts/*.py",
            "templates/*", "evals/*.py", "evals/gold/*", "fixtures/company_x_synthetic/*.py", "fixtures/company_x_synthetic/*.json",
            "fixtures/company_x_synthetic/*.csv", "tests/*.py", "docs/*.md"]
 
@@ -171,7 +171,7 @@ def collect():
                             "framework": fm.get("framework"), "anchors": anchors, "output_format": out_fmt,
                             "example": raw.get(name)})
     prompts.sort(key=lambda p: p["id"])
-    prompts.append({"path": ".claude/skills/skill-1-sourcing/source_checklist.md", "id": "SOURCING", "version": "1.0",
+    prompts.append({"path": "skills/skill-1-sourcing/source_checklist.md", "id": "SOURCING", "version": "1.0",
                     "indicator": "Sourcing search instructions", "framework": "Skill 1 — Sourcing", "anchors": [],
                     "output_format": "Sources logged with scripts/log_source.py; missing ones with --missing", "example": None})
     stages = []
@@ -229,7 +229,7 @@ def tree_html(paths):
         for k in sorted(n, key=lambda x: (not x.endswith("/"), x.lower())):
             v = n[k]
             if isinstance(v, dict):
-                out.append(f'<details {"open" if depth < 1 or k in (".claude/", "skills/") else ""}><summary>{html.escape(k)}</summary>{walk(v, depth + 1)}</details>')
+                out.append(f'<details {"open" if depth < 1 or k == "skills/" else ""}><summary>{html.escape(k)}</summary>{walk(v, depth + 1)}</details>')
             else:
                 out.append(f'<div class="f" data-path="{html.escape(v)}" onclick="openFile(this.dataset.path)">{html.escape(k)}</div>')
         return "".join(out)

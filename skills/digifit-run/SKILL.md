@@ -39,7 +39,7 @@ Then start the background brief (reading material for the user, not evidence; ru
 `scripts/company_brief.py <run_id> --from-sources`. Never use the brief as evidence or quote it in cards or explanations.
 
 ### Step 1 — Sourcing (Skill 1: you + scripts)
-Load `.claude/skills/skill-1-sourcing/SKILL.md` and `source_checklist.md`.
+Load `skills/skill-1-sourcing/SKILL.md` and `source_checklist.md`.
 1. Search official sources first (NSE/BSE filings, the company's investor-relations site), then news, then job postings.
    Use `scripts/fetch_source.py RUN --discover <official listing page>` to list every document on the IR, governance and
    management pages, and search credible publishers for 3–6 news articles (see Skill 1).
@@ -63,7 +63,7 @@ Show the user a short table (id, title, tier, FY, pages, auto/manual, and any `s
 `scripts/apply_review.py RUN --cp1 --reviewer "<name>" --decide SRC-001=approve SRC-002=reject:"<note>" …` (or `--csv <edited cp1_review.csv>`).
 
 ### Step 2 — Evidence mapping (Skill 2: you)
-Load `.claude/skills/skill-2-evidence-mapping/SKILL.md` and `tag_guide.md`.
+Load `skills/skill-2-evidence-mapping/SKILL.md` and `tag_guide.md`.
 For each approved source and each indicator whose `main_sources` include the source's doc type, first run
 `scripts/find_pages.py <run_id> SRC-00x IN-xx` and read ONLY the pages it returns (zero hits → it records not_found; extra pages only via `scripts/log_extra_pages.py` with a reason said in chat). Then follow `prompts/IN-xx.md`: extract verbatim quotes from those pages, one quote = one card. Write the cards to a JSON file and add them with
 `scripts/add_card.py RUN --batch <cards.json> --log`. `add_card.py` runs `quote_match.py` at once and logs to `ai_log.jsonl`. Record `not_found` for a source–indicator pair with nothing in it.

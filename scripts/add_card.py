@@ -38,7 +38,7 @@ def add(run: C.Run, item: dict, model: str, step: str = "extraction") -> dict:
     if iid not in ind:
         return {"status": "refused", "reason": f"unknown indicator {iid}"}
     pid = item.get("prompt_id") or iid
-    log_base = {"step": step, "prompt_file": f".claude/skills/skill-2-evidence-mapping/prompts/{pid}.md",
+    log_base = {"step": step, "prompt_file": f"skills/skill-2-evidence-mapping/prompts/{pid}.md",
                 "prompt_version": item.get("prompt_version", "1.0"), "model": item.get("model", model),
                 "source_id": sid, "indicator_id": iid, "pages_read": item.get("pages_read", []),
                 "raw_output": item.get("raw_output") or json.dumps({k: v for k, v in item.items() if k != "raw_output"}, ensure_ascii=False)}

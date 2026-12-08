@@ -17,7 +17,7 @@ DigiFit asks one question about an Indian listed company: **can its organisation
 open runs/RUN-companyx-synthetic/dashboard.html                   # double-click works too
 ```
 
-A live run: in the assistant chat, say **"run DigiFit on Trent Limited"**. The AI assistant follows `.claude/skills/digifit-run/SKILL.md` and stops at CP1 and CP2 for you.
+A live run: in the assistant chat, say **"run DigiFit on Trent Limited"**. The AI assistant follows `skills/digifit-run/SKILL.md` and stops at CP1 and CP2 for you.
 
 ## What needs the internet
 

@@ -100,7 +100,7 @@ def save_explanation(run: C.Run, rule: str, option: str, text: str, model: str) 
     n = len(re.findall(r"[.!?](\s|$)", text))
     if not 1 <= n <= 4:
         raise SystemExit(f"REFUSED: explanation should be 2–3 sentences (found {n})")
-    log_id = C.ai_log(run, {"step": "explanation", "prompt_file": ".claude/skills/skill-2-evidence-mapping/prompts/OPTION-EXPLANATION.md",
+    log_id = C.ai_log(run, {"step": "explanation", "prompt_file": "skills/skill-2-evidence-mapping/prompts/OPTION-EXPLANATION.md",
                             "prompt_version": "1.0", "model": model, "source_id": None, "pages_read": [],
                             "rule": rule, "option": option, "inputs_used": grp["accepted_cards"],
                             "raw_output": text, "quote_match": None})

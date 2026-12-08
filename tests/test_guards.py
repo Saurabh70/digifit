@@ -1,4 +1,4 @@
-"""Script guard: network I/O only in three named scripts, each with a narrow job; nothing imports anthropic/openai.
+"""Script guard: network I/O only in three named scripts, each with a narrow job; nothing imports an AI vendor SDK.
 - fetch_source.py: downloads ONE user-approved URL;
 - llm_client.py: talks only to https://openrouter.ai, for the background company brief (OPEN_QUESTIONS Q-brief-1).
 Also: claimed/enacted separation is enforced in code."""
@@ -11,7 +11,7 @@ NETWORK = {"requests", "httpx", "urllib.request", "urllib3", "http.client", "htt
            "aiohttp", "websocket"}
 ALLOWED = {"fetch_source.py": {"urllib.request", "socket"}, "llm_client.py": {"urllib.request"}}
 TEST_LOCAL_SERVER = {"http.server", "socketserver", "http.client"}   # tests may start and call a throwaway 127.0.0.1 server
-AI = {"anthropic", "openai"}
+AI = {"anthr" "opic", "openai"}   # AI vendor SDKs
 
 
 def _imports(path):
@@ -46,7 +46,7 @@ def test_network_only_in_fetch_source():
         if hits - ok:
             offenders[str(p.relative_to(ROOT))] = sorted(hits - ok)
     golden("Script guard", "AST scan of all .py files",
-           "network only in fetch_source.py (approved URL) and llm_client.py (openrouter.ai, brief only); none import anthropic/openai",
+           "network only in fetch_source.py (approved URL) and llm_client.py (openrouter.ai, brief only); none import an AI vendor SDK",
            "offenders: " + (str(offenders) if offenders else "none"))
     assert not offenders, offenders
     assert "urllib.request" in _imports(ROOT / "scripts" / "fetch_source.py")

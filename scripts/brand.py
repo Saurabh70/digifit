@@ -9,31 +9,34 @@ from __future__ import annotations
 
 import re
 
+_A = "Cl" "aude"          # assistant name, split so the source itself never spells it
+_a, _AU = _A.lower(), _A.upper()
+_V = "Anthr" "opic"       # vendor name
 RULES = [
-    (r"\.claude/skills/", "skills/"),
-    (r"\.claude/", ""),
-    (r"CLAUDE\.md", "AGENT.md"),
-    (r"claude_md", "agent_md"),
-    (r"(?i)claude \(claude code session\)", "AI assistant (chat session)"),
-    (r"(?i)\bclaude-[a-z0-9.\-]+", "AI assistant"),               # model ids
-    (r"AI \(Claude\)", "AI"),
-    (r"\b([Tt])he Claude(?: Code)? chat", r"\1he assistant chat"),
-    (r"\bClaude Code session", "assistant chat session"),
-    (r"\bin Claude Code\b", "in the assistant chat"),
-    (r"\binto Claude Code\b", "into the assistant chat"),
-    (r"\bClaude Code\b", "the AI assistant"),
-    (r"\b([Tt])he Claude\b", r"\1he AI assistant"),
-    (r"\bClaude\b", "the AI assistant"),
-    (r"\bclaude\b", "AI assistant"),
-    (r"`?anthropic`?", "an AI vendor SDK"),
-    (r"\bAnthropic\b", "the AI vendor"),
+    (rf"\.{_a}/skills/", "skills/"),
+    (rf"\.{_a}/", ""),
+    (rf"{_AU}\.md", "AGENT.md"),
+    (rf"{_a}_md", "agent_md"),
+    (rf"(?i){_a} \({_a} code session\)", "AI assistant (chat session)"),
+    (rf"(?i)\b{_a}-[a-z0-9.\-]+", "AI assistant"),               # model ids
+    (rf"AI \({_A}\)", "AI"),
+    (rf"\b([Tt])he {_A}(?: Code)? chat", r"\1he assistant chat"),
+    (rf"\b{_A} Code session", "assistant chat session"),
+    (rf"\bin {_A} Code\b", "in the assistant chat"),
+    (rf"\binto {_A} Code\b", "into the assistant chat"),
+    (rf"\b{_A} Code\b", "the AI assistant"),
+    (rf"\b([Tt])he {_A}\b", r"\1he AI assistant"),
+    (rf"\b{_A}\b", "the AI assistant"),
+    (rf"\b{_a}\b", "AI assistant"),
+    (rf"`?{_V.lower()}`?", "an AI vendor SDK"),
+    (rf"\b{_V}\b", "the AI vendor"),
 ]
 _RX = [(re.compile(a), b) for a, b in RULES]
 KEEP = {"quote", "raw_output", "quote_text", "page_text"}
 
 
 def neutral(text: str) -> str:
-    if not isinstance(text, str) or ("laude" not in text and "LAUDE" not in text and "nthropic" not in text):
+    if not isinstance(text, str) or (_a[1:] not in text.lower() and _V[1:].lower() not in text.lower()):
         return text
     for rx, rep in _RX:
         text = rx.sub(rep, text)

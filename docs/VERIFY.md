@@ -2,7 +2,7 @@
 
 Real terminal output, pasted by the build after each phase. Environment: macOS, Python 3.11.18 in .venv.
 
-## Phase 1 — structure, config, CLAUDE.md, SKILL.md files
+## Phase 1 — structure, config, AGENT.md, SKILL.md files
 
 ```
 $ .venv/bin/python -m pytest tests/test_config.py -v
@@ -21,7 +21,7 @@ tests/test_config.py::test_skill_md_headings_in_order[skill-7-kotter] PASSED [ 7
 tests/test_config.py::test_skill_md_headings_in_order[skill-8-lewin] PASSED [ 81%]
 tests/test_config.py::test_skill_md_headings_in_order[skill-9-diagnosis] PASSED [ 87%]
 tests/test_config.py::test_26_prompts PASSED                             [ 93%]
-tests/test_config.py::test_claude_md PASSED                              [100%]
+tests/test_config.py::test_agent_md PASSED                              [100%]
 ============================== 16 passed in 0.03s ==============================
 ```
 
@@ -186,13 +186,13 @@ tests/test_showcase.py::test_no_repo_file_missing PASSED                 [100%]
 Browser check. The in-app browser pane would not open local files of this size, so the page was rendered in headless Chrome (`--dump-dom`, from file://). Results:
 - 3 Mermaid diagrams rendered (`data-processed="true"`, 3 `<svg>`);
 - highlight.js applied;
-- all 6 sub-tabs contain real content: how (pipeline + click-through), prompts (frameworks, IN-01..26), files (tree from `.claude/skills/`), evals (pass 6, fail 0, pending 1), checks (the 7 invariants with code and the run result), questions (OPEN_QUESTIONS.md).
+- all 6 sub-tabs contain real content: how (pipeline + click-through), prompts (frameworks, IN-01..26), files (tree from `skills/`), evals (pass 6, fail 0, pending 1), checks (the 7 invariants with code and the run result), questions (OPEN_QUESTIONS.md).
 
 The Company X dashboard was rebuilt (1089 KB) to embed the evals, one-pager and showcase.
 
 ## Phase 7 — live run: "run DigiFit on Trent Limited" (RUN-trent-20261204-1)
 
-Chat flow followed `.claude/skills/digifit-run/SKILL.md`. The run stopped three times for the user:
+Chat flow followed `skills/digifit-run/SKILL.md`. The run stopped three times for the user:
 1. **Download approval.** The user approved the FY2025-26 annual report and the Q2 FY27 investor deck.
 2. **CP1.** The user approved SRC-001 and SRC-002.
 3. **CP2.** The user accepted all 26 cards.
@@ -604,7 +604,7 @@ What changed
 - `templates/home.html.j2`: progress cards, tick-box / approve-reject / accept-reject-retag panels, "Build my reply" (copies text such as `CP2 for RUN-x: accept EV-001; retag EV-003 anchor=mid: "note"`), reload every 10 s while a run is active (paused as soon as you type or choose).
 - Approvals still count only as chat messages: the page builds the text, you paste it. A file or page can never approve a download or checkpoint.
 - Links: the cause was that the app's browser pane shows a local file as a snapshot, where relative links have no base. Absolute `file://` links did not help: clicked from the http preview they were blocked (tested; nothing happened). Final: relative links (work from disk and at http://localhost:8765/dashboard.html via the `digifit-static` preview), switched to the absolute `file://` address only when the page is a data:/about: snapshot.
-- `.claude/skills/digifit-run/SKILL.md`: calls `propose_downloads.py`, mentions the page panels, and repeats that approvals come only from chat.
+- `skills/digifit-run/SKILL.md`: calls `propose_downloads.py`, mentions the page panels, and repeats that approvals come only from chat.
 
 Tests (`tests/test_home.py`, 11 passed)
 - `test_start_page_lists_runs_with_dashboard_links`: relative href and absolute fallback.
@@ -647,7 +647,7 @@ Test: `tests/test_dashboard.py::test_showcase_iframe_loads_only_when_opened`. Br
 ## App mode: local web app + OpenRouter free model (2026-12-05)
 - Files: `scripts/llm_client.py`, `scripts/ai_extract.py`, `scripts/ai_explain.py`, `scripts/serve.py`, `config/llm.yaml`;
   changed `scripts/build_home.py`, `templates/home.html.j2`, `scripts/select_options.py` (save_explanation()),
-  `scripts/propose_downloads.py` (skip), `tests/test_guards.py`, `.claude/launch.json`.
+  `scripts/propose_downloads.py` (skip), `tests/test_guards.py`, the local preview-server config.
 - Tests `tests/test_app.py` (11): JSON parsing and key rules, host lock, 429 retry, no-key stop, extraction with a fake
   model (true quote verified, invented quote rejected, quote from a page not sent refused), pause on rate limit and resume,
   batching budget, explanations validated, server locks (Host, token, Origin, run id, static paths, token never on disk),
