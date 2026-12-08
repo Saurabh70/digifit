@@ -38,11 +38,10 @@ def log(run: C.Run, file=None, title="", doc_type="", fy="", url="", retrieved_a
             raise SystemExit(f"Unsupported file type {ext}; use PDF or text")
         dest = run.dir / "sources" / f"{sid}{'.pdf' if ext == '.pdf' else '.txt'}"
         if ext in (".html", ".htm"):
-            import html, re
-            t = src.read_text(errors="replace")
-            t = re.sub(r"(?is)<(script|style).*?</\1>", " ", t)
-            t = html.unescape(re.sub(r"(?s)<[^>]+>", " ", t))
-            dest.write_text(t)
+            import webtext                 # article body only: no menus, scripts, headers or footers
+            art = webtext.article_text(src.read_text(errors="replace"))
+            head = "\n".join(x for x in (art["title"], f"Published: {art['published']}" if art["published"] else "") if x)
+            dest.write_text((head + "\n\n" if head else "") + art["text"] + "\n")
         else:
             shutil.copyfile(src, dest)
         sha = hashlib.sha256(dest.read_bytes()).hexdigest()

@@ -1,6 +1,6 @@
 """Import files the user dropped into runs/<id>/inbox/ (manual download path) as sources.
 
-    # 1. list the inbox into a manifest Claude pre-fills (doc_type, fiscal_year, url_if_known, title)
+    # 1. list the inbox into a manifest the AI assistant pre-fills (doc_type, fiscal_year, url_if_known, title)
     python scripts/import_sources.py <run_id> --make-manifest
     # 2. the user checks the manifest, sets confirmed=yes on each row, then:
     python scripts/import_sources.py <run_id> --manifest runs/<id>/inbox_manifest.csv --confirmed-by "<name>"

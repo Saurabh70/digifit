@@ -1,7 +1,7 @@
 # Free OpenRouter model used ONLY for the background company brief (scripts/company_brief.py): a short, plain-English
 # read about the company and its digital transformation, shown on the start page while a run is in progress.
 # It is NOT evidence: no script reads company_brief.json for scoring, and every extraction and option explanation is
-# still done by Claude in the Claude Code session.
+# still done by the AI assistant in the assistant chat session.
 provider: openrouter
 base_url: https://openrouter.ai/api/v1          # the ONLY host llm_client.py will contact
 allowed_host: openrouter.ai

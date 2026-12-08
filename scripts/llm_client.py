@@ -9,7 +9,7 @@ Rules (tests/test_guards.py):
 - the API key comes from the OPENROUTER_API_KEY environment variable or the project's .env file. It is sent only in
   the Authorization header to openrouter.ai, and it is never printed, logged or written to a run folder.
 What is sent: the brief prompt, the company name/sector, and (once the run has documents) a few pages of their
-public text. Nothing else. The model never extracts evidence, scores or explains options: Claude does that.
+public text. Nothing else. The model never extracts evidence, scores or explains options: the AI assistant does that.
 """
 import argparse
 import json

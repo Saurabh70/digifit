@@ -10,6 +10,8 @@ import html
 import json
 
 import jinja2
+
+import brand
 import yaml
 
 import common as C
@@ -148,10 +150,11 @@ def plain_english() -> dict:
 def render(data: dict, showcase_html: str | None, home_link: str | None = None) -> str:
     env = jinja2.Environment(loader=jinja2.FileSystemLoader(str(C.ROOT / "templates")), autoescape=False)
     tpl = env.get_template("dashboard.html.j2")
-    blob = json.dumps(data, ensure_ascii=False, default=str).replace("</", "<\\/")
-    return tpl.render(data_json=blob, title=f"DigiFit — {html.escape(data['run']['company'])}",
+    blob = json.dumps(brand.neutral_data(data), ensure_ascii=False, default=str).replace("</", "<\\/")
+    page = tpl.render(data_json=blob, title=f"DigiFit — {html.escape(data['run']['company'])}",
                       synthetic=data["synthetic"], company=data["run"]["company"], home_link=home_link,
-                      showcase_srcdoc=html.escape(showcase_html, quote=True) if showcase_html else None)
+                      showcase_srcdoc=html.escape(brand.neutral(showcase_html), quote=True) if showcase_html else None)
+    return page
 
 
 def main():

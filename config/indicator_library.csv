@@ -1,8 +1,8 @@
 id,framework_skill,name,anchor_high,anchor_mid,anchor_low,main_sources,enacted_or_claimed
 IN-01,3,Digital revenue or growth targets,Numeric target,Stated without number,Absent,annual_report;investor_deck,claimed
-IN-02,3,New digital products or platforms,Two or more in two years,One,None,investor_deck;press_release,claimed
+IN-02,3,New digital products or platforms,Two or more in two years,One,None,investor_deck;press_release;news,claimed
 IN-03,3,How digital is framed,Mainly growth,Mixed,Mainly cost saving,annual_report;earnings_call,claimed
-IN-04,3,Named digital owner and budget,Both,One,Neither,annual_report,claimed
+IN-04,3,Named digital owner and budget,Both,One,Neither,annual_report;leadership_page;news,claimed
 IN-05,4,Functions per flagship initiative,"4+, two-way flow",Two or three,One,investor_deck;earnings_call,enacted
 IN-06,4,Cross-functional teams or squads,Named and staffed,Mentioned,None,earnings_call;job_postings,enacted
 IN-07,4,Integrator roles or digital council,Formal,Ad hoc,None,annual_report;leadership_page,enacted
@@ -12,7 +12,7 @@ IN-10,5,Delegation of authority,Delegated to units,Mixed,Board/CEO approval,gove
 IN-11,5,Formalisation language,Agile/product terms,Mixed,Policy/procedure terms,governance_report;job_postings,enacted
 IN-12,5,Layers between digital teams and CEO,One,Two,Three or more,leadership_page;job_postings,enacted
 IN-13,5,Product/agile roles in postings,Common,Some,Rare (sample of 20-30),job_postings,enacted
-IN-14,6,Separate digital unit or subsidiary,Exists with own leader,Exists,None,annual_report,enacted
+IN-14,6,Separate digital unit or subsidiary,Exists with own leader,Exists,None,annual_report;press_release;news,enacted
 IN-15,6,Dedicated digital budget,Disclosed amount,Mentioned,None,annual_report;earnings_call,enacted
 IN-16,6,Links between digital unit and core,Formal,Informal,None,investor_deck;earnings_call,enacted
 IN-17,7,Urgency in chair/CEO letter,Explicit imperative,Mention,None,annual_report,enacted
@@ -21,7 +21,7 @@ IN-19,7,Vision with measurable targets,Targets and dates,Targets,Slogan only,inv
 IN-20,7,Consistency across four earnings calls,Every call,Some,Rare,earnings_call,enacted
 IN-21,7,Reported digital metrics,Quantified and repeated,Once,None,investor_deck,enacted
 IN-22,7,Digital KPIs in KMP remuneration,Disclosed,Mentioned,None,annual_report;remuneration_policy,enacted
-IN-23,8,Driving forces cited,"Several, specific",One,None,annual_report;industry_report,enacted
+IN-23,8,Driving forces cited,"Several, specific",One,None,annual_report;industry_report;news,enacted
 IN-24,8,Workforce restraints,"VRS, layoffs or union disputes",Some,None,news;annual_report,enacted
 IN-25,8,Skill restraints,"High attrition, low training",Mixed,"Low attrition, high training",brsr,enacted
-IN-26,8,Legacy systems as a constraint,Named as a constraint,Mentioned,Not mentioned,earnings_call;annual_report,enacted
+IN-26,8,Legacy systems as a constraint,Named as a constraint,Mentioned,Not mentioned,earnings_call;annual_report;news,enacted

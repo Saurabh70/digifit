@@ -10,7 +10,7 @@ Side effects (run must be EXTRACTING and the source CP1-approved):
 - the returned pages are recorded as "read" for this (source, indicator) in run.json → page_targeting,
   and run.json → pages_read is updated ("pages read: X of Y total");
 - zero hits → not_found is recorded for the pair at once (no page is read), decided by this script.
-Claude reads only the returned pages; extra pages need scripts/log_extra_pages.py with a reason.
+The AI assistant reads only the returned pages; extra pages need scripts/log_extra_pages.py with a reason.
 """
 import argparse
 import functools

@@ -1,4 +1,4 @@
-"""Log pages Claude reads BEYOND those find_pages.py returned, with the reason (Skill 2 rule).
+"""Log pages the AI assistant reads BEYOND those find_pages.py returned, with the reason (Skill 2 rule).
 
     python scripts/log_extra_pages.py --run runs/<id> --source SRC-001 --indicator IN-25 --pages 140,141 \
         --reason "BRSR turnover table is on the page after the one find_pages returned"
@@ -16,7 +16,7 @@ def main():
         ap.add_argument("--indicator", required=True)
         ap.add_argument("--pages", required=True, help="comma-separated page numbers")
         ap.add_argument("--reason", required=True)
-        ap.add_argument("--model", default="claude (Claude Code session)")
+        ap.add_argument("--model", default="AI assistant (chat session)")
     run, a = C.run_arg(__doc__, extra)
     C.require_status(run, ["EXTRACTING"], "log_extra_pages.py")
     if len(a.reason.strip()) < 15:

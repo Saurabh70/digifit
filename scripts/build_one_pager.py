@@ -39,7 +39,7 @@ def main():
          "**The question.** Can this company's organisation design deliver its digital strategy, and where does it fall short?", "",
          "## Flow (every box is AI, Script or Human)", "", FLOW, "",
          "## What AI does and does not do", "",
-         "| AI (Claude) does | AI never does |", "|---|---|",
+         "| AI does | AI never does |", "|---|---|",
          "| Finds public sources (official filings first) and downloads only URLs the consultant approves | Score an indicator, pick a posture, fire a rule, set severity or choose an option |",
          "| Copies verbatim quotes, proposes an anchor and an evidence tag (one prompt per indicator) | Edit a quote so it passes the quote check, or re-add a rejected quote |",
          "| Writes 2–3 sentence explanations of options the scripts already selected (labelled AI-written, logged) | Treat missing evidence as a zero — missing is INSUFFICIENT |", "",
@@ -69,7 +69,7 @@ def main():
     L += ["", "## Limits", "",
           "Public data cannot show informal power, real decision times, team culture, middle-management behaviour or internal politics; each report lists these "
           "and how a consultant would check them. Firms present themselves positively, disclosure falls with company size and annual data lags. "
-          "Tagging is done by Claude in a chat session, so it is not perfectly reproducible run to run — that is why every card passes a human CP2. "
+          "Tagging is done by the AI assistant in a chat session, so it is not perfectly reproducible run to run — that is why every card passes a human CP2. "
           "The Company X example above is SYNTHETIC — illustration only.", ""]
     out = C.ROOT / "docs" / "ONE_PAGER.md"
     out.write_text("\n".join(L))

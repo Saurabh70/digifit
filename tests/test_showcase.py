@@ -6,6 +6,7 @@ import re
 import pytest
 
 from conftest import ROOT
+import brand                                   # the page shows neutral names and wording (no assistant/vendor names)
 
 SC = ROOT / "showcase.html"
 
@@ -32,16 +33,18 @@ def test_all_skill_md(page):
     skills = sorted(p.relative_to(ROOT).as_posix() for p in (ROOT / ".claude/skills").glob("*/SKILL.md"))
     assert len(skills) == 10
     for s in skills:
-        assert f'data-path="{s}"' in html
-        assert s in {k["path"] for k in d["skills"]}
+        assert f'data-path="{brand.neutral(s)}"' in html
+        assert brand.neutral(s) in {k["path"] for k in d["skills"]}
 
 
 def test_every_script(page):
     html, d = page
     for p in (ROOT / "scripts").glob("*.py"):
+        if p.name == "brand.py":
+            continue                              # display-wording helper, intentionally not shown
         assert f'data-path="scripts/{p.name}"' in html, p.name
         assert p.name in d["scripts"]
-        assert d["files"][f"scripts/{p.name}"]["text"] == p.read_text(), f"{p.name} changed since the showcase was built"
+        assert d["files"][f"scripts/{p.name}"]["text"] == brand.neutral(p.read_text()), f"{p.name} changed since the showcase was built"
 
 
 def test_all_evals_and_invariants(page):
@@ -62,4 +65,11 @@ def test_no_repo_file_missing(page):
     html, _ = page
     import build_showcase
     for rel in build_showcase.repo_files():
-        assert f'data-path="{rel}"' in html, f"{rel} is in the repo but not in showcase.html — rebuild it"
+        assert f'data-path="{brand.neutral(rel)}"' in html, f"{rel} is in the repo but not in showcase.html — rebuild it"
+
+
+def test_no_assistant_or_vendor_names_on_any_page():
+    pages = [ROOT / "showcase.html", ROOT / "dashboard.html", ROOT / "how_it_works.html", *ROOT.glob("runs/*/dashboard.html")]
+    for f in pages:
+        if f.exists():
+            assert not re.search(r"(?i)claude|anthropic", f.read_text()), f"{f.name} mentions an assistant or vendor name"

@@ -20,7 +20,7 @@
   h1 { font-size:32px; letter-spacing:-.02em; margin:12px 0 4px; } h2 { font-size:22px; margin:36px 0 10px; } h3 { margin:0 0 4px; font-size:17px; }
   .lead { font-size:17px; color:#444; max-width:760px; }
   .card { background:#fff; border:1px solid var(--line); border-radius:18px; padding:18px 20px; margin:12px 0; box-shadow:var(--shadow); }
-  .flow { display:grid; grid-template-columns:repeat(auto-fit, minmax(170px, 1fr)); gap:10px; counter-reset:s; }
+  .flow { display:grid; grid-template-columns:repeat(4, 1fr); gap:10px; counter-reset:s; }
   .flow div { background:#fff; border:1px solid var(--line); border-radius:14px; padding:12px 14px; position:relative; }
   .flow div::before { counter-increment:s; content:counter(s); display:inline-flex; width:24px; height:24px; border-radius:50%;
                       background:var(--brand); color:#fff; font-weight:800; font-size:12px; align-items:center; justify-content:center; margin-bottom:6px; }
@@ -32,7 +32,7 @@
   th, td { text-align:left; padding:7px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
   th { color:var(--muted); font-weight:600; font-size:12px; }
   .code { font:11px ui-monospace, Menlo, Consolas, monospace; color:var(--muted); }
-  .two { display:grid; grid-template-columns:1fr 1fr; gap:12px; } @media (max-width:700px){ .two { grid-template-columns:1fr; } .wrap { gap:14px; } }
+  .two { display:grid; grid-template-columns:1fr 1fr; gap:12px; } @media (max-width:700px){ .two, .flow { grid-template-columns:1fr; } .wrap { gap:14px; } }
   ul { margin:6px 0; padding-left:20px; } li { margin:4px 0; }
   dt { font-weight:700; margin-top:10px; } dd { margin:2px 0 0; color:#444; }
   .foot { color:var(--muted); font-size:12px; margin-top:40px; }
@@ -50,13 +50,44 @@
 
   <h2>The journey of one company</h2>
   <div class="flow">
-    <div><b>Find documents</b><span class="who ai">AI</span><br><span class="q">Annual report, sustainability report, investor calls and decks, from official sites.</span></div>
+    <div><b>Find documents</b><span class="who ai">AI</span><br><span class="q">Official filings first (annual report, sustainability report, investor calls and slides), then news from trusted publishers.</span></div>
     <div><b>Approve documents</b><span class="who human">You</span><br><span class="q">Checkpoint 1: you approve or reject each document before anything is read.</span></div>
     <div><b>Pull out quotes</b><span class="who ai">AI</span><br><span class="q">Exact quotes that answer each small question, with the page they are on.</span></div>
     <div><b>Check every quote</b><span class="who script">Script</span><br><span class="q">A script confirms each quote appears word for word on its page. Failures are thrown out.</span></div>
-    <div><b>Approve quotes</b><span class="who human">You</span><br><span class="q">Checkpoint 2: you accept, reject or change every quote.</span></div>
-    <div><b>Score and diagnose</b><span class="who script">Script</span><br><span class="q">Fixed rules turn accepted quotes into scores, results and problems found.</span></div>
-    <div><b>Explain and report</b><span class="who ai">AI</span> <span class="who script">Script</span><br><span class="q">The report, with every finding traceable back to a page.</span></div>
+    <div><b>Rate each quote</b><span class="who ai">AI</span> <span class="who script">Script</span><br><span class="q">Two labels: how trustworthy the source is (tier 1 to 4) and what kind of evidence it is (fact, company claim, outside view or inference).</span></div>
+    <div><b>Approve quotes</b><span class="who human">You</span><br><span class="q">Checkpoint 2: you accept or reject each quote, or change its level or evidence type.</span></div>
+    <div><b>Weigh and score</b><span class="who script">Script</span><br><span class="q">Fixed rules turn approved quotes into scores, and the two labels decide how confident each score is.</span></div>
+    <div><b>Diagnose and report</b><span class="who script">Script</span> <span class="who ai">AI</span><br><span class="q">Rules find the problems and pick options; the report traces every finding back to a page.</span></div>
+  </div>
+
+  <h2>How each quote is weighed</h2>
+  <p class="q">Every approved quote carries two labels. Together they decide how much a score can be trusted. They never change the score itself, only its confidence, and which quote wins when quotes disagree.</p>
+  <div class="two">
+    <div class="card"><h3>1. How trustworthy is the source?</h3>
+      <table><tr><th style="width:22%">Tier</th><th>Documents</th><th style="width:32%">How it is used</th></tr>
+        <tr><td><b>Tier 1</b><br><span class="code">official filing</span></td><td>Annual report, corporate governance report, sustainability report (BRSR), remuneration policy</td><td>Strongest. Wins when quotes disagree.</td></tr>
+        <tr><td><b>Tier 2</b><br><span class="code">company's own</span></td><td>Earnings-call transcripts, investor slides, press releases, leadership pages</td><td>The company speaking for itself.</td></tr>
+        <tr><td><b>Tier 3</b><br><span class="code">outside view</span></td><td>News from trusted publishers, analyst and industry reports, job postings, teaching cases</td><td>Supports or challenges; never beats a filing. News sites outside the trusted list need a written reason.</td></tr>
+        <tr><td><b>Tier 4</b><br><span class="code">opinion</span></td><td>Employee reviews</td><td>Always low confidence and flagged.</td></tr>
+      </table></div>
+    <div class="card"><h3>2. What kind of evidence is it?</h3>
+      <table><tr><th style="width:28%">Type</th><th>Meaning</th></tr>
+        <tr><td><b>Fact</b></td><td>{% set x = terms.FACT.split(': ', 1)[-1] %}{{ x[:1]|upper }}{{ x[1:] }}</td></tr>
+        <tr><td><b>Company claim</b></td><td>{% set x = terms.COMPANY_CLAIM.split(': ', 1)[-1] %}{{ x[:1]|upper }}{{ x[1:] }}</td></tr>
+        <tr><td><b>Outside view</b></td><td>{% set x = terms.THIRD_PARTY_CLAIM.split(': ', 1)[-1] %}{{ x[:1]|upper }}{{ x[1:] }}</td></tr>
+        <tr><td><b>Inference</b></td><td>{% set x = terms.INFERENCE.split(': ', 1)[-1] %}{{ x[:1]|upper }}{{ x[1:] }}</td></tr>
+      </table>
+      <p class="q" style="margin-top:8px">The AI suggests the type; you confirm or change it at Checkpoint 2.</p></div>
+  </div>
+  <div class="card"><h3>3. Putting the two together: confidence</h3>
+    <table><tr><th style="width:18%">Confidence</th><th>When</th></tr>
+      <tr><td><b>High</b></td><td>At least one fact, backed by quotes from two different documents of two different types (for example the annual report and an earnings call).</td></tr>
+      <tr><td><b>Medium</b></td><td>At least one fact, or two or more company claims that agree with each other.</td></tr>
+      <tr><td><b>Low</b></td><td>Anything weaker, such as a single company claim or only outside views.</td></tr>
+      <tr><td><b>Not enough evidence</b></td><td>No approved quote answers the question, or only inferences do. This is never scored as zero.</td></tr>
+    </table>
+    <div class="how"><b>When quotes disagree:</b> the quote from the more trustworthy tier sets the score. If quotes in that tier still disagree, the lower level is used, confidence drops one step, and the report flags the disagreement for the consultant.</div>
+    <p class="q">A big question (for example the strategy type) is only as confident as the weakest small question it uses.</p>
   </div>
 
   <div class="two">

@@ -15,6 +15,8 @@ import re
 
 import jinja2
 
+import brand
+
 import common as C
 import mdlite
 import run_checks
@@ -53,7 +55,7 @@ def repo_files():
     seen = []
     for pat in INCLUDE:
         for p in sorted(C.ROOT.glob(pat)):
-            if p.is_file() and "__pycache__" not in p.parts and p.name != ".DS_Store":
+            if p.is_file() and "__pycache__" not in p.parts and p.name not in (".DS_Store", "brand.py"):   # brand.py only rewords names for display
                 rel = p.relative_to(C.ROOT).as_posix()
                 if rel not in seen:
                     seen.append(rel)
@@ -238,6 +240,7 @@ def main():
     data = collect()
     env = jinja2.Environment(loader=jinja2.FileSystemLoader(str(C.ROOT / "templates")), autoescape=False)
     tpl = env.get_template("showcase.html.j2")
+    data = brand.neutral_data(data)            # no assistant or vendor names on the page (files on disk unchanged)
     blob = json.dumps(data, ensure_ascii=False, default=str).replace("</", "<\\/")
     out = C.ROOT / "showcase.html"
     out.write_text(tpl.render(data_json=blob, tree=tree_html(list(data["files"])), mermaid=data["mermaid"],

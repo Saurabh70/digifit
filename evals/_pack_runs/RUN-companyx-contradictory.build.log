@@ -253,7 +253,7 @@ EV-024 IN-04 SRC-002 p2 high/FACT: VERIFIED (page_corrected, 100.0) page correct
 EV-025 IN-25 SRC-003 p1 high/FACT: VERIFIED (exact, 100.0)
 EV-026 IN-06 SRC-001 p3 high/FACT: REJECTED (rejected, 62.03) — not found on page 3 ±1 (best page 3: partial_ratio 62.03 < 95) [off-source doc type]
 EV-027 IN-03 SRC-001 p1 high/COMPANY_CLAIM: VERIFIED (exact, 100.0)
-EV-028 IN-14 SRC-004 p1 high/THIRD_PARTY_CLAIM: VERIFIED (exact, 100.0) [off-source doc type]
+EV-028 IN-14 SRC-004 p1 high/THIRD_PARTY_CLAIM: VERIFIED (exact, 100.0)
 DUPLICATE: IN-24 SRC-001 — not_found already recorded
 DUPLICATE: IN-24 SRC-003 — not_found already recorded
 summary: {'added': 28, 'duplicate': 2}

@@ -38,7 +38,32 @@ required_sources:     # Appendix C
 
 source_validity:      # Eval 7
   allowed_domains_tier_1_2: [nseindia.com, bseindia.com, nsearchives.nseindia.com]
+  # DEFAULT (spec gap, Q-src-2): Tier 3 web sources (news, analyst/industry reports, teaching cases) must come from
+  # these credible publishers, or carry a reason recorded with propose_downloads.py --credible-reason.
+  credible_domains_tier_3: [reuters.com, economictimes.indiatimes.com, livemint.com, business-standard.com,
+    thehindubusinessline.com, thehindu.com, financialexpress.com, moneycontrol.com, indianexpress.com,
+    hindustantimes.com, cnbctv18.com, ndtvprofit.com, businesstoday.in, fortuneindia.com, forbesindia.com,
+    outlookbusiness.com, theprint.in, inc42.com, entrackr.com, medianama.com, yourstory.com, the-ken.com,
+    rbi.org.in, pib.gov.in, sebi.gov.in, npci.org.in, ibef.org, mckinsey.com, bcg.com, deloitte.com, pwc.in,
+    kpmg.com, ey.com, nasscom.in, hbsp.harvard.edu, iima.ac.in, iimb.ac.in, isb.edu]
+  tier_3_web_doc_types: [news, analyst_report, industry_report, teaching_case]
   max_fy_age_years: 2
+
+# Follow-up (2026-12-05, Q-src-1): fetch_source.py --discover reads ONE listing page on an official host (the run's
+# company domains or NSE/BSE) and lists the document links on it. It saves no file and approves nothing.
+discovery:
+  max_links: 60
+  doc_link_hint: ['.pdf', '/documents/', 'download', 'attachment']
+  doc_type_keywords:         # first match wins; checked against link text + URL, lower-case
+    - [earnings_call, [transcript, analyst meet, earnings call, conference call, concall]]
+    - [investor_deck, [analyst presentation, investor presentation, investor deck, earnings presentation]]
+    - [brsr, [brsr, business responsibility]]
+    - [governance_report, [corporate governance report, governance report]]
+    - [remuneration_policy, [remuneration policy, nomination and remuneration]]
+    - [annual_report, [annual report, integrated report]]
+    - [press_release, [press release, media release, newsroom]]
+    - [leadership_page, [board of directors, management team, leadership, top management, senior management]]
+  skip_words: [hindi, '.mp3', '.mp4', '.jpg', '.png', audio]
 
 # ------------------------------------------------------------ quote check
 text_quality:                  # follow-up change 4: extraction quality guard (no OCR unless the user asks)

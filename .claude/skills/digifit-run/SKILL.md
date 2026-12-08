@@ -41,6 +41,8 @@ Then start the background brief (reading material for the user, not evidence; ru
 ### Step 1 — Sourcing (Skill 1: you + scripts)
 Load `.claude/skills/skill-1-sourcing/SKILL.md` and `source_checklist.md`.
 1. Search official sources first (NSE/BSE filings, the company's investor-relations site), then news, then job postings.
+   Use `scripts/fetch_source.py RUN --discover <official listing page>` to list every document on the IR, governance and
+   management pages, and search credible publishers for 3–6 news articles (see Skill 1).
 2. Before downloading, record every URL you propose: `scripts/propose_downloads.py <run_id> --url <url> --doc-type <type> --title "<title>" [--fy …] [--note …]`.
    It downloads nothing; it lets the start page (`dashboard.html`, live at http://localhost:8765/dashboard.html through the
    `digifit-static` preview server) show the list with tick boxes. List the same URLs in chat and STOP. The user answers in

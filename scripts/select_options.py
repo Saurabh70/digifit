@@ -115,7 +115,7 @@ def main():
         ap.add_argument("--rule")
         ap.add_argument("--option")
         ap.add_argument("--text")
-        ap.add_argument("--model", default="claude (Claude Code session)")
+        ap.add_argument("--model", default="AI assistant (chat session)")
     run, a = C.run_arg(__doc__, extra)
     if a.add_explanation:
         log_id = save_explanation(run, a.rule, a.option, a.text, a.model)

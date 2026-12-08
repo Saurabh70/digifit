@@ -2,7 +2,7 @@
 
 | # | Topic | Report (SecB_Group10.docx) | Build spec / built | Why |
 |---|---|---|---|---|
-| D1 | Runtime | §5.4: midterm via spreadsheet; final demo "using the API in a web app" | Claude Code is the master agent; no server, no API key; a static dashboard.html | Build spec (no-backend prototype) |
+| D1 | Runtime | §5.4: midterm via spreadsheet; final demo "using the API in a web app" | the AI assistant is the master agent; no server, no API key; a static dashboard.html | Build spec (no-backend prototype) |
 | D2 | Structure dimensions | §4.3: centralisation, formalisation, hierarchy, horizontal connections, role flexibility | Built: digital proximity (IN-09) instead of horizontal connections (horizontal links are measured by Thompson IN-06..08) | Build spec §4.4 default |
 | D3 | Structure minimum | §9.2 note: "three or five dimensions" | At least 3 scored dimensions | Build spec |
 | D4 | Lewin strength | §4.6: 1 mentioned, 2 specific, 3 quantified from Tier 1 | 3 = high anchor + Tier 1 + contains a number; 2 = high or mid anchor; 1 = otherwise | Build spec §4.4 |

@@ -17,4 +17,4 @@ When the user says **run DigiFit on <company>**, load `.claude/skills/digifit-ru
 - Evals: `.venv/bin/python evals/run_all_evals.py`
 - Synthetic end-to-end run (no AI): `.venv/bin/python fixtures/company_x_synthetic/make_fixture_run.py`
 - Showcase: `.venv/bin/python scripts/build_showcase.py` → `showcase.html`
-- Only `scripts/fetch_source.py` may touch the network, and only for a URL the user approved. One exception: `scripts/llm_client.py` → openrouter.ai, used only by `scripts/company_brief.py` for the start page's background brief (not evidence).
+- Only `scripts/fetch_source.py` may touch the network, and only for a URL the user approved. Its `--discover <listing page>` mode may read one official listing page (run domain, extra_domains, NSE/BSE) without per-URL approval, to list document links; it downloads nothing. One exception: `scripts/llm_client.py` → openrouter.ai, used only by `scripts/company_brief.py` for the start page's background brief (not evidence).

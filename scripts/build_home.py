@@ -3,7 +3,7 @@
     python scripts/build_home.py
 
 The page:
-- asks for a company name and turns it into the request "run DigiFit on <company> (…)" to paste into Claude Code;
+- asks for a company name and turns it into the request "run DigiFit on <company> (…)" to paste into the assistant chat;
 - shows every run that is in progress with its stages, live counts and recent activity. Every script that writes to
   a run under runs/ rebuilds this page (common._refresh_home), and the page reloads itself every 10 s while a run is
   active (it stops reloading as soon as you start typing or choosing in it);
@@ -169,7 +169,7 @@ def run_rows(runs_dir=None) -> list[dict]:
         waiting_dl = sum(r["state"] == "pending" for r in ap["downloads"])
         st = m.get("status", "?")
         prog = progress(rd, m, waiting_dl)
-        cur = next((x for x in prog if x["state"] in ("you", "now")), None)
+        cur = next((x for x in prog if x["state"] == "you"), None) or next((x for x in prog if x["state"] == "now"), None)
         words = [w for w in m["company"].replace("(", " ").split() if w[:1].isalnum()]
         rows.append({"initials": "".join(w[0] for w in words[:2]).upper() or "?",
                      "hue": int(hashlib.sha1(m["run_id"].encode()).hexdigest()[:6], 16) % 360,
@@ -191,15 +191,49 @@ def run_rows(runs_dir=None) -> list[dict]:
     return rows
 
 
+def nancy(r: dict) -> dict:
+    """What Miss Nancy's chat may talk about for one live run (display only)."""
+    ap, b = r["approvals"], r.get("brief") or {}
+    return {"id": r["run_id"], "company": r["company"], "pct": r["pct"], "now_state": r["now_state"],
+            "progress": [{k: s[k] for k in ("key", "label", "state", "detail")} for s in r["progress"]],
+            "activity": r["activity"][:8],
+            "waits": {"downloads": r["waiting_downloads"] if ap["downloads"] else 0, "cp1": len(ap["cp1"]), "cp2": len(ap["cp2"])},
+            "brief": {"status": b.get("status"), "basis": b.get("basis"),
+                      "sections": [{"title": s.get("title", ""), "text": s.get("text", "")} for s in b.get("sections", [])]} if b else None}
+
+
+FW_KEYWORDS = {"miles_snow": "strategy type|miles|snow|prospector|analyzer|defender|reactor",
+               "thompson": "teamwork|thompson|coordination|interdependen", "structure": "structure|organic|mechanistic|rigid|flexible|hierarch|layers",
+               "ambidexterity": "ambidext|digital unit|home for digital|separate unit|subsidiar|housed",
+               "kotter": "kotter|carrying out|eight steps|8 steps|stalled|urgency", "lewin": "lewin|force field|forces|resist|restrain|driving"}
+FW_NAMES = {"miles_snow": "Strategy type (Miles and Snow)", "thompson": "Teamwork (Thompson)", "structure": "Structure (mechanistic vs organic)",
+            "ambidexterity": "Home for digital (ambidexterity)", "kotter": "Progress of the change (Kotter)", "lewin": "Forces for and against (Lewin)"}
+
+
+def nancy_kb(reports: list[dict]) -> dict:
+    """What Miss Nancy knows about the tool itself (display only, from config/plain_english.yaml)."""
+    import yaml
+    plain = yaml.safe_load((C.ROOT / "config" / "plain_english.yaml").read_text())
+    fws = [{"key": k, "name": FW_NAMES[k], "kw": FW_KEYWORDS[k], **plain["frameworks"][k]} for k in FW_NAMES]
+    rules = [{"plain": r["plain"], "what": r["what"]} for _, r in sorted(plain["rules"].items())]
+    return {"frameworks": fws, "rules": rules, "terms": plain.get("terms", {}),
+            "reports": [{"company": r["company"], "href": r["dashboard"], "posture": r.get("posture"), "readiness": r.get("readiness"),
+                         "verdict": r.get("verdict")} for r in reports]}
+
+
 def render(runs: list[dict]) -> str:
     cm = C.context_modifiers()
     sectors = sorted({s for k in ("high", "low") for s in cm["sector_turbulence"][k]})
     env = jinja2.Environment(loader=jinja2.FileSystemLoader(str(C.ROOT / "templates")), autoescape=True)
     active = [r for r in runs if r["active"]]
+    # the list shows finished reports only; the made-up test company (synthetic) stays on disk for tests but is not listed
+    reports = [r for r in runs if r["status"] == "REPORT_READY" and r["dashboard"] and not r["synthetic"]]
     return env.get_template("home.html.j2").render(
-        runs=runs, active=active, sectors=sectors, sizes=cm["allowed"]["size"], ownerships=cm["allowed"]["ownership"],
+        runs=reports, active=active, sectors=sectors, sizes=cm["allowed"]["size"], ownerships=cm["allowed"]["ownership"],
         allowed_json=json.dumps(cm["allowed"]), project_name=C.ROOT.name, built_at=C.now()[:19].replace("T", " "),
-        approvals_json=json.dumps({r["run_id"]: r["approvals"] for r in active}).replace("</", "<\\/"))
+        approvals_json=json.dumps({r["run_id"]: r["approvals"] for r in active}).replace("</", "<\\/"),
+        nancy_json=json.dumps([nancy(r) for r in active]).replace("</", "<\\/"),
+        nancy_kb_json=json.dumps(nancy_kb(reports)).replace("</", "<\\/"))
 
 
 def build(out=OUT, runs_dir=None) -> dict:

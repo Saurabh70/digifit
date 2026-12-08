@@ -30,7 +30,7 @@ Each gap below has a default in `config/rules.yaml` (or the named script) so the
 | Q17 | R6 has an OR inside it. Is it "not evaluable" if only one side of the OR is missing? | Yes. This follows the spec literally: any INSUFFICIENT input makes the rule not evaluable | `diagnose.py` |
 | Q18 | `fits_when` needs more than posture/structure/ownership ("coordination misfit only") | Expressions may also use `sector` and `misfit_count`. OP-05 fits when `misfit_count == 1` | `rules.options.fits_when` |
 | Q19 | Fewer than 2 options fit a rule | Every option for that rule is returned; the ones whose condition failed are marked "fit not confirmed" (R4, R5 and R7 have only one option in the library) | `select_options.py` |
-| Q20 | Options library has no "assumptions" column, but the report promises them | An `assumptions` column was added, drafted by Claude from the "fits when" text. Please review. | `config/options_library.csv` |
+| Q20 | Options library has no "assumptions" column, but the report promises them | An `assumptions` column was added, drafted by the AI assistant from the "fits when" text. Please review. | `config/options_library.csv` |
 | Q21 | The governance report is usually a chapter of the annual report in India | Log the separate file if one exists; otherwise MISSING with a note giving the page range, and read governance indicators from the annual report (they are flagged `off_source`) | `source_checklist.md` |
 | Q22 | Structure: report lists "horizontal connections" as a dimension; the build spec lists "digital proximity" (IN-09) | Build spec followed; see SPEC_DIFFS.md | `rules.frameworks.structure` |
 | Q23 | Golden test "Structure §4.3" needs a posture to flag the furthest dimension | Analyzer (target 2) is used, as in the report example | `tests/test_golden.py` |
@@ -55,7 +55,7 @@ Each gap below has a default in `config/rules.yaml` (or the named script) so the
 ## Background brief (2026-12-05; replaces the withdrawn "app mode" entries)
 - App mode (local web app + free-model extraction) was built and then rolled back at the user's request: the free
   models were too slow under rate limits (one Trent test call waited ~4 min and failed; a retry with fallbacks managed
-  19 cards, 17 verified, before it was stopped). Extraction, explanations and approvals are Claude/chat-only again.
+  19 cards, 17 verified, before it was stopped). Extraction, explanations and approvals are the AI assistant/chat-only again.
 - **Q-brief-1 Network rule exception.** `llm_client.py` may call https://openrouter.ai only, and only for
   `company_brief.py` (guarded in tests/test_guards.py). Default taken: allow. Confirm.
 - **Q-brief-2 Brief content.** Free-model text about the company is shown to the consultant but is not evidence and is not
@@ -81,3 +81,14 @@ synthetic run with 15 FACT cards, so the cause is mostly the rule, not the extra
   → mid, not a conflict; IN-23 count of distinct forces across cards) in a script. Decide.
 - Related: Q39 (a line-break hyphen rejects a correct quote) cost Swiggy its only IN-22 card (EV-021, "performance-
   linked"), which left ambidexterity INSUFFICIENT.
+
+## More sources: discovery and news (2026-12-05)
+- **Q-src-1 Discovery reads listing pages without per-URL approval.** `fetch_source.py --discover` reads one page on an
+  official host (run domain, extra_domains, NSE/BSE) to list document links. It downloads no document; each document
+  still needs the user's approval in chat. DEFAULT: allow on official hosts only. Confirm.
+- **Q-src-2 Credible-publisher list.** `rules.yaml source_validity.credible_domains_tier_3` (38 publishers: wire services,
+  business papers, regulators, consultancies, business schools). Other Tier 3 web sources need a stated reason, checked
+  by Eval 7. DEFAULT list taken; edit as needed.
+- **Q-src-3 News as a secondary source.** News added to main_sources of IN-02, IN-04, IN-14, IN-23 and IN-26 (IN-24
+  already had it); press releases to IN-02 and IN-14; the leadership page to IN-04. News stays Tier 3, so it never wins
+  a conflict over a filing. Prompts moved to v1.2. Confirm.

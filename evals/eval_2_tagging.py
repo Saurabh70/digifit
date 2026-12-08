@@ -1,6 +1,6 @@
 """Eval 2 — Tagging. AI tags vs two group members' tags (gold/tags_gold.csv).
 Target: ≥ 80% agreement (AI vs each member), plus Cohen's kappa.
-Honest note: tags are proposed by Claude in a chat session, so they are not perfectly
+Honest note: tags are proposed by the AI assistant in a chat session, so they are not perfectly
 reproducible from run to run — that is why the human CP2 exists."""
 import csv
 import json

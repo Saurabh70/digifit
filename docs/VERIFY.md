@@ -565,9 +565,9 @@ New spec gaps: Q35–Q37.
   - a Start button, which checks the inputs and writes `run DigiFit on <company> (sector: …; size: …; ownership: …; website: …)`, copied to the clipboard;
   - a list of previous runs with their status, result and a link to each run's dashboard.
 
-  The page makes no network requests. A page opened from disk cannot start Claude or the scripts, so the run still happens in the chat, with CP1 and CP2.
+  The page makes no network requests. A page opened from disk cannot start the AI assistant or the scripts, so the run still happens in the chat, with CP1 and CP2.
 - `new_run.py` and `build_dashboard.py` rebuild the start page, but only for runs in `runs/`, so test runs in temp folders don't touch it. Each run's dashboard has a "← New company" link back to the start page.
-- digifit-run SKILL.md Step 0: if only the name is given, Claude proposes sector, size, ownership and website with reasons, and stops until the user confirms them. It never creates a run on guessed values.
+- digifit-run SKILL.md Step 0: if only the name is given, the AI assistant proposes sector, size, ownership and website with reasons, and stops until the user confirms them. It never creates a run on guessed values.
 
 **Proof — `tests/test_home.py`**
 ```

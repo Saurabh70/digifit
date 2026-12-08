@@ -1,0 +1,51 @@
+{#- Miss Nancy, DigiFit's guide: an illustrated digital transformation consultant who runs DigiFit (long wavy hair with a fringe, black blazer,
+    white shirt, small nose ring). Include with {% with vb="0 0 220 300", w=220, h=300 %}{% include "mascot.svg.j2" %}{% endwith %};
+    a head-only crop uses vb="68 38 84 92". -#}
+<svg class="prof" viewBox="{{ vb|default('0 0 220 300') }}" width="{{ w|default(220) }}" height="{{ h|default(300) }}" role="img" aria-label="Miss Nancy, digital transformation consultant">
+  <defs>
+    <linearGradient id="mn-hair" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#211714"/><stop offset=".65" stop-color="#2e1f19"/><stop offset="1" stop-color="#5b3b27"/></linearGradient>
+  </defs>
+  <!-- long hair behind -->
+  <path d="M72 90 C66 50 88 38 110 38 C132 38 154 50 148 90 C156 120 150 140 160 165 C170 190 158 210 168 235 C176 260 164 280 172 300 L48 300 C56 280 44 260 52 235 C62 210 50 190 60 165 C70 140 64 120 72 90 Z" fill="url(#mn-hair)"/>
+  <!-- black blazer, white shirt -->
+  <path d="M50 300 L54 200 C56 166 80 152 110 150 C140 152 164 166 166 200 L170 300 Z" fill="#1f1f24"/>
+  <path d="M95 148 L125 148 L121 300 L99 300 Z" fill="#fbfbfb"/>
+  <path d="M95 148 L87 196 L106 248 L100 300 L80 300 L82 168 Z" fill="#2c2c33"/>
+  <path d="M125 148 L133 196 L114 248 L120 300 L140 300 L138 168 Z" fill="#2c2c33"/>
+  <g fill="#ccc"><circle cx="110" cy="188" r="1.7"/><circle cx="110" cy="212" r="1.7"/><circle cx="110" cy="236" r="1.7"/></g>
+  <!-- neck and collar -->
+  <path d="M100 120 L100 150 Q110 158 120 150 L120 120 Z" fill="#b57a52"/>
+  <path d="M97 146 L106 168 L110 155 Z M123 146 L114 168 L110 155 Z" fill="#fff" stroke="#dcdcdc" stroke-width="1"/>
+  <!-- face -->
+  <ellipse cx="110" cy="95" rx="31" ry="35" fill="#c68a62"/>
+  <ellipse cx="92" cy="111" rx="6" ry="3.5" fill="#e08a6a" opacity=".35"/><ellipse cx="128" cy="111" rx="6" ry="3.5" fill="#e08a6a" opacity=".35"/>
+  <!-- blunt fringe -->
+  <path d="M78 94 C74 60 92 48 110 48 C128 48 146 60 142 94 C140 88 139 84 137 82 Q131 85 126 80 Q120 84 114 79 Q108 83 102 79 Q96 84 91 80 Q86 85 83 83 C81 86 79 90 78 94 Z" fill="#211714"/>
+  <path d="M90 56 C96 62 98 70 97 78 M118 52 C124 60 126 68 125 77" fill="none" stroke="#3b2a21" stroke-width="1.4" stroke-linecap="round"/>
+  <!-- brows, eyes, nose with ring, smile -->
+  <path d="M89 88 Q97 84 104 87" fill="none" stroke="#24160f" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M116 87 Q123 84 131 88" fill="none" stroke="#24160f" stroke-width="2.2" stroke-linecap="round"/>
+  <g class="pf-eyes"><ellipse cx="97" cy="97" rx="3.4" ry="3" fill="#2a1a12"/><ellipse cx="123" cy="97" rx="3.4" ry="3" fill="#2a1a12"/>
+    <circle cx="98" cy="96" r=".9" fill="#fff"/><circle cx="124" cy="96" r=".9" fill="#fff"/></g>
+  <path d="M92 94 Q97 91 102 94 M118 94 Q123 91 128 94" fill="none" stroke="#2a1a12" stroke-width="1.2"/>
+  <path d="M110 100 Q107 109 111 111" fill="none" stroke="#9a6243" stroke-width="1.6" stroke-linecap="round"/>
+  <circle cx="114.5" cy="110" r="2.2" fill="none" stroke="#e0a82e" stroke-width="1.2"/>
+  <path class="pf-mouth" d="M98 117 Q110 131 122 117 Q110 121 98 117 Z" fill="#fff" stroke="#8a3b2e" stroke-width="1.6" stroke-linejoin="round"/>
+  <!-- long wavy hair in front of the shoulders -->
+  <path d="M76 96 C70 120 64 140 68 160 C72 180 60 196 64 216 C68 236 56 252 60 272 C62 284 58 294 60 300 L84 300 C82 288 88 276 84 262 C80 244 90 230 86 212 C82 194 90 178 86 160 C82 140 84 118 82 98 Z" fill="url(#mn-hair)"/>
+  <path d="M 144 96 C 150 120 156 140 152 160 C 148 180 160 196 156 216 C 152 236 164 252 160 272 C 158 284 162 294 160 300 L 136 300 C 138 288 132 276 136 262 C 140 244 130 230 134 212 C 138 194 130 178 134 160 C 138 140 136 118 138 98 Z" fill="url(#mn-hair)"/>
+  <path d="M72 140 C78 160 66 180 72 200 C78 220 66 240 72 262 M148 140 C142 160 154 180 148 200 C142 220 154 240 148 262" fill="none" stroke="#4a3324" stroke-width="1.6" stroke-linecap="round" opacity=".8"/>
+  <!-- arm holding a notebook -->
+  <path d="M66 186 C58 208 62 228 78 238" fill="none" stroke="#1f1f24" stroke-width="16" stroke-linecap="round"/>
+  <g transform="rotate(-10 82 236)"><rect x="60" y="208" width="48" height="58" rx="4" fill="#c2510c"/><rect x="64" y="212" width="40" height="50" rx="2" fill="#f26b1d"/>
+    <path d="M70 230 H98 M70 238 H94 M70 246 H98" stroke="#ffe3cc" stroke-width="2"/><text x="84" y="224" font-size="7" font-weight="700" fill="#fff" text-anchor="middle" font-family="sans-serif">DX</text></g>
+  <circle cx="88" cy="241" r="8" fill="#c68a62"/>
+  <!-- waving arm -->
+  <g class="pf-wave">
+    <path d="M152 176 C166 160 177 142 184 124" fill="none" stroke="#1f1f24" stroke-width="15" stroke-linecap="round"/>
+    <path d="M179 133 l10 4" stroke="#fbfbfb" stroke-width="4" stroke-linecap="round"/>
+    <path d="M184 128 C186 122 188 118 189 114" fill="none" stroke="#c68a62" stroke-width="10" stroke-linecap="round"/>
+    <circle cx="190" cy="108" r="9" fill="#c68a62"/>
+    <path d="M183 101 l-2 -8 M188 99 l0 -9 M193 100 l2 -8" stroke="#c68a62" stroke-width="4" stroke-linecap="round"/>
+  </g>
+</svg>

@@ -106,7 +106,7 @@ def main():
         ap.add_argument("--quote")
         ap.add_argument("--not-found", action="store_true")
         ap.add_argument("--log", action="store_true", help="log to ai_log.jsonl (always on; kept for the spec's CLI)")
-        ap.add_argument("--model", default="claude (Claude Code session)")
+        ap.add_argument("--model", default="AI assistant (chat session)")
         ap.add_argument("--step", default="extraction")
     run, a = C.run_arg(__doc__, extra)
     C.require_status(run, ["EXTRACTING"], "add_card.py")

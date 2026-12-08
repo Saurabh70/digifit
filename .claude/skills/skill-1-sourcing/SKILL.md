@@ -26,6 +26,23 @@ Not applicable. Tier comes from the doc-type map in `config/rules.yaml` (1 regul
 
 ## Script to call
 1. Search order: (1) NSE/BSE filings and the company's investor-relations site, (2) news, (3) job postings.
+   **Discovery (more official documents).** For each official listing page (annual reports, analyst presentations,
+   earnings-call webcasts, corporate governance, board/top management) run
+   `scripts/fetch_source.py --run <dir> --discover <listing page URL>`. It reads that one page (official hosts only:
+   the run's domain, extra_domains, NSE/BSE), lists the document links it can classify (doc type + guessed FY,
+   Hindi/audio/forms dropped) and saves them to `runs/<id>/discovered_links.json`. It downloads nothing. Propose the
+   useful ones with `propose_downloads.py`.
+   **News and other credible web sources (Tier 3).** Search for 3–6 recent articles on restructuring, leadership
+   changes, the digital unit / apps, technology programmes and workforce (VRS, hiring, attrition). Prefer publishers in
+   `config/rules.yaml → source_validity.credible_domains_tier_3` (Reuters, Economic Times, Mint, Business Standard,
+   Hindu BusinessLine, Moneycontrol, RBI, PIB, SEBI, consultancies, IIMs …). Another site needs
+   `propose_downloads.py … --credible-reason "<why reliable>"`; otherwise it is refused. No paywalled articles.
+   Approved HTML articles are saved and turned into clean text (menus, ads and footers removed, publication date kept)
+   by `webtext.py` when imported. News is Tier 3 (THIRD_PARTY_CLAIM unless it reports a dated fact) and counts for
+   IN-02, IN-04, IN-14, IN-23, IN-24 and IN-26.
+   After import, check the text of every web source (`pages/SRC-0xx.json`). If it is mostly menus or nearly empty, fetch the
+   same approved URL again and run `scripts/refresh_web_source.py --run <dir> SRC-0xx --file <inbox html> --url <url>`
+   (before CP1 only; audited).
 2. `scripts/fetch_source.py --run <dir> --url <url> --approved [--name file.pdf]` — the only script allowed to use the network,
    only for a URL the user approved. It saves into `runs/<id>/inbox/`. On 401/403/404/429/timeout it does NOT retry:
    it adds the URL to `runs/<id>/manual_download_needed.csv`, prints `MANUAL DOWNLOAD NEEDED` and exits 3. Move on

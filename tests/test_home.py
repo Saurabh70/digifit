@@ -45,7 +45,10 @@ def test_start_page_lists_runs_with_dashboard_links(page):
     assert trent["summary"].startswith("Analyzer · readiness Low")
     assert f'href="runs/RUN-trent-20261204-1/dashboard.html" data-abs="{trent["dashboard_abs"]}"' in page
     cx = next(r for r in rows if r["run_id"] == "RUN-companyx-synthetic")
-    assert cx["synthetic"] and "SYNTHETIC" in page
+    assert cx["synthetic"] and 'data-name="company x' not in page      # the made-up test company is kept on disk but not listed
+    grid = page.split('<section id="runs">')[1].split("</section>")[0]
+    assert all(r["run_id"] in grid for r in rows if r["status"] == "REPORT_READY" and not r["synthetic"])
+    assert not any(r["run_id"] in grid for r in rows if r["status"] != "REPORT_READY")   # only finished reports
 
 
 def test_start_page_makes_no_network_requests(page):
@@ -249,3 +252,29 @@ def test_pipeline_writes_refresh_start_page(tmp_path, monkeypatch):
     assert calls == [1]
     C.Run(d).append_jsonl("log.jsonl", {"a": 1})      # within 1 s: deferred to exit, not rebuilt every write
     assert calls == [1] and C._HOME["dirty"]
+
+
+def test_miss_nancy_welcome_tour(page):
+    # the guide greets new visitors, walks through three steps, can be skipped and replayed, and sends nothing anywhere
+    assert 'id="tour"' in page and 'aria-label="Miss Nancy, digital transformation consultant"' in page
+    assert page.count('class="tour-step"') == 3
+    assert "Skip tour" in page and 'id="prof-dock"' in page and "Ask Miss Nancy" in page
+    tour_js = page.split('<script id="prof-tour">')[1].split("</script>")[0]
+    for banned in ("fetch(", "XMLHttpRequest", "sendBeacon", "WebSocket"):
+        assert banned not in tour_js
+    assert "tour-open" in page.split("setInterval(")[1][:200]      # live refresh waits while the tour is open
+    assert "IN-" not in page.split('id="tour"')[1].split('id="prof-dock"')[0]   # plain English, no codes
+
+
+def test_in_progress_lives_in_miss_nancy_chat(live):
+    _, page = live
+    main = page.split("<main")[1].split("</main>")[0]
+    assert 'id="progress"' not in main and "In progress<span" not in page          # the start page stays clean
+    chat = page.split('<aside class="chat"')[1].split("</aside>")[0]
+    assert 'id="progress"' in chat and chat.count('<ol class="steps">') == 3      # run cards and approvals moved into the chat
+    data = json.loads(page.split('<script type="application/json" id="nancy-data">')[1].split("</script>")[0])
+    assert {r["id"] for r in data} == {"RUN-dl", "RUN-cp1", "RUN-cp2"}
+    assert {r["id"]: r["waits"] for r in data}["RUN-dl"] == {"downloads": 1, "cp1": 0, "cp2": 0}
+    js = page.split('<script id="nancy-chat">')[1].split("</script>")[0]
+    assert "innerHTML" not in js and "fetch(" not in js                          # text only, nothing sent anywhere
+    assert "data-chat-run" not in page.split("<section id=\"runs\">")[1].split("</section>")[0]           # unfinished runs are not listed; Miss Nancy follows them

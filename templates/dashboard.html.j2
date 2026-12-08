@@ -76,10 +76,108 @@ pre.mermaid{background:var(--panel);border:1px solid var(--line);border-radius:8
 #tip{display:none;position:fixed;z-index:50;max-width:360px;background:var(--ink);color:var(--bg);padding:8px 10px;border-radius:8px;font-size:12.5px;line-height:1.45;white-space:pre-line;box-shadow:0 4px 16px rgba(0,0,0,.25);pointer-events:none}
 @media (max-width:700px){main{padding:12px 16px}nav{padding:0 8px}header{padding:12px 16px}.calc{font-size:11px}table{display:block;overflow-x:auto}}
 @media print{nav,.printbtn,.noprint,#modal{display:none!important}.tab{display:none!important}#tab-report{display:block!important}
-body{background:#fff;color:#000}.panel{break-inside:avoid;border-color:#ccc}.banner{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+body{background:#fff;color:#000}.panel{break-inside:auto;border-color:#ccc}.kpi,.op,tr,.misfit{break-inside:avoid}h2,h3{break-after:avoid}.banner{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+/* The client pack: an envelope that is packed and sealed when the report opens, and the cover page when printed */
+#pack{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;flex-direction:column;gap:18px;
+  background:radial-gradient(900px 500px at 50% 35%,#fff1e4,#f6e3d2);cursor:pointer;animation:pk-out .5s 3.9s ease forwards}
+#pack.on{display:flex}
+#pack .skip{position:absolute;top:16px;right:20px;border:0;background:none;color:#8a6a55;font-weight:700;cursor:pointer}
+.env{position:relative;width:min(440px,86vw);aspect-ratio:3/2;perspective:900px;animation:pk-in .5s ease both}
+.env .back{position:absolute;inset:0;background:#d9b383;border-radius:10px;box-shadow:0 18px 40px rgba(120,70,20,.28)}
+.env .sheet{position:absolute;left:8%;right:8%;height:78%;top:-70%;background:#fff;border-radius:6px;box-shadow:0 2px 8px rgba(0,0,0,.12);
+  padding:12px 16px;font:600 13px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#333;opacity:0;animation:pk-sheet .7s cubic-bezier(.3,.8,.3,1) forwards}
+.env .sheet i{display:block;height:6px;border-radius:3px;background:#f1dccb;margin-top:8px}.env .sheet i+i{width:70%}
+.env .sheet b{color:#c2510c}
+.env .sheet{animation-name:pk-sheet,pk-hide;animation-duration:.7s,.15s;animation-fill-mode:forwards,forwards}
+.env .s1{animation-delay:.5s,2.4s}.env .s2{animation-delay:.85s,2.4s;left:10%;right:6%}.env .s3{animation-delay:1.2s,2.4s;left:6%;right:10%}
+@keyframes pk-hide{to{opacity:0}}
+.env .front{position:absolute;inset:0;border-radius:10px;background:linear-gradient(160deg,#e9c99c,#dcb27e);
+  clip-path:polygon(0 30%,50% 64%,100% 30%,100% 100%,0 100%)}
+.env .front::after{content:"";position:absolute;inset:0;background:linear-gradient(20deg,transparent 49.6%,rgba(120,70,20,.18) 50%,transparent 50.6%),
+  linear-gradient(-20deg,transparent 49.6%,rgba(120,70,20,.18) 50%,transparent 50.6%)}
+.env .flap{position:absolute;left:0;right:0;top:0;height:64%;background:linear-gradient(180deg,#e2bd8b,#d2a56e);clip-path:polygon(0 0,100% 0,50% 100%);
+  transform-origin:top;transform:rotateX(180deg);animation:pk-flap .6s 1.9s ease-in forwards;z-index:3}
+.env .label{position:absolute;left:12%;right:30%;bottom:12%;background:#fffdf8;border:1px solid #e7cfb4;border-radius:4px;padding:8px 10px;z-index:2;
+  font:12px/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#3a2a1e}
+.env .label .k{font-size:9.5px;letter-spacing:.12em;color:#a26b3c;font-weight:800}
+.env .label .c{font-size:16px;font-weight:800;color:#1b1b1b;margin:2px 0}
+.seal{position:absolute;right:9%;bottom:16%;width:78px;height:78px;border-radius:50%;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:radial-gradient(circle at 35% 30%,#ff9a52,#e4570f 60%,#b9440a);color:#fff;font:800 11px/1.1 -apple-system,sans-serif;letter-spacing:.04em;text-align:center;
+  box-shadow:0 0 0 4px rgba(228,87,15,.25),0 6px 14px rgba(0,0,0,.25);opacity:0;transform:scale(2.2) rotate(-25deg);animation:pk-seal .35s 2.55s cubic-bezier(.3,1.6,.5,1) forwards}
+.seal .t{font-size:18px}
+.pack-cap{font:700 18px/1.3 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#7a4a25;opacity:0;animation:fadeup .4s 2.9s ease forwards;text-align:center}
+.pack-cap small{display:block;font-weight:500;font-size:13px;color:#8a6a55}
+@keyframes pk-in{from{opacity:0;transform:translateY(30px) scale(.95)}}
+@keyframes pk-sheet{0%{opacity:0;top:-70%}30%{opacity:1}100%{opacity:1;top:12%}}
+@keyframes pk-flap{to{transform:rotateX(0)}}
+@keyframes pk-seal{to{opacity:1;transform:scale(1) rotate(-8deg)}}
+@keyframes fadeup{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes pk-out{to{opacity:0;visibility:hidden}}
+.printcover{display:none}
+.packbtn{background:var(--accent);color:#fff;border:0;border-radius:999px;padding:8px 16px;font-weight:700;cursor:pointer;box-shadow:0 4px 12px rgba(242,107,29,.3)}.packbtn:hover{filter:brightness(.95)}
+@media (prefers-reduced-motion:reduce){ #pack{display:none!important}}
+@media print{
+  #pack{display:none!important}
+  .printcover{display:block;break-after:page;page-break-after:always;-webkit-print-color-adjust:exact;print-color-adjust:exact;padding:6mm 4mm 0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:#1b1b1b}
+  .pc-env{position:relative;height:118mm;border-radius:6mm;background:linear-gradient(160deg,#ecd0a8,#dcb27e);overflow:hidden;margin-top:10mm}
+  .pc-env .flap{position:absolute;left:0;right:0;top:0;height:62%;background:linear-gradient(180deg,#e6c493,#d4a872);clip-path:polygon(0 0,100% 0,50% 100%);
+    filter:drop-shadow(0 1mm 1mm rgba(120,70,20,.25))}
+  .pc-env .lbl{position:absolute;left:9%;width:56%;bottom:9mm;background:#fffdf8;border:0.3mm solid #d9bb98;border-radius:2mm;padding:5mm 6mm}
+  .pc-env .lbl .k{font-size:8pt;letter-spacing:.16em;color:#a26b3c;font-weight:800}
+  .pc-env .lbl .c{font-size:20pt;font-weight:800;margin:1mm 0 2mm}
+  .pc-env .lbl .r{font-size:10pt;line-height:1.5}
+  .pc-env .seal{opacity:1;transform:rotate(-8deg);animation:none;right:12%;bottom:22mm;width:30mm;height:30mm;font-size:9pt}
+  .pc-env .seal .t{font-size:15pt}
+  .pc-env .stamp{position:absolute;right:7%;top:8mm;border:0.8mm solid #c2510c;color:#c2510c;border-radius:2mm;padding:1.5mm 4mm;font-weight:900;letter-spacing:.12em;font-size:11pt;transform:rotate(6deg)}
+  .pc-env .from{position:absolute;right:30%;top:9mm;display:flex;align-items:center;gap:3mm;font-size:9pt;color:#5a3a22}
+  .pc-env .from .face{width:14mm;height:14mm;border-radius:50%;overflow:hidden;background:#fff6ee;display:flex;border:0.5mm solid #fff}
+  .pc-env .from .face svg{width:14mm;height:14mm}
+  .pc-inside{margin-top:10mm;border-top:0.4mm solid #f1dccb;padding-top:6mm}
+  .pc-inside h3{margin:0 0 3mm;font-size:13pt;color:#c2510c}
+  .pc-inside ol{margin:0;padding-left:6mm;font-size:11pt;line-height:1.7}
+  .pc-kpis{display:flex;gap:4mm;margin:5mm 0}
+  .pc-kpis > div{flex:1;border:0.3mm solid #f1dccb;border-radius:2mm;padding:3mm 4mm;background:#fff6ee}
+  .pc-kpis .l{font-size:8pt;color:#8a6a55;text-transform:uppercase;letter-spacing:.08em}.pc-kpis .v{font-size:14pt;font-weight:800}
+  .pc-foot{margin-top:6mm;font-size:8.5pt;color:#777}
+}
 </style>
 </head>
 <body>
+<div id="pack" class="noprint" role="status" aria-label="Packing the client report">
+  <button class="skip" type="button">Skip ✕</button>
+  <div class="env">
+    <div class="back"></div>
+    <div class="sheet s3"><b>3 · Evidence trail</b><i></i><i></i></div>
+    <div class="sheet s2"><b>2 · Problems &amp; design options</b><i></i><i></i></div>
+    <div class="sheet s1"><b>1 · Verdict &amp; scorecard</b><i></i><i></i></div>
+    <div class="front"></div>
+    <div class="label"><div class="k">CLIENT PACK · CONFIDENTIAL</div><div class="c" data-pk="company"></div><div data-pk="line"></div></div>
+    <div class="flap"></div>
+    <div class="seal"><span class="t">DigiFit</span><span data-pk="seal">READY</span></div>
+  </div>
+  <div class="pack-cap"><span data-pk="cap">Your client pack is sealed</span><small data-pk="sub"></small></div>
+</div>
+<div class="printcover" aria-hidden="true">
+  <div class="pc-env">
+    <div class="flap"></div>
+    <div class="stamp" data-pk="stamp">READY FOR CLIENT</div>
+    <div class="from"><span class="face">{% with vb="68 38 84 92", w=40, h=40 %}{% include "mascot.svg.j2" %}{% endwith %}</span><span><b>From:</b> Miss Nancy<br>Digital transformation consultant · DigiFit</span></div>
+    <div class="lbl"><div class="k">CLIENT PACK · CONFIDENTIAL</div><div class="c" data-pk="company"></div>
+      <div class="r"><b>To:</b> Engagement team<br><b>Re:</b> Is the way this company is organised able to deliver its digital strategy?<br><span data-pk="line"></span></div></div>
+    <div class="seal"><span class="t">DigiFit</span><span data-pk="seal">READY</span></div>
+  </div>
+  <div class="pc-inside">
+    <div class="pc-kpis"><div><div class="l">Digital strategy type</div><div class="v" data-pk="posture"></div></div>
+      <div><div class="l">Readiness to change</div><div class="v" data-pk="readiness"></div></div>
+      <div><div class="l">Overall verdict</div><div class="v" data-pk="verdict"></div></div></div>
+    <h3>Inside this pack</h3>
+    <ol><li>Verdict and scorecard: the six questions and how each was worked out</li>
+      <li>Problems found and design options, <span data-pk="nprob"></span></li>
+      <li>What we could not observe, and what to ask the client</li>
+      <li>Evidence trail: <span data-pk="nev"></span>, each traced to a page</li></ol>
+    <p class="pc-foot">Every score and verdict in this pack was produced by fixed rules (scripts), not by AI opinion. Quotes were approved by the consultant at two checkpoints. <span data-pk="built"></span></p>
+  </div>
+</div>
 {% if synthetic %}<div class="banner">SYNTHETIC — illustration only. {{ company|e }} is not a real company and no result here describes a real firm.</div>{% endif %}
 <header><span style="color:var(--accent);align-self:center;display:flex">{% include "logo.svg.j2" %}</span><h1 id="hdr"></h1><span class="meta" id="hdrmeta"></span>{% if home_link %}<a class="meta" style="margin-left:auto" href="{{ home_link|replace('dashboard.html', 'how_it_works.html') }}">How it works</a><a class="meta" href="{{ home_link }}">← All runs</a>{% endif %}</header>
 <nav id="nav"></nav>
@@ -218,7 +316,7 @@ function renderReport(){
   const fired = (d.rules||[]).filter(r => r.status==='fired' && r.id!=='R8');
   const hidden = fired.filter(r => r.hidden);
   const tens = (d.rules||[]).find(r => r.id==='R8');
-  let h = `<button class="printbtn noprint" onclick="window.print()">Print / save as PDF</button>
+  let h = `<button class="printbtn noprint packbtn" onclick="window.packAndPrint?packAndPrint():window.print()">✉ Pack &amp; print / save as PDF</button>
   <h2>${esc(run.company)} — DigiFit diagnostic report</h2>${howBox('report')}
   <p class="muted">Sector ${esc(run.sector)} (${esc(d.context?.turbulence)} turbulence) · size ${esc(run.size)} · ownership ${esc(run.ownership)} · run ${esc(run.run_id)} · status ${esc(run.status)} · built ${esc(D.built_at)}</p>
   <div class="grid">
@@ -255,7 +353,7 @@ function renderReport(){
 
 // ---------------------------------------------------------------- flow
 function renderFlow(){
-  let h = `<h2>Flow checker</h2><p class="muted">Each box is labelled AI (Claude), Script or Human, with this run's real counts. Green = done, grey = not reached, amber = incomplete, red = failed.</p>
+  let h = `<h2>Flow checker</h2><p class="muted">Each box is labelled AI, Script or Human, with this run's real counts. Green = done, grey = not reached, amber = incomplete, red = failed.</p>
    <pre class="mermaid">${esc(D.mermaid_flow)}</pre>
    <div class="panel"><table><tr><th>Step</th><th>Who</th><th>Counts</th><th>Status</th></tr>
    ${D.flow.map(s=>`<tr class="click" onclick="go('${s.go}')"><td>${esc(s.name)}</td><td><span class="who">${esc(s.who)}</span></td><td>${esc(s.count)}</td><td>${status(s.status==='ok'?'PASS':s.status==='fail'?'FAIL':s.status)}</td></tr>`).join('')}</table></div>
@@ -435,6 +533,48 @@ if (window.mermaid) {
   document.querySelectorAll('pre.mermaid').forEach(p => p.insertAdjacentHTML('beforebegin',
     '<p class="small muted">Offline: Mermaid (cdn.jsdelivr.net) could not load, so the diagram source is shown. Everything else on this page works offline.</p>'));
 }
+</script>
+<script id="client-pack">
+// Fill the envelope (screen intro + print cover) from the report data, and play the packing intro once per tab per run.
+(function () {
+  const D = JSON.parse(document.getElementById("data").textContent), d = D.diagnosis || {}, run = D.run || {};
+  const ready = run.status === "REPORT_READY";
+  const fired = (d.rules || []).filter(r => r.status === "fired" && r.id !== "R8").length;
+  const accepted = (D.cards || []).filter(c => c.cp2 === "accepted" || c.cp2 === "retagged").length;
+  const present = (D.sources || []).filter(s => s.status === "PRESENT").length;
+  const built = String(D.built_at || "").slice(0, 10);
+  const val = {
+    company: run.company || "", line: `Run ${run.run_id || ""} · ${built}`,
+    seal: ready ? "READY" : "DRAFT", stamp: ready ? "READY FOR CLIENT" : "DRAFT — NOT FOR CLIENT",
+    cap: ready ? "Your client pack is sealed" : "Draft pack (the run is not finished yet)",
+    posture: d.posture || "—", readiness: d.readiness || "—", verdict: d.overall_verdict || "—",
+    nprob: fired ? `${fired} problem${fired > 1 ? "s" : ""} found` : "no problem rule fired",
+    nev: `${accepted} approved quote${accepted === 1 ? "" : "s"} from ${present} document${present === 1 ? "" : "s"}`,
+    built: `Built ${D.built_at || ""}.`,
+    sub: "Miss Nancy has packed the report. Opening it for you…"
+  };
+  document.querySelectorAll("[data-pk]").forEach(el => { el.textContent = val[el.dataset.pk] ?? ""; });
+  const pack = document.getElementById("pack");
+  let after = null;                       // what to do when the packing ends (e.g. open the print dialog)
+  function done() {
+    clearTimeout(play.t); pack.classList.remove("on");
+    const f = after; after = null; if (f) setTimeout(f, 60);
+  }
+  function play(then) {
+    after = then || null;
+    const sub = pack.querySelector('[data-pk="sub"]');
+    if (sub) sub.textContent = then ? "Miss Nancy has packed the report. Opening the print dialog…" : "Miss Nancy has packed the report. Opening it for you…";
+    pack.classList.remove("on"); void pack.offsetWidth; pack.classList.add("on");
+    clearTimeout(play.t); play.t = setTimeout(done, then ? 3300 : 4500);
+  }
+  pack.addEventListener("click", done);
+  window.replayPack = () => play();
+  // the print button packs the envelope first, then opens the print dialog (the envelope becomes the cover page)
+  window.packAndPrint = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches ? window.print() : play(() => window.print());
+  const key = "digifit-pack-" + (run.run_id || "");
+  let seen = false; try { seen = sessionStorage.getItem(key) === "1"; sessionStorage.setItem(key, "1"); } catch (e) {}
+  if (!seen && !window.matchMedia("(prefers-reduced-motion: reduce)").matches && (location.hash || "#report") === "#report") play();
+})();
 </script>
 </body>
 </html>

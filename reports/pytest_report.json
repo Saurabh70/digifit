@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-05T19:42:34+05:30",
+  "generated_at": "2026-12-08T23:06:09+05:30",
   "exitstatus": 0,
   "summary": {
-    "passed": 149,
+    "passed": 166,
     "failed": 0,
     "skipped": 0
   },
@@ -106,13 +106,13 @@
     {
       "nodeid": "tests/test_brief.py::test_brief_from_sources",
       "outcome": "passed",
-      "duration": 0.2077,
+      "duration": 0.2081,
       "message": ""
     },
     {
       "nodeid": "tests/test_brief.py::test_brief_general_knowledge_and_failure",
       "outcome": "passed",
-      "duration": 0.1884,
+      "duration": 0.2002,
       "message": ""
     },
     {
@@ -130,25 +130,25 @@
     {
       "nodeid": "tests/test_brief.py::test_chat_without_key_stops",
       "outcome": "passed",
-      "duration": 0.0007,
+      "duration": 0.0006,
       "message": ""
     },
     {
       "nodeid": "tests/test_brief.py::test_client_refuses_other_hosts",
       "outcome": "passed",
-      "duration": 0.0009,
+      "duration": 0.0008,
       "message": ""
     },
     {
       "nodeid": "tests/test_brief.py::test_no_pipeline_script_reads_the_brief",
       "outcome": "passed",
-      "duration": 0.0008,
+      "duration": 0.0007,
       "message": ""
     },
     {
       "nodeid": "tests/test_brief.py::test_parse_json_and_key_rules",
       "outcome": "passed",
-      "duration": 0.0004,
+      "duration": 0.0003,
       "message": ""
     },
     {
@@ -160,13 +160,13 @@
     {
       "nodeid": "tests/test_config.py::test_26_indicators",
       "outcome": "passed",
-      "duration": 0.007,
+      "duration": 0.0081,
       "message": ""
     },
     {
       "nodeid": "tests/test_config.py::test_26_prompts",
       "outcome": "passed",
-      "duration": 0.0006,
+      "duration": 0.0005,
       "message": ""
     },
     {
@@ -256,7 +256,7 @@
     {
       "nodeid": "tests/test_dashboard.py::test_broken_trace_hides_verdict",
       "outcome": "passed",
-      "duration": 0.1347,
+      "duration": 0.1463,
       "message": ""
     },
     {
@@ -268,19 +268,97 @@
     {
       "nodeid": "tests/test_dashboard.py::test_dashboard_self_contained",
       "outcome": "passed",
-      "duration": 0.0033,
+      "duration": 0.0037,
       "message": ""
     },
     {
       "nodeid": "tests/test_dashboard.py::test_no_verdict_without_trace",
       "outcome": "passed",
-      "duration": 0.0017,
+      "duration": 0.002,
       "message": ""
     },
     {
       "nodeid": "tests/test_dashboard.py::test_showcase_iframe_loads_only_when_opened",
       "outcome": "passed",
-      "duration": 0.0057,
+      "duration": 0.0062,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/test_discovery.py::test_article_body_from_schema_data_wins_over_page_menus",
+      "outcome": "passed",
+      "duration": 0.0003,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/test_discovery.py::test_article_text_keeps_body_drops_menus_and_reads_date",
+      "outcome": "passed",
+      "duration": 0.0004,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/test_discovery.py::test_discover_refuses_non_official_host",
+      "outcome": "passed",
+      "duration": 0.0246,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/test_discovery.py::test_doc_links_classify_and_guess_year",
+      "outcome": "passed",
+      "duration": 0.0002,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/test_discovery.py::test_download_names_get_a_readable_name_and_extension",
+      "outcome": "passed",
+      "duration": 0.0001,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/test_discovery.py::test_guess_fy[Annual Report 2025-26-FY2025-26]",
+      "outcome": "passed",
+      "duration": 0.0,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/test_discovery.py::test_guess_fy[FY 2024-25 BRSR-FY2024-25]",
+      "outcome": "passed",
+      "duration": 0.0,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/test_discovery.py::test_guess_fy[FY26 deck-FY2025-26]",
+      "outcome": "passed",
+      "duration": 0.0,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/test_discovery.py::test_guess_fy[Q1FY27 call-FY2026-27]",
+      "outcome": "passed",
+      "duration": 0.0,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/test_discovery.py::test_guess_fy[no year-]",
+      "outcome": "passed",
+      "duration": 0.0,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/test_discovery.py::test_links_are_absolute_and_skip_anchors_and_mail",
+      "outcome": "passed",
+      "duration": 0.0002,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/test_discovery.py::test_news_needs_credible_host_or_reason",
+      "outcome": "passed",
+      "duration": 0.0251,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/test_discovery.py::test_official_doc_types_must_come_from_company_or_exchange",
+      "outcome": "passed",
+      "duration": 0.0254,
       "message": ""
     },
     {
@@ -310,25 +388,25 @@
     {
       "nodeid": "tests/test_end_to_end.py::test_rerun_is_deterministic",
       "outcome": "passed",
-      "duration": 1.7094,
+      "duration": 1.7997,
       "message": ""
     },
     {
       "nodeid": "tests/test_find_pages.py::test_card_on_unread_page_refused_until_extra_pages_logged",
       "outcome": "passed",
-      "duration": 0.0461,
+      "duration": 0.0522,
       "message": ""
     },
     {
       "nodeid": "tests/test_find_pages.py::test_cli_refuses_outside_extracting",
       "outcome": "passed",
-      "duration": 0.0223,
+      "duration": 0.0242,
       "message": ""
     },
     {
       "nodeid": "tests/test_find_pages.py::test_keyword_map_complete",
       "outcome": "passed",
-      "duration": 0.0046,
+      "duration": 0.0048,
       "message": ""
     },
     {
@@ -346,19 +424,19 @@
     {
       "nodeid": "tests/test_find_pages.py::test_pages_read_logged_and_shown",
       "outcome": "passed",
-      "duration": 0.0008,
+      "duration": 0.0009,
       "message": ""
     },
     {
       "nodeid": "tests/test_find_pages.py::test_planted_quote_pages_rank_top5",
       "outcome": "passed",
-      "duration": 0.0439,
+      "duration": 0.0446,
       "message": ""
     },
     {
       "nodeid": "tests/test_find_pages.py::test_zero_hits_records_not_found_without_reading",
       "outcome": "passed",
-      "duration": 0.0375,
+      "duration": 0.0386,
       "message": ""
     },
     {
@@ -430,7 +508,7 @@
     {
       "nodeid": "tests/test_golden.py::test_reactor",
       "outcome": "passed",
-      "duration": 0.0004,
+      "duration": 0.0003,
       "message": ""
     },
     {
@@ -478,19 +556,19 @@
     {
       "nodeid": "tests/test_guards.py::test_network_only_in_fetch_source",
       "outcome": "passed",
-      "duration": 0.0505,
+      "duration": 0.0623,
       "message": ""
     },
     {
       "nodeid": "tests/test_guards.py::test_no_ai_imports_anywhere",
       "outcome": "passed",
-      "duration": 0.0581,
+      "duration": 0.0624,
       "message": ""
     },
     {
       "nodeid": "tests/test_guards.py::test_no_todo_or_placeholder_in_pipeline_scripts",
       "outcome": "passed",
-      "duration": 0.0012,
+      "duration": 0.0014,
       "message": ""
     },
     {
@@ -502,49 +580,67 @@
     {
       "nodeid": "tests/test_home.py::test_approval_panels_show_only_what_waits",
       "outcome": "passed",
-      "duration": 0.0007,
+      "duration": 0.0009,
       "message": ""
     },
     {
       "nodeid": "tests/test_home.py::test_how_it_works_page_is_linked_and_plain",
       "outcome": "passed",
-      "duration": 0.0087,
+      "duration": 0.0101,
       "message": ""
     },
     {
-      "nodeid": "tests/test_home.py::test_page_never_approves_by_itself",
+      "nodeid": "tests/test_home.py::test_in_progress_lives_in_miss_nancy_chat",
       "outcome": "passed",
       "duration": 0.0004,
       "message": ""
     },
     {
-      "nodeid": "tests/test_home.py::test_pipeline_writes_refresh_start_page",
+      "nodeid": "tests/test_home.py::test_miss_nancy_welcome_tour",
+      "outcome": "passed",
+      "duration": 0.0002,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/test_home.py::test_page_never_approves_by_itself",
       "outcome": "passed",
       "duration": 0.0007,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/test_home.py::test_pipeline_writes_refresh_start_page",
+      "outcome": "passed",
+      "duration": 0.001,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/test_home.py::test_prof_meera_welcome_tour",
+      "outcome": "passed",
+      "duration": 0.0002,
       "message": ""
     },
     {
       "nodeid": "tests/test_home.py::test_progress_stages_and_activity",
       "outcome": "passed",
-      "duration": 0.0007,
+      "duration": 0.0008,
       "message": ""
     },
     {
       "nodeid": "tests/test_home.py::test_propose_downloads_validates_and_needs_presourcing",
       "outcome": "passed",
-      "duration": 0.023,
+      "duration": 0.0245,
       "message": ""
     },
     {
       "nodeid": "tests/test_home.py::test_reply_builders",
       "outcome": "passed",
-      "duration": 0.019,
+      "duration": 0.0199,
       "message": ""
     },
     {
       "nodeid": "tests/test_home.py::test_request_builder",
       "outcome": "passed",
-      "duration": 0.0194,
+      "duration": 0.0197,
       "message": ""
     },
     {
@@ -556,31 +652,31 @@
     {
       "nodeid": "tests/test_home.py::test_start_page_asks_for_company",
       "outcome": "passed",
-      "duration": 0.0119,
+      "duration": 0.021,
       "message": ""
     },
     {
       "nodeid": "tests/test_home.py::test_start_page_lists_runs_with_dashboard_links",
       "outcome": "passed",
-      "duration": 0.0025,
+      "duration": 0.003,
       "message": ""
     },
     {
       "nodeid": "tests/test_home.py::test_start_page_makes_no_network_requests",
       "outcome": "passed",
-      "duration": 0.0002,
+      "duration": 0.0005,
       "message": ""
     },
     {
       "nodeid": "tests/test_manual_sources.py::test_403_lands_in_manual_download_csv_without_retry",
       "outcome": "passed",
-      "duration": 0.0653,
+      "duration": 0.0738,
       "message": ""
     },
     {
       "nodeid": "tests/test_manual_sources.py::test_429_and_timeout_not_retried",
       "outcome": "passed",
-      "duration": 1.1224,
+      "duration": 1.1407,
       "message": ""
     },
     {
@@ -592,91 +688,91 @@
     {
       "nodeid": "tests/test_manual_sources.py::test_fetch_refused_without_approval",
       "outcome": "passed",
-      "duration": 0.0525,
+      "duration": 0.0608,
       "message": ""
     },
     {
       "nodeid": "tests/test_manual_sources.py::test_import_refused_after_cp1",
       "outcome": "passed",
-      "duration": 0.0525,
+      "duration": 0.0576,
       "message": ""
     },
     {
       "nodeid": "tests/test_manual_sources.py::test_in13_sample_too_small_is_insufficient",
       "outcome": "passed",
-      "duration": 0.1203,
+      "duration": 0.1292,
       "message": ""
     },
     {
       "nodeid": "tests/test_manual_sources.py::test_in13_scored_from_job_sample",
       "outcome": "passed",
-      "duration": 0.1222,
+      "duration": 0.1324,
       "message": ""
     },
     {
       "nodeid": "tests/test_manual_sources.py::test_in13_unapproved_pack_not_used",
       "outcome": "passed",
-      "duration": 0.123,
+      "duration": 0.1307,
       "message": ""
     },
     {
       "nodeid": "tests/test_manual_sources.py::test_inbox_import_produces_valid_sources",
       "outcome": "passed",
-      "duration": 0.2389,
+      "duration": 0.2648,
       "message": ""
     },
     {
       "nodeid": "tests/test_manual_sources.py::test_jobs_csv_20_rows_becomes_20_page_tier3_source",
       "outcome": "passed",
-      "duration": 0.0631,
+      "duration": 0.0682,
       "message": ""
     },
     {
       "nodeid": "tests/test_manual_sources.py::test_server_error_retried_once_then_saved_with_browser_headers",
       "outcome": "passed",
-      "duration": 0.0877,
+      "duration": 0.1017,
       "message": ""
     },
     {
       "nodeid": "tests/test_quote_match.py::test_changed_number_rejected",
       "outcome": "passed",
-      "duration": 0.0003,
+      "duration": 0.0004,
       "message": ""
     },
     {
       "nodeid": "tests/test_quote_match.py::test_changed_word_rejected",
       "outcome": "passed",
-      "duration": 0.0003,
+      "duration": 0.0002,
       "message": ""
     },
     {
       "nodeid": "tests/test_quote_match.py::test_cli_recheck",
       "outcome": "passed",
-      "duration": 0.0578,
+      "duration": 0.0563,
       "message": ""
     },
     {
       "nodeid": "tests/test_quote_match.py::test_edited_rejected_quote_refused",
       "outcome": "passed",
-      "duration": 0.0022,
+      "duration": 0.0018,
       "message": ""
     },
     {
       "nodeid": "tests/test_quote_match.py::test_exact_and_normalisation",
       "outcome": "passed",
-      "duration": 0.0007,
+      "duration": 0.0005,
       "message": ""
     },
     {
       "nodeid": "tests/test_quote_match.py::test_fixture_planted_fake_rejected_and_kept",
       "outcome": "passed",
-      "duration": 0.0012,
+      "duration": 0.0009,
       "message": ""
     },
     {
       "nodeid": "tests/test_quote_match.py::test_fuzzy_small_difference_passes",
       "outcome": "passed",
-      "duration": 0.0008,
+      "duration": 0.0006,
       "message": ""
     },
     {
@@ -718,13 +814,19 @@
     {
       "nodeid": "tests/test_showcase.py::test_all_skill_md",
       "outcome": "passed",
-      "duration": 0.0002,
+      "duration": 0.0004,
       "message": ""
     },
     {
       "nodeid": "tests/test_showcase.py::test_every_script",
       "outcome": "passed",
-      "duration": 0.0008,
+      "duration": 0.0039,
+      "message": ""
+    },
+    {
+      "nodeid": "tests/test_showcase.py::test_no_assistant_or_vendor_names_on_any_page",
+      "outcome": "passed",
+      "duration": 0.0933,
       "message": ""
     },
     {
@@ -742,13 +844,13 @@
     {
       "nodeid": "tests/test_sources.py::test_add_domain_needs_evidence_and_is_audited",
       "outcome": "passed",
-      "duration": 0.0452,
+      "duration": 0.0476,
       "message": ""
     },
     {
       "nodeid": "tests/test_sources.py::test_log_extract_missing",
       "outcome": "passed",
-      "duration": 0.1929,
+      "duration": 0.2131,
       "message": ""
     },
     {
@@ -760,55 +862,55 @@
     {
       "nodeid": "tests/test_state_machine.py::test_cp1_requires_every_source_decided",
       "outcome": "passed",
-      "duration": 0.1524,
+      "duration": 0.1835,
       "message": ""
     },
     {
       "nodeid": "tests/test_state_machine.py::test_diagnose_before_cp2_refuses",
       "outcome": "passed",
-      "duration": 0.0232,
+      "duration": 0.0246,
       "message": ""
     },
     {
       "nodeid": "tests/test_state_machine.py::test_other_refusals",
       "outcome": "passed",
-      "duration": 0.1774,
+      "duration": 0.1923,
       "message": ""
     },
     {
       "nodeid": "tests/test_table_cell.py::test_ambiguous_column_header_falls_back_to_proximity",
       "outcome": "passed",
-      "duration": 0.1188,
+      "duration": 0.127,
       "message": ""
     },
     {
       "nodeid": "tests/test_table_cell.py::test_correct_cell_verifies_by_table_parser",
       "outcome": "passed",
-      "duration": 0.3018,
+      "duration": 0.3214,
       "message": ""
     },
     {
       "nodeid": "tests/test_table_cell.py::test_page_correction_and_missing_fields",
       "outcome": "passed",
-      "duration": 0.1123,
+      "duration": 0.1217,
       "message": ""
     },
     {
       "nodeid": "tests/test_table_cell.py::test_proximity_fallback_and_its_limit",
       "outcome": "passed",
-      "duration": 0.0004,
+      "duration": 0.0002,
       "message": ""
     },
     {
       "nodeid": "tests/test_table_cell.py::test_right_value_wrong_row_label_rejected",
       "outcome": "passed",
-      "duration": 0.334,
+      "duration": 0.3586,
       "message": ""
     },
     {
       "nodeid": "tests/test_table_cell.py::test_table_cell_end_to_end_run",
       "outcome": "passed",
-      "duration": 2.0297,
+      "duration": 2.0768,
       "message": ""
     },
     {
@@ -820,19 +922,19 @@
     {
       "nodeid": "tests/test_table_cell.py::test_value_inside_longer_number_not_matched",
       "outcome": "passed",
-      "duration": 0.0001,
+      "duration": 0.0,
       "message": ""
     },
     {
       "nodeid": "tests/test_table_cell.py::test_wrong_value_rejected",
       "outcome": "passed",
-      "duration": 0.1679,
+      "duration": 0.1858,
       "message": ""
     },
     {
       "nodeid": "tests/test_text_quality.py::test_image_only_page_flagged",
       "outcome": "passed",
-      "duration": 0.2304,
+      "duration": 0.252,
       "message": ""
     },
     {
@@ -844,7 +946,7 @@
     {
       "nodeid": "tests/test_text_quality.py::test_ligature_quote_verifies_on_real_pdf_page",
       "outcome": "passed",
-      "duration": 0.2331,
+      "duration": 0.2563,
       "message": ""
     },
     {
@@ -874,31 +976,31 @@
     {
       "nodeid": "tests/test_text_quality.py::test_threshold_is_more_than_20_percent",
       "outcome": "passed",
-      "duration": 0.2142,
+      "duration": 0.2611,
       "message": ""
     },
     {
       "nodeid": "tests/test_trace.py::test_broken_trace_detected",
       "outcome": "passed",
-      "duration": 0.0735,
+      "duration": 0.0789,
       "message": ""
     },
     {
       "nodeid": "tests/test_trace.py::test_fixture_traces_pass",
       "outcome": "passed",
-      "duration": 0.0001,
+      "duration": 0.0002,
       "message": ""
     },
     {
       "nodeid": "tests/test_trace.py::test_tampered_quote_detected",
       "outcome": "passed",
-      "duration": 0.0036,
+      "duration": 0.0037,
       "message": ""
     },
     {
       "nodeid": "tests/test_trace.py::test_unapproved_source_breaks_trace",
       "outcome": "passed",
-      "duration": 0.0027,
+      "duration": 0.0029,
       "message": ""
     }
   ],

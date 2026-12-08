@@ -22,7 +22,7 @@
       "digital_housing": "Structural ambidexterity",
       "structure_target": "mixed"
     },
-    "computed_at": "2026-12-05T19:35:42+05:30"
+    "computed_at": "2026-12-05T19:57:09+05:30"
   },
   "thompson": {
     "result": "required 3, actual 2",
@@ -43,7 +43,7 @@
       "IN-08": 1
     },
     "confidence": "Low",
-    "computed_at": "2026-12-05T19:35:42+05:30"
+    "computed_at": "2026-12-05T19:57:09+05:30"
   },
   "structure": {
     "result": "mixed",
@@ -79,7 +79,7 @@
       "digital_proximity": "IN-09"
     },
     "confidence": "Medium",
-    "computed_at": "2026-12-05T19:35:42+05:30"
+    "computed_at": "2026-12-05T19:57:09+05:30"
   },
   "ambidexterity": {
     "result": "Contextual",
@@ -97,7 +97,7 @@
       "IN-22": 1
     },
     "confidence": "Low",
-    "computed_at": "2026-12-05T19:35:42+05:30"
+    "computed_at": "2026-12-05T19:57:09+05:30"
   },
   "kotter": {
     "result": "refreeze",
@@ -151,7 +151,7 @@
       "IN-22": 1
     },
     "confidence": "Low",
-    "computed_at": "2026-12-05T19:35:42+05:30"
+    "computed_at": "2026-12-05T19:57:09+05:30"
   },
   "lewin": {
     "result": "Moderate",
@@ -223,6 +223,6 @@
       "IN-26": 2
     },
     "confidence": "Low",
-    "computed_at": "2026-12-05T19:35:42+05:30"
+    "computed_at": "2026-12-05T19:57:09+05:30"
   }
 }

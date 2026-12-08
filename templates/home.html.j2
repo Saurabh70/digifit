@@ -215,72 +215,154 @@
     .links { display:none; } .live span.txt { display:none; }
   }
   @media (max-width:560px) { .hero h1 { font-size:32px; } .item { grid-template-columns:1fr; } .wrap { padding:0 16px; } }
+
+  /* Miss Nancy: welcome tour (start page only; never in a report) */
+  .tour { position:fixed; inset:0; z-index:100; display:none; align-items:center; justify-content:center; padding:24px;
+          background:radial-gradient(1200px 600px at 20% 10%, #ffe3cc 0%, rgba(255,246,238,.96) 55%, rgba(255,246,238,.98) 100%); }
+  body.tour-open { overflow:hidden; } body.tour-open .tour { display:flex; }
+  .tour-card { position:relative; display:grid; grid-template-columns:300px 1fr; gap:8px; align-items:end; max-width:900px; width:100%;
+               background:#fff; border:1px solid #f1dccb; border-radius:28px; box-shadow:0 24px 60px rgba(194,81,12,.18); padding:28px 32px 24px 8px;
+               animation:tour-in .6s cubic-bezier(.2,.9,.3,1.2) both; }
+  .tour-prof { align-self:stretch; display:flex; justify-content:center; align-items:flex-end; border-radius:22px; margin:-12px 0 -16px 16px; overflow:hidden;
+               background:#f3d2bd url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='28'%3E%3Cg fill='%23f7b48c'%3E%3Crect x='1' y='1' width='30' height='12' rx='2'/%3E%3Crect x='33' y='1' width='30' height='12' rx='2'/%3E%3Crect x='-15' y='15' width='30' height='12' rx='2'/%3E%3Crect x='17' y='15' width='30' height='12' rx='2'/%3E%3Crect x='49' y='15' width='30' height='12' rx='2'/%3E%3C/g%3E%3C/svg%3E"); }
+  .tour-prof .prof { width:280px; height:auto; animation:prof-in .9s .15s cubic-bezier(.2,.9,.3,1.2) both; }
+  .prof .pf-wave { transform-origin:150px 172px; animation:wave 1.6s .9s ease-in-out 2; }
+  .prof .pf-eyes { transform-origin:110px 98px; animation:blink 4.5s infinite; }
+  .tour-talk { padding-bottom:6px; }
+  .tour-hi { color:var(--brand-dark); font-weight:700; font-size:13px; letter-spacing:.06em; text-transform:uppercase; }
+  .bubble { position:relative; background:var(--tint); border:1px solid #f1dccb; border-radius:20px; padding:20px 22px; margin:10px 0 16px; min-height:190px; }
+  .bubble::before { content:""; position:absolute; left:-11px; bottom:34px; width:20px; height:20px; background:var(--tint);
+                    border-left:1px solid #f1dccb; border-bottom:1px solid #f1dccb; transform:rotate(45deg); }
+  .bubble h2 { margin:0 0 8px; font-size:24px; letter-spacing:-.02em; }
+  .bubble p { margin:0 0 10px; font-size:16px; color:#333; }
+  .bubble .say { min-height:3em; } .bubble .say::after { content:"▍"; color:var(--brand); animation:caret 1s steps(1) infinite; }
+  .bubble .say.done::after { content:""; }
+  .bubble ul { margin:6px 0 0; padding-left:0; list-style:none; } .bubble li { margin:6px 0; padding-left:30px; position:relative; }
+  .bubble li b.n { position:absolute; left:0; top:1px; width:22px; height:22px; border-radius:50%; background:var(--brand); color:#fff;
+                   font-size:12px; display:flex; align-items:center; justify-content:center; }
+  .bubble .who { display:inline-block; font-size:11px; font-weight:700; border-radius:999px; padding:1px 8px; margin-left:4px; }
+  .who.ai { background:#fde7d6; color:var(--brand-dark); } .who.script { background:#e3f3e5; color:#2e7d32; } .who.you { background:#e6eefc; color:#3b5bdb; }
+  .tour-step { display:none; } .tour-step.on { display:block; animation:fade .35s ease both; }
+  .tour-foot { display:flex; align-items:center; gap:10px; }
+  .dots { display:flex; gap:6px; margin-right:auto; } .dots i { width:8px; height:8px; border-radius:99px; background:#f1dccb; transition:all .3s; }
+  .dots i.on { width:24px; background:var(--brand); }
+  .tbtn { border:0; border-radius:999px; padding:11px 22px; font-weight:700; cursor:pointer; background:var(--brand); color:#fff; }
+  .tbtn:hover { background:var(--brand-dark); } .tbtn.ghost { background:transparent; color:var(--muted); padding:11px 12px; } .tbtn.ghost:hover { color:var(--ink); }
+  .tour-skip { position:absolute; top:14px; right:18px; }
+  .tour-never { font-size:12px; color:var(--muted); display:flex; align-items:center; gap:6px; margin-top:10px; }
+  .prof-dock { position:fixed; right:22px; bottom:22px; z-index:30; display:flex; align-items:center; gap:10px; border:1px solid #f1dccb;
+               background:#fff; border-radius:999px; padding:5px 16px 5px 5px; box-shadow:var(--shadow-lg); cursor:pointer; font-weight:700; font-size:13px; }
+  .prof-dock .face { width:46px; height:46px; border-radius:50%; background:var(--tint); overflow:hidden; display:flex; }
+  .prof-dock .face .prof { width:46px; height:46px; }
+  .prof-dock:hover { transform:translateY(-2px); } .prof-dock { transition:transform .2s; animation:dock-in .5s ease both; }
+  body.tour-open .prof-dock { display:none; }
+  @keyframes tour-in { from { opacity:0; transform:translateY(24px) scale(.97); } }
+  @keyframes prof-in { from { opacity:0; transform:translateX(-40px); } }
+  @keyframes dock-in { from { opacity:0; transform:translateY(20px); } }
+  @keyframes wave { 0%,100% { transform:rotate(0); } 25% { transform:rotate(-12deg); } 75% { transform:rotate(8deg); } }
+  @keyframes blink { 0%,92%,100% { transform:scaleY(1); } 95% { transform:scaleY(.1); } }
+  @keyframes caret { 50% { opacity:0; } }
+  @keyframes fade { from { opacity:0; transform:translateY(6px); } }
+  @media (max-width:760px) { .tour-card { grid-template-columns:1fr; padding:20px; } .tour-prof .prof { width:150px; } .bubble::before { display:none; } }
+  @media (prefers-reduced-motion:reduce) { .tour-card, .tour-prof .prof, .prof .pf-wave, .prof .pf-eyes, .tour-step.on, .prof-dock { animation:none !important; } }
+
+  /* Miss Nancy chat window: talks about the run that is live, built only from this page's data */
+  .prof-dock .badge { background:var(--brand); color:#fff; border-radius:999px; font-size:11px; padding:1px 7px; margin-left:2px; }
+  .prof-dock.wants { animation:dock-in .5s ease both, nudge 2.4s 1s ease-in-out infinite; }
+  body.chat-open .prof-dock { display:none; }
+  .chat { position:fixed; right:22px; bottom:22px; z-index:40; width:min(500px, calc(100vw - 32px)); height:min(720px, calc(100vh - 110px));
+          display:none; flex-direction:column; background:#fff; border:1px solid #f1dccb; border-radius:24px; box-shadow:0 24px 60px rgba(194,81,12,.22);
+          overflow:hidden; animation:chat-in .35s cubic-bezier(.2,.9,.3,1.15) both; transform-origin:bottom right; }
+  body.chat-open .chat { display:flex; }
+  .chat-head { display:flex; align-items:center; gap:10px; padding:12px 14px; background:linear-gradient(90deg, #f7931e, #f26b1d 45%, #e4570f); color:#fff; }
+  .chat-head .face { width:42px; height:42px; border-radius:50%; background:#fff6ee; overflow:hidden; display:flex; border:2px solid rgba(255,255,255,.7); }
+  .chat-head .face .prof { width:42px; height:42px; }
+  .chat-head b { display:block; font-size:15px; } .chat-head .sub { font-size:12px; opacity:.9; }
+  .chat-head .x { margin-left:auto; background:rgba(255,255,255,.2); border:0; color:#fff; width:32px; height:32px; border-radius:50%; cursor:pointer; font-size:16px; }
+  .chat-tabs { display:flex; gap:4px; padding:8px 10px 0; border-bottom:1px solid #f1dccb; background:#fffaf5; }
+  .chat-tabs button { border:0; background:none; padding:8px 12px; font-weight:700; font-size:13px; color:var(--muted); border-bottom:2px solid transparent; cursor:pointer; }
+  .chat-tabs button.on { color:var(--ink); border-bottom-color:var(--brand); }
+  .chat-view { display:none; flex:1; min-height:0; } .chat-view.on { display:flex; flex-direction:column; }
+  .msgs { flex:1; overflow-y:auto; padding:14px; display:flex; flex-direction:column; gap:8px; background:var(--tint); }
+  .msg { max-width:86%; padding:9px 13px; border-radius:16px; font-size:14px; line-height:1.45; white-space:pre-line; animation:fade .25s ease both; }
+  .msg.her { background:#fff; border:1px solid #f1dccb; border-bottom-left-radius:4px; align-self:flex-start; }
+  .msg.me { background:var(--brand); color:#fff; border-bottom-right-radius:4px; align-self:flex-end; }
+  .msg.typing { color:var(--muted); letter-spacing:2px; }
+  .msg .act { display:inline-block; margin-top:8px; border:1px solid var(--brand); color:var(--brand-dark); background:#fff; border-radius:999px; padding:4px 12px; font-weight:700; font-size:12px; cursor:pointer; }
+  .chips { display:flex; flex-wrap:wrap; gap:6px; padding:10px 12px 4px; border-top:1px solid #f1dccb; }
+  .chips button { border:1px solid #f1dccb; background:#fff; border-radius:999px; padding:5px 11px; font-size:12.5px; font-weight:600; cursor:pointer; }
+  .chips button:hover { border-color:var(--brand); color:var(--brand-dark); }
+  .ask { display:flex; gap:8px; padding:8px 12px 12px; } .ask input { flex:1; border:1px solid #e6d3c4; border-radius:999px; padding:9px 14px; outline:none; }
+  .ask input:focus { border-color:var(--brand); } .ask button { border:0; background:var(--brand); color:#fff; border-radius:999px; padding:0 16px; font-weight:700; cursor:pointer; }
+  .chat-note { font-size:11px; color:var(--muted); padding:0 14px 10px; }
+  .runpick { display:flex; gap:6px; padding:8px 12px; overflow-x:auto; border-bottom:1px solid #f1dccb; }
+  .runpick button { border:1px solid #f1dccb; background:#fff; border-radius:999px; padding:4px 10px; font-size:12px; white-space:nowrap; cursor:pointer; }
+  .runpick button.on { background:var(--ink); color:#fff; border-color:var(--ink); }
+  .chat-view[data-view="details"] { overflow-y:auto; padding:12px; background:var(--tint); }
+  .chat #progress { padding:0; } .chat #progress > .wrap { padding:0; max-width:none; } .chat #progress .sechead { display:none; }
+  .chat .runcard { padding:16px; border-radius:18px; margin-bottom:12px; }
+  @keyframes chat-in { from { opacity:0; transform:scale(.85) translateY(20px); } }
+  @keyframes nudge { 0%,80%,100% { transform:none; } 85% { transform:translateY(-4px); } 90% { transform:none; } 95% { transform:translateY(-2px); } }
+  @media (prefers-reduced-motion:reduce) { .chat, .msg, .prof-dock.wants { animation:none !important; } }
 </style>
 </head>
 <body>
-<nav class="nav">
-  <div class="wrap">
-    <a class="logo" href="#top" aria-label="DigiFit home">
-      {% include "logo.svg.j2" %}
-      DigiFit</a>
-    <div class="links">
-      <a href="#top">Start</a>
-      {% if active %}<a href="#progress">In progress<span class="count">{{ active|length }}</span></a>{% endif %}
-      <a href="#runs">All runs</a>
-      <a href="how_it_works.html">How it works</a>
-    </div>
-    {% if active %}
-    <div class="live" id="refreshbar"><span class="dot"></span>
-      <span class="txt" id="refreshmsg" title="Live: this page reloads every 10 seconds while a run is in progress.">Live · reloads every 10 seconds</span>
-      <button class="pill-btn" type="button" id="refreshnow">Refresh now</button></div>
-    {% else %}
-    <div class="live small">Updated {{ built_at[11:16] }}</div>
-    {% endif %}
-  </div>
-</nav>
-
-<main id="top">
-  <div class="wrap">
-    <div class="hero">
-      <h1>Which company today?</h1>
-      <p class="lead">Type a company and press Start. DigiFit finds its public filings, asks you before every download,
-        stops for your review at two checkpoints, and builds the dashboard. You can watch it happen here.</p>
-      <form id="start" autocomplete="off">
-        <div class="search">
-          <label class="seg main"><span class="k">Company</span>
-            <input id="company" placeholder="Search a company, e.g. Trent Limited" maxlength="120" {% if not active %}autofocus{% endif %}></label>
-          <label class="seg"><span class="k">Sector</span>
-            <input id="sector" list="sectors" maxlength="40" placeholder="Claude proposes">
-            <datalist id="sectors">{% for s in sectors %}<option value="{{ s }}">{% endfor %}</datalist></label>
-          <label class="seg"><span class="k">Size</span>
-            <select id="size"><option value="">Claude proposes</option>{% for s in sizes %}<option>{{ s }}</option>{% endfor %}</select></label>
-          <label class="seg"><span class="k">Ownership</span>
-            <select id="ownership"><option value="">Claude proposes</option>{% for s in ownerships %}<option>{{ s }}</option>{% endfor %}</select></label>
-          <label class="seg"><span class="k">Website</span>
-            <input id="domain" maxlength="100" placeholder="company.com"></label>
-          <button type="submit">Start</button>
+<!-- Miss Nancy: welcome tour. Shown on the first visit, reopened from the button at the bottom right. Display only. -->
+<div class="tour" id="tour" role="dialog" aria-modal="true" aria-labelledby="tour-title">
+  <div class="tour-card">
+    <button class="tbtn ghost tour-skip" type="button" data-tour="close">Skip tour ✕</button>
+    <div class="tour-prof">{% with vb="0 0 220 300", w=220, h=300 %}{% include "mascot.svg.j2" %}{% endwith %}</div>
+    <div class="tour-talk">
+      <div class="tour-hi" id="tour-title">Miss Nancy · digital transformation consultant</div>
+      <div class="bubble">
+        <div class="tour-step" data-step="1">
+          <h2>Hi, I'm Nancy.</h2>
+          <p class="say">I'm a digital transformation consultant, and I run DigiFit. Give me a listed company and I'll tell you whether the way it is organised can deliver its digital strategy, and where it falls short.</p>
         </div>
-        <div class="cats" aria-label="Pick a sector">
-          {% for s in sectors %}<button type="button" class="cat" data-sector="{{ s }}">{{ s|replace('_', ' ') }}</button>{% endfor %}
+        <div class="tour-step" data-step="2">
+          <h2>How I work it out</h2>
+          <p class="say">No gut feel. Every finding comes from the company's own words and can be traced to a page.</p>
+          <ul>
+            <li><b class="n">1</b>I read its public documents (annual report, investor calls, filings, trusted news) and copy exact quotes.<span class="who ai">AI</span></li>
+            <li><b class="n">2</b>Fixed rules check each quote word for word and turn them into scores. Not even I can change them.<span class="who script">Script</span></li>
+          </ul>
         </div>
-        <div class="error" id="err"></div>
-      </form>
-      <div class="reply" id="startreply">
-        <label>Your request <span class="hint" data-copied></span></label>
-        <textarea rows="2" readonly></textarea>
-        <div class="row-actions"><button class="pill-btn" type="button" data-copy>Copy again</button>
-          <span class="small">Paste it into the Claude Code chat for <code>{{ project_name }}</code> and press Enter.</span></div>
+        <div class="tour-step" data-step="3">
+          <h2>Your part, then let's begin</h2>
+          <p class="say">You stay in charge: you approve the documents, then the quotes, before anything is scored.</p>
+          <p class="small">At the end you get a report: the company's strategy type, whether its structure fits, the problems found and options to fix them. Type a company above and press Start. I'll be at the bottom right if you need me.</p>
+        </div>
       </div>
-    </div>
-
-    <div class="how">
-      <div><span class="n">1</span><b>Start</b><span class="small">Claude confirms sector, size and ownership with you.</span></div>
-      <div><span class="n">2</span><b>Approve downloads</b><span class="small">Only official filings, only what you tick.</span></div>
-      <div><span class="n">3</span><b>Review at CP1 and CP2</b><span class="small">You check every source and every quote.</span></div>
-      <div><span class="n">4</span><b>Dashboard</b><span class="small">Scripts score, diagnose and trace every verdict.</span></div>
+      <div class="tour-foot">
+        <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+        <button class="tbtn ghost" type="button" data-tour="back">Back</button>
+        <button class="tbtn" type="button" data-tour="next">Next</button>
+      </div>
+      <label class="tour-never"><input type="checkbox" id="tour-never"> Don't show this welcome again</label>
     </div>
   </div>
-
+</div>
+{% set n_you = active|selectattr("now_state", "equalto", "you")|list|length %}
+<button class="prof-dock{% if n_you %} wants{% endif %}" type="button" id="prof-dock" title="Chat with Miss Nancy">
+  <span class="face">{% with vb="68 38 84 92", w=46, h=46 %}{% include "mascot.svg.j2" %}{% endwith %}</span>Ask Miss Nancy{% if n_you %}<span class="badge">{{ n_you }}</span>{% endif %}</button>
+<aside class="chat" id="chat" role="dialog" aria-label="Chat with Miss Nancy">
+  <div class="chat-head">
+    <span class="face">{% with vb="68 38 84 92", w=42, h=42 %}{% include "mascot.svg.j2" %}{% endwith %}</span>
+    <div><b>Miss Nancy</b><span class="sub">{% if active %}{{ active|length }} run{{ 's' if active|length > 1 }} live{% else %}No run live right now{% endif %}</span></div>
+    <button class="x" type="button" id="chat-close" aria-label="Close chat">✕</button>
+  </div>
+  <div class="chat-tabs">
+    <button type="button" class="on" data-view="talk">Chat</button>
+    {% if active %}<button type="button" data-view="details">Run details &amp; approvals</button>{% endif %}
+  </div>
+  <div class="chat-view on" data-view="talk">
+    {% if active|length > 1 %}<div class="runpick" id="runpick"></div>{% endif %}
+    <div class="msgs" id="msgs" aria-live="polite"></div>
+    <div class="chips" id="chips"></div>
+    <div class="ask"><input id="ask-in" maxlength="200" autocomplete="off" placeholder="Ask Miss Nancy anything about DigiFit…"><button type="button" id="ask-send">Send</button></div>
+    <div class="chat-note">Miss Nancy answers from DigiFit's own guide and this page's run data. She sends nothing anywhere; approvals count only when you send them in the assistant chat.</div>
+  </div>
+  <div class="chat-view" data-view="details">
   {% if active %}
   <section id="progress">
     <div class="wrap">
@@ -413,15 +495,77 @@
   </section>
   {% endif %}
 
+  </div>
+</aside>
+<script type="application/json" id="nancy-data">{{ nancy_json|safe }}</script>
+<script type="application/json" id="nancy-kb">{{ nancy_kb_json|safe }}</script>
+<nav class="nav">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="DigiFit home">
+      {% include "logo.svg.j2" %}
+      DigiFit</a>
+    <div class="links">
+      <a href="#top">Start</a>
+      <a href="#runs">Reports</a>
+      <a href="how_it_works.html">How it works</a>
+    </div>
+    {% if active %}
+    <div class="live" id="refreshbar"><span class="dot"></span>
+      <span class="txt" id="refreshmsg" title="Live: this page reloads every 10 seconds while a run is in progress.">Live · reloads every 10 seconds</span>
+      <button class="pill-btn" type="button" id="refreshnow">Refresh now</button></div>
+    {% else %}
+    <div class="live small">Updated {{ built_at[11:16] }}</div>
+    {% endif %}
+  </div>
+</nav>
+
+<main id="top">
+  <div class="wrap">
+    <div class="hero">
+      <h1>Which company today?</h1>
+      <p class="lead">Type a company and press Start. DigiFit finds its public filings, asks you before every download,
+        stops for your review at two checkpoints, and builds the dashboard. You can watch it happen here.</p>
+      <form id="start" autocomplete="off">
+        <div class="search">
+          <label class="seg main"><span class="k">Company</span>
+            <input id="company" placeholder="Search a company, e.g. Trent Limited" maxlength="120" {% if not active %}autofocus{% endif %}></label>
+          <label class="seg"><span class="k">Sector</span>
+            <input id="sector" list="sectors" maxlength="40" placeholder="Suggested for you">
+            <datalist id="sectors">{% for s in sectors %}<option value="{{ s }}">{% endfor %}</datalist></label>
+          <label class="seg"><span class="k">Size</span>
+            <select id="size"><option value="">Suggested for you</option>{% for s in sizes %}<option>{{ s }}</option>{% endfor %}</select></label>
+          <label class="seg"><span class="k">Ownership</span>
+            <select id="ownership"><option value="">Suggested for you</option>{% for s in ownerships %}<option>{{ s }}</option>{% endfor %}</select></label>
+          <label class="seg"><span class="k">Website</span>
+            <input id="domain" maxlength="100" placeholder="company.com"></label>
+          <button type="submit">Start</button>
+        </div>
+        <div class="cats" aria-label="Pick a sector">
+          {% for s in sectors %}<button type="button" class="cat" data-sector="{{ s }}">{{ s|replace('_', ' ') }}</button>{% endfor %}
+        </div>
+        <div class="error" id="err"></div>
+      </form>
+      <div class="reply" id="startreply">
+        <label>Your request <span class="hint" data-copied></span></label>
+        <textarea rows="2" readonly></textarea>
+        <div class="row-actions"><button class="pill-btn" type="button" data-copy>Copy again</button>
+          <span class="small">Paste it into the assistant chat for <code>{{ project_name }}</code> and press Enter.</span></div>
+      </div>
+    </div>
+
+    <div class="how">
+      <div><span class="n">1</span><b>Start</b><span class="small">Miss Nancy confirms sector, size and ownership with you.</span></div>
+      <div><span class="n">2</span><b>Approve downloads</b><span class="small">Only official filings, only what you tick.</span></div>
+      <div><span class="n">3</span><b>Review at checkpoints 1 and 2</b><span class="small">You check every source and every quote.</span></div>
+      <div><span class="n">4</span><b>Dashboard</b><span class="small">Scripts score, diagnose and trace every verdict.</span></div>
+    </div>
+  </div>
+
   <section id="runs">
     <div class="wrap">
-      <div class="sechead"><h2>All runs</h2>
+      <div class="sechead"><h2>Finished reports</h2>
         {% if runs %}
         <div class="filters">
-          <button class="cat on" type="button" data-filter="all">All</button>
-          <button class="cat" type="button" data-filter="active">In progress</button>
-          <button class="cat" type="button" data-filter="ready">Ready</button>
-          <button class="cat" type="button" data-filter="failed">Failed</button>
           <input id="filtertext" type="search" placeholder="Find a company" aria-label="Find a company">
         </div>
         {% endif %}
@@ -431,7 +575,7 @@
         {% for r in runs %}
         {% set kind = 'active' if r.active else ('failed' if r.status == 'FAILED' else 'ready') %}
         {% if r.dashboard %}<a class="listing" data-kind="{{ kind }}" data-name="{{ r.company|lower }}" href="{{ r.dashboard }}" data-abs="{{ r.dashboard_abs }}">
-        {% elif r.active %}<a class="listing" data-kind="{{ kind }}" data-name="{{ r.company|lower }}" href="#run-{{ r.run_id }}">
+        {% elif r.active %}<a class="listing" data-kind="{{ kind }}" data-name="{{ r.company|lower }}" href="#chat" data-chat-run="{{ r.run_id }}">
         {% else %}<div class="listing" data-kind="{{ kind }}" data-name="{{ r.company|lower }}">{% endif %}
           <div class="cover" style="--h:{{ r.hue }}">
             <span class="tag {{ r.status_class }}">{{ r.status|replace('_', ' ') }}</span>
@@ -451,7 +595,7 @@
       </div>
       <p class="empty" id="nomatch" style="display:none">No run matches.</p>
       {% else %}
-      <div class="empty">No runs yet. Type a company above to start the first one.</div>
+      <div class="empty">No finished reports yet. Type a company above to start one; Miss Nancy follows it while it runs.</div>
       {% endif %}
     </div>
   </section>
@@ -459,7 +603,7 @@
 
 <footer>
   <div class="wrap">Built by <code>scripts/build_home.py</code>, rebuilt by every pipeline step. This page runs nothing by itself and sends
-    nothing anywhere; it only writes replies for you to paste into Claude Code. Approvals count only when you send them in the chat.</div>
+    nothing anywhere; it only writes replies for you to paste into the assistant chat. Approvals count only when you send them in the chat.</div>
 </footer>
 <div class="toast" id="toast" role="status"></div>
 
@@ -543,7 +687,7 @@ if (typeof module !== "undefined") module.exports = { buildRequest, cleanDomain,
   function show(box, text) {
     const ta = box.querySelector("textarea"), note = box.querySelector("[data-copied]");
     ta.value = text; box.style.display = "block";
-    const done = ok => { note.textContent = ok ? "— copied" : "— select it and copy (⌘C)"; toast(ok ? "Copied. Paste it into the Claude Code chat." : "Select the text and copy it"); };
+    const done = ok => { note.textContent = ok ? "— copied" : "— select it and copy (⌘C)"; toast(ok ? "Copied. Paste it into the assistant chat." : "Select the text and copy it"); };
     const fallback = () => { ta.focus(); ta.select(); let ok = false; try { ok = document.execCommand("copy"); } catch (e) {} done(ok); };
     if (navigator.clipboard && window.isSecureContext !== false) navigator.clipboard.writeText(text).then(() => done(true), fallback);
     else fallback();
@@ -569,7 +713,7 @@ if (typeof module !== "undefined") module.exports = { buildRequest, cleanDomain,
   function reload() { try { store.setItem("digifit-scroll", String(window.scrollY)); } catch (e) {} location.reload(); }
   if (bar) {
     $("refreshnow").addEventListener("click", reload);
-    setInterval(() => { if (!busy && !document.hidden) reload(); }, 10000);
+    setInterval(() => { if (!busy && !document.hidden && !document.body.classList.contains("tour-open") && !document.body.classList.contains("chat-open")) reload(); }, 10000);
   }
 
   // start form
@@ -651,6 +795,232 @@ if (typeof module !== "undefined") module.exports = { buildRequest, cleanDomain,
   }
   fbtn.forEach(b => b.addEventListener("click", () => { fkind = b.dataset.filter; fbtn.forEach(x => x.classList.toggle("on", x === b)); applyFilter(); }));
   if (ftext) ftext.addEventListener("input", applyFilter);
+})();
+</script>
+<script id="prof-tour">
+// Welcome tour with Miss Nancy. Display only: it stores one flag in this browser and sends nothing anywhere.
+(function () {
+  const KEY = "digifit-tour-done", tour = document.getElementById("tour");
+  if (!tour) return;
+  const steps = [...tour.querySelectorAll(".tour-step")], dots = [...tour.querySelectorAll(".dots i")];
+  const next = tour.querySelector('[data-tour="next"]'), back = tour.querySelector('[data-tour="back"]');
+  const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let i = 0, typing = null;
+  function type(el) {
+    clearInterval(typing);
+    const full = el.dataset.full || (el.dataset.full = el.textContent);
+    if (calm) { el.textContent = full; el.classList.add("done"); return; }
+    el.textContent = ""; el.classList.remove("done"); let k = 0;
+    typing = setInterval(() => { el.textContent = full.slice(0, ++k); if (k >= full.length) { clearInterval(typing); el.classList.add("done"); } }, 18);
+  }
+  function show(n) {
+    i = Math.max(0, Math.min(steps.length - 1, n));
+    steps.forEach((s, k) => s.classList.toggle("on", k === i));
+    dots.forEach((d, k) => d.classList.toggle("on", k === i));
+    back.style.visibility = i ? "visible" : "hidden";
+    next.textContent = i === steps.length - 1 ? "Let's begin" : "Next";
+    const say = steps[i].querySelector(".say"); if (say) type(say);
+  }
+  function open() { document.body.classList.add("tour-open"); show(0); next.focus(); }
+  function close() {
+    clearInterval(typing);
+    document.body.classList.remove("tour-open");
+    try { sessionStorage.setItem(KEY, "1"); if (document.getElementById("tour-never").checked) localStorage.setItem(KEY, "1"); } catch (e) {}
+    const c = document.getElementById("company"); if (c && !document.body.classList.contains("chat-open")) c.focus();
+  }
+  next.addEventListener("click", () => (i === steps.length - 1 ? close() : show(i + 1)));
+  back.addEventListener("click", () => show(i - 1));
+  tour.querySelector('[data-tour="close"]').addEventListener("click", close);
+  window.nancyTour = open;
+  document.addEventListener("keydown", e => {
+    if (!document.body.classList.contains("tour-open")) return;
+    if (e.key === "Escape") close(); else if (e.key === "ArrowRight") next.click(); else if (e.key === "ArrowLeft") show(i - 1);
+  });
+  // shown on every new visit; not again after the 10-second live reloads (same tab session), nor if you ticked "don't show again"
+  let seen = false; try { seen = localStorage.getItem(KEY) === "1" || sessionStorage.getItem(KEY) === "1"; } catch (e) {}
+  if (!seen && (!location.hash || location.hash === "#top")) open();   // a link to a section (e.g. #runs) goes straight there
+})();
+</script>
+<script id="nancy-chat">
+// Miss Nancy's chat. Scripted answers from the run data embedded in this page (#nancy-data). No AI, no network:
+// every message is built here and inserted as text, never as HTML.
+(function () {
+  const body = document.body, chat = document.getElementById("chat");
+  if (!chat) return;
+  const RUNS = JSON.parse(document.getElementById("nancy-data").textContent || "[]");
+  const KB = JSON.parse(document.getElementById("nancy-kb").textContent || "{}");
+  const msgs = document.getElementById("msgs"), chipsBox = document.getElementById("chips"), input = document.getElementById("ask-in");
+  const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const EXPLAIN = {
+    CREATED: "I've set up a folder for this company. Next I look for its public documents.",
+    SOURCING: "I'm finding the company's official documents: annual report, sustainability report, call transcripts, investor slides, and a few news articles from trusted publishers. I download only what you approve.",
+    CP1_PENDING: "Checkpoint 1. You look at every document I found and approve or reject it. Nothing is read until you do.",
+    EXTRACTING: "I'm reading the approved pages and copying exact quotes that answer each small question. A script then checks every quote word for word against its page.",
+    CP2_PENDING: "Checkpoint 2. You accept, reject or change each quote. Only accepted quotes are scored.",
+    SCORING: "Fixed rules turn the accepted quotes into scores for the six frameworks. No opinions at this step, not even mine.",
+    DIAGNOSING: "The rules look for problems, pick options to fix them, and check that every finding traces back to a page.",
+    REPORT_READY: "The report is ready. Open the dashboard from the list of runs."
+  };
+  let run = RUNS.find(r => r.now_state === "you") || RUNS[0], started = false;
+
+  function bubble(who, text, action) {
+    const m = document.createElement("div"); m.className = "msg " + who; m.textContent = text;
+    if (action) { const b = document.createElement("button"); b.type = "button"; b.className = "act"; b.textContent = action.label;
+      b.addEventListener("click", action.run); m.appendChild(document.createElement("br")); m.appendChild(b); }
+    msgs.appendChild(m); msgs.scrollTop = msgs.scrollHeight;
+  }
+  function say(text, action) {
+    if (calm) return bubble("her", text, action);
+    const t = document.createElement("div"); t.className = "msg her typing"; t.textContent = "• • •"; msgs.appendChild(t);
+    msgs.scrollTop = msgs.scrollHeight;
+    setTimeout(() => { t.remove(); bubble("her", text, action); }, 450 + Math.min(900, text.length * 6));
+  }
+  const stage = r => r.progress.find(s => s.state === "you") || r.progress.find(s => s.state === "now") || r.progress[r.progress.length - 1];
+  const nWait = r => r.waits.downloads + r.waits.cp1 + r.waits.cp2;
+  function openDetails(tab) {
+    view("details");
+    const card = document.getElementById("run-" + run.id); if (!card) return;
+    const b = card.querySelector('.tab[data-tab="' + tab + '"]'); if (b) b.click();
+    card.scrollIntoView({ block: "start" });
+  }
+  const A = {
+    status(r) {
+      const s = stage(r);
+      return [`${r.company} is ${r.pct}% done. Right now: ${s.label}${s.state === "you" ? " (waiting for you)" : ""}.`
+        + (s.detail ? `\n${s.detail}.` : "") + `\n\n${EXPLAIN[s.key] || ""}`];
+    },
+    needs(r) {
+      if (!nWait(r)) return ["Nothing from you right now. I'll be busy for a bit; come back and ask me again."];
+      const parts = [];
+      if (r.waits.downloads) parts.push(`${r.waits.downloads} document download${r.waits.downloads > 1 ? "s" : ""} to approve`);
+      if (r.waits.cp1) parts.push(`${r.waits.cp1} document${r.waits.cp1 > 1 ? "s" : ""} to review at Checkpoint 1`);
+      if (r.waits.cp2) parts.push(`${r.waits.cp2} quote${r.waits.cp2 > 1 ? "s" : ""} to review at Checkpoint 2`);
+      return [`For ${r.company} I need: ${parts.join("; ")}.\nTick what you agree with in the list; it writes a reply for you to paste into the assistant chat. Only that chat message counts.`,
+        { label: "Open the approval list", run: () => openDetails("approve") }];
+    },
+    stages(r) {
+      const mark = { done: "✓", you: "→ you:", now: "→ now:", todo: "·" };
+      return [r.progress.map(s => `${mark[s.state] || "·"} ${s.label}`).join("\n")];
+    },
+    recent(r) {
+      if (!r.activity.length) return ["Nothing has happened yet on this run."];
+      return ["Latest steps:\n" + r.activity.slice(0, 5).map(a => `${a.at}  ${a.text}`).join("\n"),
+        { label: "See the full activity", run: () => openDetails("activity") }];
+    },
+    company(r) {
+      const b = r.brief;
+      if (!b || b.status !== "ok" || !b.sections.length) return [`I don't have a background note on ${r.company} yet.`];
+      const s = b.sections.slice(0, 2).map(x => `${x.title}: ${x.text}`).join("\n\n");
+      return [`A quick background on ${r.company} (written by a free AI model from ${b.basis === "sources" ? "this run's own documents" : "general knowledge, so it may be out of date"}; it is not evidence and is never scored):\n\n${s}`,
+        { label: "Read the whole note", run: () => openDetails("brief") }];
+    },
+    explain(r) { const s = stage(r); return [`About "${s.label}": ${EXPLAIN[s.key] || "This is one of the eight steps of a run."}`]; },
+    insufficient() { return ["If no accepted quote answers a question, I mark it \"not enough evidence\". That is never the same as a zero: missing is not absent."]; },
+    tour() { setTimeout(() => window.nancyTour && window.nancyTour(), 300); return ["Let's go through it again."]; }
+  };
+  // what Miss Nancy knows about DigiFit itself: works with or without a live run
+  const T = {
+    who: () => ["I'm Nancy, a digital transformation consultant. I run DigiFit: I read a listed company's public documents and tell you whether the way it is organised can deliver its digital strategy, and where it falls short."],
+    about: () => ["DigiFit answers one question about a listed company: is the way it is organised able to deliver its digital strategy, and where does it fall short?\n\nIt reads the company's own documents, pulls out exact quotes with their page, and lets fixed rules (not opinion) turn them into scores, problems found and options to fix them."],
+    how: () => ["Eight steps:\n1. Find documents: official filings first, then trusted news.\n2. You approve the documents (checkpoint 1).\n3. Pull out exact quotes, with the page.\n4. A script checks every quote word for word.\n5. Each quote is rated: how trustworthy the source is, and whether it is a fact, a company claim, an outside view or an inference.\n6. You approve the quotes (checkpoint 2).\n7. Fixed rules weigh and score them.\n8. Rules find the problems and options, and the report traces each one to a page.",
+      { label: "Open How it works", run: () => { location.href = "how_it_works.html"; } }],
+    frameworks: () => ["I answer six big questions:\n" + KB.frameworks.map((f, i) => `${i + 1}. ${f.question} (${f.name})`).join("\n") + "\n\nAsk me about any one of them, for example \"how is structure worked out?\""],
+    evidence: () => ["Every approved quote gets two labels.\n\nHow trustworthy the source is: tier 1 official filings (annual report, sustainability report), tier 2 the company's own calls and slides, tier 3 trusted news and analysts, tier 4 employee reviews (always low).\n\nWhat kind of evidence it is: a fact (must be disclosed by law), a company claim (plans, ambitions), an outside view (news, analysts) or an inference (never scored alone).\n\nConfidence: High needs a fact backed by two different kinds of document; Medium needs a fact, or two company claims that agree; anything weaker is Low. When quotes disagree, the more trustworthy source wins."],
+    checkpoints: () => ["Nothing moves without you. Checkpoint 1: you approve or reject every document I found. Checkpoint 2: you accept, reject or change every quote, including its level and evidence type. Only then do the rules score anything."],
+    problems: () => ["The rules look for these problems:\n" + KB.rules.map(r => "• " + r.plain).join("\n") + "\n\nAsk me about one of them to hear when it is flagged."],
+    reports: () => KB.reports.length
+      ? ["Finished reports:\n" + KB.reports.map(r => `• ${r.company}: ${r.posture || "?"}, readiness ${r.readiness || "?"}, verdict ${r.verdict || "?"}`).join("\n"),
+         { label: "Open " + KB.reports[0].company, run: () => { location.href = KB.reports[0].href; } }]
+      : ["No finished reports yet. Start one from the search bar."],
+    start: () => ["Type the company's name in the search bar at the top and press Start. If you know them, add the sector, size, ownership and website; if not, they are suggested for you to confirm. Then I'll find the documents and ask you before downloading anything.",
+      { label: "Take me to the search bar", run: () => { close(); const c = document.getElementById("company"); if (c) { c.scrollIntoView({ block: "center" }); c.focus(); } } }],
+    pdf: () => ["Open a finished report and press \"Pack & print / save as PDF\". I pack it into an envelope, then your browser's print window opens; choose \"Save as PDF\". The envelope becomes the cover page."],
+    privacy: () => ["This page sends nothing anywhere: it only shows what is already on your computer. Documents are downloaded only after you approve each one, and only from official company or exchange sites or trusted publishers. Paywalled or confidential material is never used."],
+    insufficient2: () => A.insufficient(),
+    hello: () => [run ? `Hello! ${run.company} is ${run.pct}% done. Ask me about it, or about DigiFit.` : "Hello! Nothing is running right now. Ask me anything about DigiFit, or about a finished report."],
+    thanks: () => ["You're welcome. I'm here whenever you need me."]
+  };
+  function fwAnswer(q) {
+    const f = KB.frameworks.find(x => new RegExp(x.kw, "i").test(q));
+    return f ? [`${f.question} (${f.name})\n\nHow it is worked out: ${f.how}`] : null;
+  }
+  function ruleAnswer(q) {
+    const words = s => s.toLowerCase().split(/[^a-z]+/).filter(w => w.length > 4);
+    const ql = q.toLowerCase();
+    const r = KB.rules.find(x => words(x.plain).filter(w => ql.includes(w)).length >= 2);
+    return r ? [`"${r.plain}": ${r.what}`] : null;
+  }
+  const CHIPS = [["What's happening now?", "status"], ["What do you need from me?", "needs"], ["Which steps are left?", "stages"],
+                 ["What happened recently?", "recent"], ["Tell me about the company", "company"], ["Explain this step", "explain"], ["Replay the tour", "tour"]];
+  const ROUTES = [[/need|approv|wait|me\b|todo|to do|tick/i, "needs"], [/left|steps|stage|remain|how long|next/i, "stages"],
+                  [/recent|happen(ed)?|log|activity|latest/i, "recent"], [/compan|about|brief|background|who/i, "company"],
+                  [/explain|mean|why|what is this/i, "explain"], [/insufficient|zero|missing|evidence/i, "insufficient"],
+                  [/tour|help|start over|guide/i, "tour"], [/now|status|progress|doing|where|done|percent|%/i, "status"]];
+  function answer(intent) {
+    if (T[intent]) { const [text, action] = T[intent](); return say(text, action); }
+    if (!run && intent !== "tour" && intent !== "insufficient")
+      return say("No run is live right now, so I can't answer that one. Ask me about DigiFit itself, or start a company from the search bar and I'll follow it here with you.");
+    const [text, action] = A[intent](run); say(text, action);
+  }
+  function ask(label, intent) { bubble("me", label); answer(intent); }
+  function chips() {
+    chipsBox.textContent = "";
+    const list = run ? CHIPS.concat([["What is DigiFit?", "about"]])
+      : [["What is DigiFit?", "about"], ["How does it work?", "how"], ["The six questions", "frameworks"], ["How is evidence rated?", "evidence"],
+         ["Problems it looks for", "problems"], ["Finished reports", "reports"], ["How do I start?", "start"], ["Replay the tour", "tour"]];
+    list.forEach(([label, k]) => {
+      const b = document.createElement("button"); b.type = "button"; b.textContent = label; b.addEventListener("click", () => ask(label, k));
+      chipsBox.appendChild(b);
+    });
+  }
+  function greet() {
+    if (!run) return say("Hello! I'm Nancy. Nothing is running right now, so ask me anything about DigiFit: how it works, the six questions, how evidence is rated, or the finished reports.");
+    const s = stage(run), w = nWait(run);
+    say(`Hello! ${run.company} is ${run.pct}% done and is at "${s.label}".` +
+        (w ? ` I'm waiting for you: ${w} item${w > 1 ? "s" : ""} to approve.` : " Nothing needs you right now."),
+        w ? { label: "Show me what to approve", run: () => openDetails("approve") } : null);
+  }
+  function view(name) {
+    chat.querySelectorAll(".chat-tabs button").forEach(b => b.classList.toggle("on", b.dataset.view === name));
+    chat.querySelectorAll(".chat-view").forEach(v => v.classList.toggle("on", v.dataset.view === name));
+  }
+  const pick = document.getElementById("runpick");
+  function picks() {
+    if (!pick) return; pick.textContent = "";
+    RUNS.forEach(r => { const b = document.createElement("button"); b.type = "button"; b.textContent = r.company + (r.now_state === "you" ? " •" : "");
+      b.classList.toggle("on", r === run); b.addEventListener("click", () => { run = r; picks(); bubble("me", r.company); greet(); }); pick.appendChild(b); });
+  }
+  function open(runId) {
+    if (runId) { const r = RUNS.find(x => x.id === runId); if (r && r !== run) { run = r; if (started) { picks(); greet(); } } }
+    body.classList.add("chat-open"); view("talk");
+    if (!started) { started = true; picks(); chips(); greet(); }
+    setTimeout(() => input.focus(), 50);
+  }
+  function close() { body.classList.remove("chat-open"); }
+  document.getElementById("prof-dock").addEventListener("click", () => open());
+  document.getElementById("chat-close").addEventListener("click", close);
+  chat.querySelectorAll(".chat-tabs button").forEach(b => b.addEventListener("click", () => view(b.dataset.view)));
+  function send() {
+    const q = input.value.trim(); if (!q) return; input.value = ""; bubble("me", q);
+    const TOOL = [[/^(hi|hello|hey|namaste|good (morning|afternoon|evening))\b/i, "hello"], [/thank/i, "thanks"],
+                  [/who are you|your name|about you|nancy/i, "who"], [/what is digifit|what does (it|digifit) do|purpose|what is this tool|why digifit/i, "about"],
+                  [/how (does|do) (it|digifit|this|you) work|steps of|journey|process|workflow/i, "how"],
+                  [/six questions|frameworks?|big questions/i, "frameworks"],
+                  [/credib|trust|tier|fact|opinion|claim|confidence|rate|rating|weigh/i, "evidence"],
+                  [/checkpoint|cp1|cp2|review|approve documents|approve quotes/i, "checkpoints"],
+                  [/problem|misfit|rules?\b|flag/i, "problems"], [/report|finished|ready|results?/i, "reports"],
+                  [/how (do|can) i (start|begin|run)|new company|start a/i, "start"], [/pdf|print|download the report|envelope/i, "pdf"],
+                  [/privacy|send|data|internet|network|safe|secure|paywall/i, "privacy"]];
+    const specific = ruleAnswer(q) || fwAnswer(q);
+    if (specific && !/^(hi|hello|thank)/i.test(q)) return say(specific[0]);
+    const hit = (run ? ROUTES.concat(TOOL) : TOOL).find(([rx]) => rx.test(q));
+    if (hit) answer(hit[1]);
+    else say("I didn't catch that. I can explain what DigiFit is, how it works, the six questions, how evidence is rated, the problems the rules look for, the finished reports, how to start a company or get a PDF" + (run ? ", and how the live run is going." : "."));
+  }
+  document.getElementById("ask-send").addEventListener("click", send);
+  input.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); send(); } });
+  document.querySelectorAll("[data-chat-run]").forEach(a => a.addEventListener("click", e => { e.preventDefault(); open(a.dataset.chatRun); }));
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && body.classList.contains("chat-open") && !body.classList.contains("tour-open")) close(); });
 })();
 </script>
 </body>

@@ -47,6 +47,12 @@ def run():
                     host = urllib.parse.urlparse(url).hostname or ""
                     if not any(host == d or host.endswith("." + d) for d in allowed):
                         probs.append(f"domain {host or '(none)'} not in allow-list")
+            if s["tier"] == 3 and s["doc_type"] in cfg.get("tier_3_web_doc_types", []) and url.startswith("http"):
+                host = urllib.parse.urlparse(url).hostname or ""
+                cred = {pr.get("url"): pr.get("credibility", "") for pr in (r.load("download_proposals.json", []) or [])}
+                if not any(host == d or host.endswith("." + d) for d in cfg.get("credible_domains_tier_3", [])) \
+                        and not str(cred.get(url, "")).startswith("reason:"):
+                    probs.append(f"{host} not a credible publisher and no reason recorded")
             if probs:
                 fails.append(f"{r.id}/{s['id']} {s['title'][:40]}: " + "; ".join(probs))
             else:

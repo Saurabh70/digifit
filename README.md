@@ -2,7 +2,7 @@
 
 DigiFit asks one question about an Indian listed company: **can its organisation design deliver the digital strategy it has committed to, and where does it fall short?** The full design is the group report in `spec/SecB_Group10.docx`.
 
-**Architecture in one line:** Claude Code is the master agent. There is no server, no database, no API key and no build step. The project is a folder of Claude Code skills, plain Python scripts and JSON files. Claude finds sources, extracts verbatim quotes and writes option explanations. **Every score, posture, rule firing, severity, verdict and option selection comes from a Python script.** Two human checkpoints (CP1 sources, CP2 evidence cards) are the only way forward.
+**Architecture in one line:** The AI assistant is the master agent. There is no server, no database, no API key and no build step. The project is a folder of AI assistant skills, plain Python scripts and JSON files. The AI assistant finds sources, extracts verbatim quotes and writes option explanations. **Every score, posture, rule firing, severity, verdict and option selection comes from a Python script.** Two human checkpoints (CP1 sources, CP2 evidence cards) are the only way forward.
 
 ## Quick start
 
@@ -17,12 +17,12 @@ DigiFit asks one question about an Indian listed company: **can its organisation
 open runs/RUN-companyx-synthetic/dashboard.html                   # double-click works too
 ```
 
-A live run: in Claude Code, say **"run DigiFit on Trent Limited"**. Claude follows `.claude/skills/digifit-run/SKILL.md` and stops at CP1 and CP2 for you.
+A live run: in the assistant chat, say **"run DigiFit on Trent Limited"**. The AI assistant follows `.claude/skills/digifit-run/SKILL.md` and stops at CP1 and CP2 for you.
 
 ## What needs the internet
 
 - `dashboard.html` and `showcase.html` open from disk and work offline. Only the **Mermaid diagrams** (and syntax colouring in the showcase) load from `cdn.jsdelivr.net`. Offline, the page says so and shows the diagram source; every count is also in a table.
-- `scripts/fetch_source.py` downloads one URL the user approved. No other script touches the network (`tests/test_guards.py` enforces this). No script imports `anthropic`.
+- `scripts/fetch_source.py` downloads one URL the user approved. With `--discover <page>` it reads one official listing page and lists the document links on it (`discovered_links.json`); news and other web pages are turned into clean text by `scripts/webtext.py`, and `propose_downloads.py` refuses news from a site that is not on the credible-publisher list unless a reason is given. No other script touches the network (`tests/test_guards.py` enforces this). No script imports an AI vendor SDK.
 
 ## The run folder (`runs/<run_id>/` — the "database")
 
@@ -43,7 +43,7 @@ State machine: `CREATED → SOURCING → CP1_PENDING → EXTRACTING → CP2_PEND
 
 ## Honest limits
 
-- **Eval 2 (tagging) is not perfectly reproducible.** Tags are proposed by Claude in a chat session, so the same document can get slightly different tags on another run. That is exactly why every card passes the human CP2. The gold tags must be coded by two group members (`evals/gold/README.md`); until then Eval 2 reports PENDING.
+- **Eval 2 (tagging) is not perfectly reproducible.** Tags are proposed by the AI assistant in a chat session, so the same document can get slightly different tags on another run. That is exactly why every card passes the human CP2. The gold tags must be coded by two group members (`evals/gold/README.md`); until then Eval 2 reports PENDING.
 - "Company X" is **synthetic**: every page that shows it carries a "SYNTHETIC — illustration only" banner.
 - Spec gaps and the defaults chosen are listed in `docs/OPEN_QUESTIONS.md`; deviations from the report in `docs/SPEC_DIFFS.md`; proof for each build phase in `docs/VERIFY.md`.
 
@@ -58,4 +58,4 @@ about the company and its digital transformation, written by a free OpenRouter m
 Key: `OPENROUTER_API_KEY=sk-or-…` in `.env` (mode 600). Model: `config/llm.yaml` (`auto-free` + two fallbacks).
 The brief is **not evidence**: no pipeline script reads `company_brief.json` (tests/test_brief.py), it never changes the
 run's status, and a failure (rate limit, no key) only means the tab says it could not be written. Evidence extraction,
-option explanations and all approvals stay with Claude in the chat.
+option explanations and all approvals stay with the AI assistant in the chat.
