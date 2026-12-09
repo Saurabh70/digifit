@@ -1,0 +1,284 @@
+{
+  "miles_snow": {
+    "result": "Analyzer",
+    "posture_sum": 4,
+    "indicators_used": [
+      "IN-01",
+      "IN-02",
+      "IN-03"
+    ],
+    "calculation": "IN-01=2 + IN-02=1 + IN-03=1 = 4 → Analyzer (Reactor test: IN-01=2, IN-04=INSUFFICIENT → not Reactor)",
+    "inputs": {
+      "IN-01": 2,
+      "IN-02": 1,
+      "IN-03": 1,
+      "IN-04": "INSUFFICIENT"
+    },
+    "confidence": "Low",
+    "required_profile": {
+      "centralisation": "Medium",
+      "coordination": "Plans plus cross-functional teams",
+      "digital_housing": "Structural ambidexterity",
+      "structure_target": "mixed"
+    },
+    "computed_at": "2026-12-09T06:40:23+05:30"
+  },
+  "thompson": {
+    "result": "required 2, actual INSUFFICIENT",
+    "required": 2,
+    "actual": null,
+    "actual_lower_bound": null,
+    "indicators_used": [
+      "IN-05"
+    ],
+    "calculation": "required: IN-05=1 → 2 (sequential / plans); actual: IN-06=INSUFFICIENT, IN-07=INSUFFICIENT, IN-08=INSUFFICIENT → INSUFFICIENT",
+    "inputs": {
+      "IN-05": 1,
+      "IN-06": "INSUFFICIENT",
+      "IN-07": "INSUFFICIENT",
+      "IN-08": "INSUFFICIENT"
+    },
+    "confidence": "Medium",
+    "computed_at": "2026-12-09T06:40:23+05:30"
+  },
+  "structure": {
+    "result": "mixed",
+    "average": 2.0,
+    "dimensions": {
+      "centralisation": 2,
+      "formalisation": 3,
+      "hierarchy": null,
+      "role_flexibility": null,
+      "digital_proximity": 1
+    },
+    "posture_target": 2,
+    "furthest_dimension": "formalisation",
+    "indicators_used": [
+      "IN-10",
+      "IN-11",
+      "IN-09"
+    ],
+    "calculation": "centralisation(IN-10)=2, formalisation(IN-11)=3, hierarchy(IN-12)=INSUFFICIENT, role_flexibility(IN-13)=INSUFFICIENT, digital_proximity(IN-09)=1 → (2+3+1)/3 = 2.0 → mixed; posture target 2; furthest from target: formalisation (3)",
+    "inputs": {
+      "IN-09": 2,
+      "IN-10": 1,
+      "IN-11": 0,
+      "IN-12": "INSUFFICIENT",
+      "IN-13": "INSUFFICIENT"
+    },
+    "dimension_map": {
+      "centralisation": "IN-10",
+      "formalisation": "IN-11",
+      "hierarchy": "IN-12",
+      "role_flexibility": "IN-13",
+      "digital_proximity": "IN-09"
+    },
+    "confidence": "Low",
+    "computed_at": "2026-12-09T06:40:23+05:30"
+  },
+  "ambidexterity": {
+    "result": "INSUFFICIENT",
+    "indicators_used": [
+      "IN-14",
+      "IN-15"
+    ],
+    "calculation": "Structural (IN-14=2 and IN-15≥1): IN-14=1, IN-15=2 → false; Integrated (IN-14≤1 and IN-16=2): IN-16=INSUFFICIENT → unknown → class undecided because of missing evidence → INSUFFICIENT",
+    "inputs": {
+      "IN-14": 1,
+      "IN-15": 2,
+      "IN-16": "INSUFFICIENT",
+      "IN-22": "INSUFFICIENT"
+    },
+    "confidence": "Insufficient",
+    "computed_at": "2026-12-09T06:40:23+05:30"
+  },
+  "kotter": {
+    "result": "change",
+    "stages": {
+      "S1": null,
+      "S2": 0,
+      "S3": 0,
+      "S4": 1,
+      "S5": null,
+      "S6": 2,
+      "S7": null,
+      "S8": null
+    },
+    "phase_averages": {
+      "unfreeze": 0.3,
+      "change": 2.0,
+      "refreeze": null
+    },
+    "missing": [
+      "S2",
+      "S3"
+    ],
+    "not_evidenced": [
+      "S1",
+      "S5",
+      "S7",
+      "S8"
+    ],
+    "avg_S1_S3": 0.0,
+    "avg_S6_S8": 2.0,
+    "calculation": "unfreeze: S1=INSUFFICIENT, S2=0, S3=0, S4=1 → avg 0.3; change: S5=INSUFFICIENT, S6=2, S7=INSUFFICIENT → avg 2.0; refreeze: S8=INSUFFICIENT → avg INSUFFICIENT → current phase = change",
+    "stage_map": {
+      "S1": "IN-17",
+      "S2": "IN-18",
+      "S3": "IN-19",
+      "S4": "IN-20",
+      "S5": null,
+      "S6": "IN-21",
+      "S7": null,
+      "S8": "IN-22"
+    },
+    "indicators_used": [
+      "IN-18",
+      "IN-19",
+      "IN-20",
+      "IN-21"
+    ],
+    "inputs": {
+      "IN-17": "INSUFFICIENT",
+      "IN-18": 0,
+      "IN-19": 0,
+      "IN-20": 1,
+      "IN-21": 2,
+      "IN-22": "INSUFFICIENT"
+    },
+    "confidence": "Low",
+    "computed_at": "2026-12-09T06:40:23+05:30"
+  },
+  "lewin": {
+    "result": "Moderate",
+    "drivers_total": 11,
+    "restraints_total": 10,
+    "net": 1,
+    "calculation": "drivers [EV-009(IN-23)=3 + EV-010(IN-23)=2 + EV-042(IN-23)=2 + EV-043(IN-23)=2 + EV-044(IN-23)=2] = 11; restraints [EV-011(IN-24)=2 + EV-012(IN-24)=2 + EV-035(IN-25)=3 + EV-036(IN-25)=2 + EV-037(IN-25)=1] = 10; drivers 11 − restraints 10 = +1 → Moderate",
+    "forces": [
+      {
+        "card_id": "EV-009",
+        "indicator_id": "IN-23",
+        "side": "driver",
+        "anchor": "high",
+        "tier": 1,
+        "has_number": true,
+        "strength": 3,
+        "quote": "Furthermore, aggressive competitor tactics—such as eliminating user handling fees and lowering delivery fee thresholds—exert strong pricing pressure, triggering risk of customer migration or heightened monthly inactivity on our B2C marketplaces."
+      },
+      {
+        "card_id": "EV-010",
+        "indicator_id": "IN-23",
+        "side": "driver",
+        "anchor": "mid",
+        "tier": 1,
+        "has_number": false,
+        "strength": 2,
+        "quote": "The compliance landscape has become increasingly demanding following the notification of new centralized Labor Codes which introduced rigid system obligations and social security fund contributions for our fleet."
+      },
+      {
+        "card_id": "EV-042",
+        "indicator_id": "IN-23",
+        "side": "driver",
+        "anchor": "high",
+        "tier": 3,
+        "has_number": false,
+        "strength": 2,
+        "quote": "Notably, ecommerce giants Flipkart and Amazon have stepped up investments to scale their quick commerce platforms, further increasing the competition in the segment, where Blinkit competes with Instamart and Zepto, over the past few quarters."
+      },
+      {
+        "card_id": "EV-043",
+        "indicator_id": "IN-23",
+        "side": "driver",
+        "anchor": "high",
+        "tier": 3,
+        "has_number": false,
+        "strength": 2,
+        "quote": "The food delivery segment has seen increased competition over the past few quarters with the launch of new platforms such as Swiggy-backed Toing and Rapido's Ownly, which have relied on lower commissions and delivery fees to attract customers."
+      },
+      {
+        "card_id": "EV-044",
+        "indicator_id": "IN-23",
+        "side": "driver",
+        "anchor": "mid",
+        "tier": 3,
+        "has_number": false,
+        "strength": 2,
+        "quote": "Eternal founder Deepinder Goyal has downplayed concerns that artificial intelligence-led chat platforms from major tech players like Google and Amazon could pose a threat to the company’s core businesses."
+      },
+      {
+        "card_id": "EV-011",
+        "indicator_id": "IN-24",
+        "side": "restraint",
+        "anchor": "high",
+        "tier": 1,
+        "has_number": false,
+        "strength": 2,
+        "quote": "Labor volatility, underscored by nationwide or regional gig worker strikes orchestrated by platform unions over social security structures, presents an immediate threat to last-mile fulfillment continuity and order volumes."
+      },
+      {
+        "card_id": "EV-012",
+        "indicator_id": "IN-24",
+        "side": "restraint",
+        "anchor": "mid",
+        "tier": 1,
+        "has_number": true,
+        "strength": 2,
+        "quote": "Similarly, supply chain constraints across our B2B verticals—driven by intensive competitive hiring and high turnover among warehouse personnel seeking aggressive payout structures—can restrict our ability to reliably fulfill demand during peak business windows."
+      },
+      {
+        "card_id": "EV-035",
+        "indicator_id": "IN-25",
+        "side": "restraint",
+        "anchor": "high",
+        "tier": 1,
+        "has_number": true,
+        "strength": 3,
+        "quote": "Table: Turnover rate for permanent employees and workers → Permanent Employees / Total* = 54.02%"
+      },
+      {
+        "card_id": "EV-036",
+        "indicator_id": "IN-25",
+        "side": "restraint",
+        "anchor": "mid",
+        "tier": 1,
+        "has_number": false,
+        "strength": 2,
+        "quote": "*The above attrition numbers include employee exits on account of (a) inter-company movements from Eternal to its subsidiaries and (b) exits in our frontline personnel category (primarily including sales, customer support and logistics functions), which account for a large part of our exits."
+      },
+      {
+        "card_id": "EV-037",
+        "indicator_id": "IN-25",
+        "side": "restraint",
+        "anchor": "low",
+        "tier": 1,
+        "has_number": true,
+        "strength": 1,
+        "quote": "Table: Details of training given to employees and workers → Total / % (C/A) = 98.04%"
+      }
+    ],
+    "largest_restraint": {
+      "card_id": "EV-035",
+      "indicator_id": "IN-25",
+      "side": "restraint",
+      "anchor": "high",
+      "tier": 1,
+      "has_number": true,
+      "strength": 3,
+      "quote": "Table: Turnover rate for permanent employees and workers → Permanent Employees / Total* = 54.02%"
+    },
+    "indicators_used": [
+      "IN-23",
+      "IN-24",
+      "IN-25"
+    ],
+    "inputs": {
+      "IN-23": 1,
+      "IN-24": 1,
+      "IN-25": 0,
+      "IN-26": "INSUFFICIENT"
+    },
+    "confidence": "Low",
+    "computed_at": "2026-12-09T06:40:23+05:30"
+  }
+}
