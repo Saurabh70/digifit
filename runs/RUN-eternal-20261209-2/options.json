@@ -1,0 +1,100 @@
+{
+  "by_rule": [
+    {
+      "rule": "R3",
+      "verdict": "Ambidexterity gap",
+      "severity": "Medium",
+      "selection_note": "2 of 3 options fit",
+      "variables": {
+        "posture": "Analyzer",
+        "structure": "mixed",
+        "ownership": "private",
+        "sector": "ecommerce",
+        "misfit_count": 1
+      },
+      "rule_inputs": [
+        {
+          "label": "posture",
+          "value": "Analyzer",
+          "indicator_ids": [
+            "IN-01",
+            "IN-02",
+            "IN-03"
+          ]
+        },
+        {
+          "label": "ambidexterity",
+          "value": "None",
+          "indicator_ids": [
+            "IN-14",
+            "IN-15",
+            "IN-16",
+            "IN-22"
+          ]
+        }
+      ],
+      "accepted_cards": [
+        "EV-001",
+        "EV-002",
+        "EV-003",
+        "EV-007",
+        "EV-013",
+        "EV-018",
+        "EV-019",
+        "EV-024",
+        "EV-025",
+        "EV-026",
+        "EV-030",
+        "EV-031",
+        "EV-032",
+        "EV-038",
+        "EV-039",
+        "EV-040",
+        "EV-041",
+        "EV-045",
+        "EV-046",
+        "EV-048",
+        "EV-049",
+        "EV-050",
+        "EV-051"
+      ],
+      "options": [
+        {
+          "id": "OP-02",
+          "name": "Digital embedded in business units",
+          "fits_when": "Analyzer with decent horizontal links",
+          "fits_when_expr": "posture == 'Analyzer' and structure in ['organic', 'mixed']",
+          "fit_confirmed": true,
+          "label": "",
+          "benefit": "Ownership and scale",
+          "risk": "Core can starve digital",
+          "assumptions": "Business units already cooperate across functions; unit heads will own digital targets",
+          "explanation": {
+            "text": "Eternal already runs its digital businesses as separate units with their own apps and leaders, for example District moving into its own subsidiary (EV-045) and the AI business Nugget moving into another (EV-041), while Hyperpure acts as a sourcing engine for Blinkit (EV-049). Embedding digital ownership inside each business unit builds on this: unit heads would own digital targets, which gives ownership and scale. The risk is that the core businesses take resources from newer digital work, and it assumes the units already cooperate across functions.",
+            "ai_written": true,
+            "ai_log_id": "AI-0131",
+            "at": "2026-12-09T06:49:39+05:30"
+          }
+        },
+        {
+          "id": "OP-03",
+          "name": "Contextual ambidexterity through incentives",
+          "fits_when": "Leaders can reset incentives",
+          "fits_when_expr": "ownership != 'psu'",
+          "fit_confirmed": true,
+          "label": "",
+          "benefit": "Little disruption",
+          "risk": "Slow",
+          "assumptions": "Leaders control pay and KPIs; ownership does not block incentive redesign",
+          "explanation": {
+            "text": "The remuneration policy links senior managers' variable pay to company, business, individual and strategic performance but names no digital measure (EV-051), even though the company sets clear digital growth targets such as about 3,000 stores by Mar-27 (EV-001) and $3 billion NOV for District by FY30 (EV-046). Adding digital targets to leaders' pay and KPIs would push both running and exploring the business with little disruption. It is slower to show results, and it assumes leaders control pay and KPIs, which a company that is not state-owned can change.",
+            "ai_written": true,
+            "ai_log_id": "AI-0133",
+            "at": "2026-12-09T06:49:44+05:30"
+          }
+        }
+      ]
+    }
+  ],
+  "computed_at": "2026-12-09T06:49:29+05:30"
+}

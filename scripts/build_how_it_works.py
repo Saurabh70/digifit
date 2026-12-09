@@ -41,6 +41,8 @@ def render(d: dict) -> str:
 def main():
     OUT.write_text(render(data()))
     print(f"Wrote {OUT}")
+    import build_explainer                 # its sister page ("Why it works") reads the same config, so keep both current
+    print(f"Wrote {build_explainer.build()['path']}")
 
 
 if __name__ == "__main__":

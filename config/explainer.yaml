@@ -1,0 +1,170 @@
+# Text for "Why it works" (explainer.html, built by scripts/build_explainer.py).
+# Display only: no script reads this file to score, decide or check anything.
+# Formulas, thresholds and numbers on the page are NOT written here; the build script reads them from
+# config/rules.yaml, config/context_modifiers.yaml, config/indicator_library.csv and the run folders.
+# Q&A answers may use {{ ... }} placeholders; they are filled from the same config at build time.
+
+frameworks:
+  miles_snow:
+    theory: "Miles and Snow (1978), strategy types"
+    construct: "Strategic posture: how hard the company is pushing into new digital ground"
+    core_idea: "Firms tend to fall into four strategy types. Prospectors look for new products and markets first. Defenders protect a narrow, efficient core. Analyzers do both: they defend the core and follow into new areas once others have shown they work. Reactors have no consistent strategy."
+    hypothesis: "What a company says it will achieve in digital (targets, launches, how leaders frame digital) shows which type it is aiming for. Each type needs a different organisation design, so the type sets the bar every other framework is judged against."
+    why_here: "This is the 'demand' side. It tells us what the organisation design must be able to deliver."
+  thompson:
+    theory: "Thompson (1967), interdependence and coordination"
+    construct: "Coordination fit: does the way teams work together match how tightly the digital work ties them together?"
+    core_idea: "Work can tie units together in three ways. Pooled: each unit works alone and shares resources, so rules are enough. Sequential: one unit's output is the next unit's input, so plans and schedules are needed. Reciprocal: units keep passing work back and forth, so they need mutual adjustment: joint teams, liaison roles, shared goals."
+    hypothesis: "Big digital initiatives (an omnichannel app, a loyalty platform) usually involve many functions working both ways, so they need reciprocal coordination. If the company only has looser coordination tools, the work will stall at the hand-offs."
+    why_here: "This compares how much teamwork is NEEDED with how much ACTUALLY exists."
+  structure:
+    theory: "Burns and Stalker (1961), mechanistic and organic structures"
+    construct: "Structural flexibility: is the organisation rigid (mechanistic) or flexible (organic)?"
+    core_idea: "Mechanistic organisations have central decisions, many written rules, tall hierarchies and fixed job roles. They work well in stable markets. Organic organisations push decisions down, rely on shared understanding, have fewer layers and flexible roles. They work better when markets change fast."
+    hypothesis: "Digital work is fast and uncertain, so a Prospector needs an organic structure and an Analyzer a mixed one. A rigid structure under an aggressive digital strategy is a misfit."
+    why_here: "This checks whether the structure suits the strategy type found by Miles and Snow."
+  ambidexterity:
+    theory: "Organisational ambidexterity (O'Reilly and Tushman; Gibson and Birkinshaw)"
+    construct: "Digital housing: where new digital work lives next to the old business"
+    core_idea: "A company must exploit its current business and explore new ones at the same time. Structural ambidexterity puts exploration in a separate unit with its own leader and money, linked to the core at the top. Contextual ambidexterity asks the same people to balance both, guided by incentives and culture. Integrated designs put digital inside the core with strong formal links."
+    hypothesis: "An Analyzer, which both defends and explores, needs a proper home for digital: a separate unit or strong formal links. If digital rests only on incentives (contextual) or has no home at all, exploration gets starved by the core."
+    why_here: "This checks whether digital has a home that fits the strategy type."
+  kotter:
+    theory: "Kotter (1995), eight steps of leading change, grouped with Lewin's unfreeze, change, refreeze"
+    construct: "Change execution: how far the company has got in carrying out the transformation"
+    core_idea: "Change succeeds when leaders go through eight steps in order: create urgency, build a guiding group, form a vision, communicate it, empower people, win early, consolidate, and anchor the change in the culture. Skipping steps makes change fail."
+    hypothesis: "If the early steps (urgency, coalition, vision) are strong but the later steps (wins, consolidation, anchoring in pay) are missing, the transformation has stalled: lots of talk, no lock-in."
+    why_here: "This separates a company that has started the change from one that is completing it."
+  lewin:
+    theory: "Lewin (1951), force-field analysis"
+    construct: "Change readiness: are the forces pushing for change stronger than the forces holding it back?"
+    core_idea: "Any situation is held in balance by driving forces (pushing for change) and restraining forces (resisting it). Change happens when drivers outweigh restraints, and it is often easier to remove a restraint than to push harder."
+    hypothesis: "If restraints (workforce resistance, a skills gap, old IT) outweigh drivers (competition, customers, regulation), the company is not ready to change, whatever its strategy says."
+    why_here: "This tells us whether the ground is ready, and which restraint to remove first."
+
+# Why a high / mid / low reading means what it does for the construct.
+indicators:
+  IN-01: {role: "Adds 0–2 to the posture sum. Also half of the Reactor test.", why: "A numeric target is a public commitment that can be checked later, so it signals a real push into digital growth (Prospector direction). A target without a number is softer intent. No target at all, together with no named owner or budget, suggests no coherent digital strategy (Reactor)."}
+  IN-02: {role: "Adds 0–2 to the posture sum. Also one of the 'spend' signals in the technology-only rule.", why: "Prospectors are defined by launching new products and entering new markets often. Two or more digital launches in two years shows that habit; one launch is occasional; none fits a Defender."}
+  IN-03: {role: "Adds 0–2 to the posture sum.", why: "Leaders who talk about digital as a way to grow (new customers, new revenue) are exploring, which is the Prospector logic. Leaders who talk about it mainly as cost saving are using digital to defend an efficient core, which is the Defender logic. A mix of both is typical of an Analyzer."}
+  IN-04: {role: "Not in the posture sum. Used only in the Reactor test, together with digital growth targets.", why: "A named owner and a budget show that the strategy is backed by accountability and resources. Neither, together with no targets, means the digital talk has nothing behind it: the Reactor case, where design cannot be judged because there is no clear strategy."}
+  IN-05: {role: "Sets the REQUIRED level of coordination: high → 3 (reciprocal), mid → 2 (sequential), low → 1 (pooled).", why: "The more functions a flagship initiative involves, and the more work flows both ways between them, the more reciprocal the interdependence. Four or more functions in a two-way flow needs mutual adjustment; two or three can run on plans; one function needs only rules."}
+  IN-06: {role: "One of three signals of the ACTUAL level of coordination.", why: "Named, staffed cross-functional squads are the clearest mechanism for mutual adjustment: people from different functions decide together, every day. A mention without staffing is weaker; none means no such mechanism."}
+  IN-07: {role: "One of three signals of the ACTUAL level of coordination.", why: "Integrator roles and councils (Lawrence and Lorsch's integrators) are how organisations join up units that must work reciprocally. A formal role or council with a mandate is a real mechanism; ad hoc meetings are partial; none means hand-offs are left to chance."}
+  IN-08: {role: "One of three signals of the ACTUAL level of coordination.", why: "When several functions share one KPI (for example one customer score for stores and online), they have a reason to adjust to each other. Disclosed shared KPIs show it is built into management; a mention is weaker; none means each function optimises alone."}
+  IN-09: {role: "Structure dimension 'digital proximity'. high → 1 (organic), mid → 2, low → 3 (mechanistic).", why: "In an organic structure, expertise sits close to the decision makers. A digital head who reports to the CEO and sits on the top team has a direct voice; one who reports through another chief or sits two levels down has to pass through more hierarchy."}
+  IN-10: {role: "Structure dimension 'centralisation'. Also an input to the structural-misfit rule.", why: "Burns and Stalker's first marker: in organic firms decisions are pushed down to the people closest to the problem; in mechanistic firms the board or CEO approves. Delegation to units = organic; board/CEO approval = mechanistic."}
+  IN-11: {role: "Structure dimension 'formalisation'. Also an input to the structural-misfit rule.", why: "The company's own language shows how work is governed. Agile and product words (sprints, squads, product owners) point to flexible, organic ways of working. Policy, procedure and sign-off language points to a rule-bound, mechanistic organisation."}
+  IN-12: {role: "Structure dimension 'hierarchy'.", why: "Each layer between the digital teams and the CEO slows decisions and filters information. One layer is a flat, organic set-up; three or more is a tall, mechanistic one."}
+  IN-13: {role: "Structure dimension 'role flexibility'. Scored from the job-postings sample by a script when a sample is approved.", why: "Hiring product managers, scrum masters and data scientists shows the company is building flexible, cross-functional roles. If such titles are rare in its postings, roles are still traditional and fixed."}
+  IN-14: {role: "Main input to 'Structural' ambidexterity (needs high) and to 'Integrated' (needs mid or low).", why: "A separate digital unit with its own leader is the classic structural answer: exploration is protected from the core's routines. A unit without a dedicated leader is weaker; no unit means digital lives inside the core."}
+  IN-15: {role: "Second input to 'Structural' ambidexterity (needs at least mid). Also a 'spend' signal in the technology-only rule.", why: "A separate unit without its own money is not really separate. A disclosed digital budget shows exploration is funded; a mention without an amount is weaker; none means digital competes for the core's budget."}
+  IN-16: {role: "Second input to 'Integrated' ambidexterity (needs high).", why: "Ambidexterity works when exploration and exploitation are linked at the top (shared leaders, shared platforms). Formal links let digital use core assets; informal links depend on goodwill; none leaves digital isolated."}
+  IN-17: {role: "Kotter step 1, urgency (getting-ready phase).", why: "Kotter's first step is a sense of urgency. A Chair's or CEO's letter that says the company must change for digital, and soon, creates it; a mere mention does not; silence suggests the top does not see the need."}
+  IN-18: {role: "Kotter step 2, guiding coalition (getting-ready phase).", why: "Change needs a powerful group to lead it. A digital leader on the executive committee plus a board technology committee is a coalition with real power; one of the two is partial; neither means no one with authority owns the change."}
+  IN-19: {role: "Kotter step 3, vision (getting-ready phase).", why: "A vision steers people only if it can be checked. Targets with dates are a real vision; targets without dates are partial; a slogan gives no direction."}
+  IN-20: {role: "Kotter step 4, communicating the vision (getting-ready phase).", why: "Kotter says leaders under-communicate the vision by a factor of ten. Raising digital on every quarterly earnings call shows steady communication; some calls is patchy; rarely means it is not a leadership theme."}
+  IN-21: {role: "Kotter step 6, short-term wins (changing phase). Also an 'action' signal in the say-do rule.", why: "Short-term wins keep change going. Publishing digital numbers and repeating them over time shows real, visible wins that the company is willing to be measured on; once is a start; none means there are no wins to show."}
+  IN-22: {role: "Kotter step 8, anchoring (making-it-stick phase). Also the stand-in for 'Contextual' ambidexterity, and an 'action' signal in the say-do rule.", why: "Change sticks when it is built into how people are rewarded. Digital KPIs in the pay of key managerial personnel anchor the change; a mention is weaker; none means pay still rewards the old business."}
+  IN-23: {role: "The driving side of the force field. Each accepted quote becomes a force with a strength of 1–3.", why: "Specific outside pressures (a named competitor, a shift in customer behaviour, a regulation) push the company to change. Several specific forces is a strong push; one is weaker; none means no visible pressure."}
+  IN-24: {role: "A restraining force. Each accepted quote becomes a force with a strength of 1–3.", why: "Layoffs, voluntary retirement schemes and union disputes signal a workforce likely to resist change. Note the direction: a HIGH reading here means a STRONG brake."}
+  IN-25: {role: "A restraining force. Each accepted quote becomes a force with a strength of 1–3.", why: "High staff turnover and little training mean the company may not have or keep the skills digital work needs. High = strong brake; low (low attrition, lots of training) = weak brake."}
+  IN-26: {role: "A restraining force. Each accepted quote becomes a force with a strength of 1–3.", why: "Old core IT systems slow every digital change. A company that names legacy systems as a constraint is admitting a real brake; a mention is weaker; not mentioned gives no evidence of this brake."}
+
+# Discussion of each option. The library (config/options_library.csv) gives one benefit, one risk and the assumptions;
+# these extra points are background for the presentation, not script output.
+options:
+  OP-01:
+    pros: ["Speed: the unit can hire, pay and decide on its own terms", "Protects new ideas from the core's targets and approval chains", "Clear owner and budget, so results are easy to track"]
+    cons: ["Hard to bring the unit's ways of working back into the core later", "Can create 'two classes' of employees and friction with the core", "Duplicates some cost; a public-sector firm may need government approval"]
+    best_when: "An aggressive digital strategy sits on top of a rigid core that would smother new work."
+  OP-02:
+    pros: ["Business units own digital targets, so digital reaches scale fast", "Uses existing customers, stores and supply chains", "No new boundary to manage"]
+    cons: ["The core can starve digital of money and people when quarterly numbers are tight", "Units may build different tools and duplicate work", "Needs units that already cooperate across functions"]
+    best_when: "An Analyzer whose structure is already organic or mixed, so units can absorb digital work."
+  OP-03:
+    pros: ["Little disruption: no new unit or reporting line", "Uses pay and KPIs, which leaders already control", "Every manager learns to balance old and new"]
+    cons: ["Slow to show results", "Depends on managers handling two goals at once", "Weak if the pay system is rigid or controlled from outside the company"]
+    best_when: "Leaders can reset incentives and the ownership type does not block it (the rule excludes public-sector firms)."
+  OP-04:
+    pros: ["Joint decisions happen inside the team, so hand-offs shrink", "Matches the two-way work that reciprocal initiatives need", "Builds cross-functional skills"]
+    cons: ["Dual reporting (to the squad and to the function) can confuse people", "Needs staff released from their home functions", "Can stay a pilot if not scaled"]
+    best_when: "The flagship initiative needs four or more functions working both ways, but coordination is loose."
+  OP-05:
+    pros: ["Cheap and quick to set up", "One named person joins up the functions", "Easy to reverse if it does not work"]
+    cons: ["Adds another approval step", "Only works if the person has real authority across functions", "Fixes one gap, not a broad set of problems"]
+    best_when: "Coordination is the only misfit found."
+  OP-06:
+    pros: ["A visible forum where senior leaders settle cross-functional issues", "Signals that digital is a top-team topic", "Low cost"]
+    cons: ["Can become talk without decisions", "Depends on senior attendance", "Needs real decision rights to change anything"]
+    best_when: "There is a coordination gap, or the company spends on technology without changing how it works."
+  OP-07:
+    pros: ["Builds on steps already under way", "Targets exactly the missing stages (early wins, consolidation, pay)", "Turns stated ambition into visible proof"]
+    cons: ["Needs a sponsor who stays for years", "Slow to show in public documents", "Does not fix structure or coordination gaps by itself"]
+    best_when: "The change has stalled, the company says more than it does, or it spends on technology without changing how it works."
+  OP-08:
+    pros: ["Removes resistance at its source instead of pushing harder", "Focuses effort on the single largest restraint, chosen by a script", "Often cheaper than adding new drivers"]
+    cons: ["May need negotiation with unions or staff", "Some restraints (market-wide attrition) are only partly in management's control", "One restraint removed may reveal the next"]
+    best_when: "Forces against change outweigh forces for it by 2 or more."
+
+qa:
+  - group: "The measures"
+    items:
+      - q: "Why these six frameworks and not others?"
+        a: "Each one answers one link in a single chain. Miles and Snow says what the strategy demands. Thompson, mechanistic/organic structure and ambidexterity check whether coordination, structure and the home for digital meet that demand. Kotter and Lewin check whether the change is being carried out and whether the ground is ready. This is contingency logic: there is no best design, only a design that fits the strategy. Together they cover fit (is the design right?) and change (can the company get there?)."
+      - q: "Why score 0, 1 or 2 instead of a 1–5 or 1–7 scale?"
+        a: "Public documents only support coarse distinctions. Each level is tied to something you can see in the text (a number, a named team, a disclosed amount), so two people reading the same quote should reach the same level. A finer scale would add precision the evidence cannot carry."
+      - q: "What is the difference between 'claimed' and 'enacted' indicators?"
+        a: "Claimed indicators ({{ claimed }}) measure stated ambition: targets, launches, framing. Enacted indicators (the other 22) measure what the company actually does: teams, structures, budgets, pay. Keeping them apart is what lets the say-do rule compare words with action. One quote is never used for both sides."
+      - q: "Why does a 'high' reading mean 'more rigid' for some indicators and 'less rigid' for others?"
+        a: "It does not. For every structure indicator, high (2) means the organic, flexible end, and the script turns it around onto a 1 (organic) to 3 (mechanistic) scale: {{ mech_scale }}. The only reversed meaning is on the restraining forces (workforce resistance, skills gap, old IT), where high means a strong brake, as the anchors say."
+      - q: "Where did the anchors come from?"
+        a: "From the group's report (indicator library, Appendix tables), stored in config/indicator_library.csv. Each extraction prompt repeats the same anchors, so the AI proposes a level against the same yardstick the consultant uses at Checkpoint 2."
+      - q: "Some frameworks have stages or concepts with no indicator. Isn't that a gap?"
+        a: "Yes, and it is stated openly. Kotter steps 5 (empowerment) and 7 (consolidation) have no indicator in the report, so they are always 'not enough evidence' and the phase averages leave them out. Contextual ambidexterity has no indicator, so digital KPIs in managers' pay stands in for it. Both are logged as open questions Q1 and Q3."
+  - group: "The evidence"
+    items:
+      - q: "How do you stop the AI from making up evidence?"
+        a: "Three locks. (1) The AI only copies quotes; a script checks every quote word for word against the page it cites (exact match, or a fuzzy match of at least {{ fuzzy }} that must also contain every number, every negation word and every word of four or more letters). The quote-fidelity eval also plants fake quotes (changed numbers, dropped negations, swapped words) to prove they are caught; its latest result is in section 6. (2) A human accepts or rejects every quote at Checkpoint 2. (3) The AI never gives a score, verdict or option; scripts do."
+      - q: "Why is 'no evidence' not scored as zero?"
+        a: "Because the documents we read not mentioning something does not prove the company does not do it. A zero would push results toward 'misfit' just because a source was missing. So no evidence = INSUFFICIENT, and any rule that needs that input is 'not evaluable', not 'not fired'."
+      - q: "What happens when two quotes disagree?"
+        a: "The quote from the more reliable tier of document sets the level. If quotes inside that top tier still disagree, the lower level is used, confidence drops one step, and the 'evidence points both ways' flag (rule R8) goes to the consultant. R8 is never counted in the verdict."
+      - q: "Why is confidence so often Low?"
+        a: "Two reasons. First, most indicators rest on one quote, and one company claim is Low on the ladder. Second, a framework takes the confidence of its WEAKEST input, so one single-quote indicator caps the whole framework. Claimed indicators can never reach High because High needs a FACT. This is deliberate caution, and the group lists other ways to combine confidence as open question Q-conf-1."
+      - q: "Why use tiers of documents?"
+        a: "Annual reports, governance reports and the sustainability report (BRSR) are legally required and audited or certified, so they win when sources disagree. The company's own decks and calls come next, then outside views (news, job postings), then employee reviews."
+  - group: "The diagnosis"
+    items:
+      - q: "What exactly makes the overall verdict?"
+        a: "Only the misfit rules R1 to R7 that fired. Checked in this order: a Reactor posture gives 'Strategy incoherence'; no fired misfit gives 'Fit'; {{ ov.misfit_min_high }} or more High-severity misfits give 'Misfit'; {{ ov.partial_min_count }} or more misfits, or exactly one High, give 'Partial misfit'; anything else (at most {{ ov.broad_fit_max_count }} Low or Medium misfits) gives 'Broad fit'."
+      - q: "A company got 'Fit' while four rules were 'not evaluable'. Is that really a fit?"
+        a: "Read it as 'no misfit found in the evidence we have', not as proof of fit. The verdict counts only rules that fired; rules that could not be checked are listed next to the verdict in the report ('not evaluable: ...') so the reader sees what was not tested. The fix for a thin result is more sources (for example the governance report and earnings calls), not a different rule."
+      - q: "How is severity set?"
+        a: "Every fired rule starts at {{ sev.base }}. A high-turbulence sector adds {{ turb_add }} (retail and e-commerce are on the high list). Size and ownership are recorded but add 0 by default. If the weakest confidence behind the rule is Low, severity is held at Medium. So a High severity needs both a fast-moving sector and at least Medium evidence."
+      - q: "Why can't the AI or the consultant override a rule?"
+        a: "Because the whole point is that the same accepted quotes always give the same result. The consultant's power is at the checkpoints: approving documents and accepting, rejecting or re-levelling quotes. Every change there is logged in audit.jsonl and shows up in the trace."
+      - q: "How do I know a finding is not an orphan claim?"
+        a: "trace_check.py follows every fired rule back: verdict → rule → framework → indicator → accepted quote → page of a document. If any link is broken, the dashboard hides that verdict and says why."
+      - q: "Are the thresholds (posture bands, 1.6 / 2.4, net ≤ −2) justified?"
+        a: "The posture bands, coordination levels, rule conditions R1 to R5 and the verdict logic come from the group's report. Where the report gave no number (R6 and R7 thresholds, severity steps, the structure dimension map), the build used a stated default and logged it in docs/OPEN_QUESTIONS.md. All of them live in config/rules.yaml, so they can be changed in one place and every run re-scored."
+  - group: "The options"
+    items:
+      - q: "Who chooses the options?"
+        a: "A script. Each fired rule has a list of candidate options in config/options_library.csv. Each option has a 'fits when' condition in config/rules.yaml (for example posture == 'Prospector' and structure == 'mechanistic'). The script keeps the options whose condition is true, between {{ omin }} and {{ omax }} per rule. If fewer than {{ omin }} fit, it shows all candidates and marks the others 'fit not confirmed'."
+      - q: "What does the AI write about the options?"
+        a: "Only a two- or three-sentence plain explanation of an option the script already chose. The script refuses an explanation that cites a quote not behind that rule, or that is not 1 to 4 sentences. Each explanation is marked AI-written and logged in ai_log.jsonl."
+      - q: "Why is only one option shown for low readiness?"
+        a: "The library has one option for rule R5 (reduce the largest restraining force), as it does for R4 and R7 (close the missing Kotter stages). The script returns it with a note that fewer than {{ omin }} options exist. The largest restraint is picked by a script: highest strength first, then the more reliable tier, then the quote number."
+      - q: "Are the options recommendations?"
+        a: "They are design choices that match the diagnosis, each with its benefit, risk and assumptions. Choosing between them needs things public documents do not show, such as informal power, culture and politics. The report lists these as checks for the consultant (interviews, walk-throughs)."
+  - group: "Limits and validity"
+    items:
+      - q: "What can this method NOT see?"
+        a: "Anything a company does not write down publicly. The report lists these, with the check a consultant should run: {{ unobservable }}."
+      - q: "Is it reproducible?"
+        a: "The scripts are: the same accepted quotes always give the same scores, rules and verdict (the scoring-consistency eval runs them twice). This page re-runs the formulas on the worked example's stored quotes every time it is built and shows whether the result matches. The AI part is not perfectly reproducible (another session may tag a quote slightly differently), which is why every quote passes a human checkpoint."
+      - q: "How was the tool tested?"
+        a: "Seven evals (quote fidelity, tagging, scoring consistency, diagnosis, robustness, trace, sources) and a pytest suite with golden tests for every formula. The latest eval results, including any that fail or wait for human gold data, are shown on this page."
+      - q: "What known weaknesses would you fix next?"
+        a: "Open questions the group still has to decide: (1) Q25: for a restraint, 'use the lower level when Tier 1 quotes disagree' can hide a strong FACT (Trent's 59.28% attrition figure was outweighed by a training claim in the skills-gap score; it still counts as the largest restraint in the force field). (2) Q-conf-1: weakest-link confidence makes almost every run Low. (3) Q40: the indicators assume an incumbent going digital and read loosely for digital-native firms."

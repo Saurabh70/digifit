@@ -179,7 +179,7 @@ body{background:#fff;color:#000}.panel{break-inside:auto;border-color:#ccc}.kpi,
   </div>
 </div>
 {% if synthetic %}<div class="banner">SYNTHETIC — illustration only. {{ company|e }} is not a real company and no result here describes a real firm.</div>{% endif %}
-<header><span style="color:var(--accent);align-self:center;display:flex">{% include "logo.svg.j2" %}</span><h1 id="hdr"></h1><span class="meta" id="hdrmeta"></span>{% if home_link %}<a class="meta" style="margin-left:auto" href="{{ home_link|replace('dashboard.html', 'how_it_works.html') }}">How it works</a><a class="meta" href="{{ home_link }}">← All runs</a>{% endif %}</header>
+<header><span style="color:var(--accent);align-self:center;display:flex">{% include "logo.svg.j2" %}</span><h1 id="hdr"></h1><span class="meta" id="hdrmeta"></span>{% if home_link %}<a class="meta" style="margin-left:auto" href="{{ home_link|replace('dashboard.html', 'how_it_works.html') }}">How it works</a><a class="meta" href="{{ home_link|replace('dashboard.html', 'explainer.html') }}">Why it works</a><a class="meta" href="{{ home_link }}">← All runs</a>{% endif %}</header>
 <nav id="nav"></nav>
 <main>
   <section class="tab" id="tab-report"></section>

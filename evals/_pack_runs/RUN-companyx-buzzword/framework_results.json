@@ -15,7 +15,7 @@
     },
     "confidence": "Insufficient",
     "required_profile": null,
-    "computed_at": "2026-12-05T19:57:13+05:30"
+    "computed_at": "2026-12-09T06:51:44+05:30"
   },
   "thompson": {
     "result": "required INSUFFICIENT, actual 3",
@@ -34,7 +34,7 @@
       "IN-08": "INSUFFICIENT"
     },
     "confidence": "Low",
-    "computed_at": "2026-12-05T19:57:14+05:30"
+    "computed_at": "2026-12-09T06:51:44+05:30"
   },
   "structure": {
     "result": "INSUFFICIENT",
@@ -64,7 +64,7 @@
       "digital_proximity": "IN-09"
     },
     "confidence": "Insufficient",
-    "computed_at": "2026-12-05T19:57:14+05:30"
+    "computed_at": "2026-12-09T06:51:44+05:30"
   },
   "ambidexterity": {
     "result": "INSUFFICIENT",
@@ -77,7 +77,7 @@
       "IN-22": "INSUFFICIENT"
     },
     "confidence": "Insufficient",
-    "computed_at": "2026-12-05T19:57:14+05:30"
+    "computed_at": "2026-12-09T06:51:44+05:30"
   },
   "kotter": {
     "result": "none (no phase with average ≥ 1)",
@@ -133,7 +133,7 @@
       "IN-22": "INSUFFICIENT"
     },
     "confidence": "Low",
-    "computed_at": "2026-12-05T19:57:14+05:30"
+    "computed_at": "2026-12-09T06:51:44+05:30"
   },
   "lewin": {
     "result": "INSUFFICIENT",
@@ -151,6 +151,6 @@
       "IN-26": "INSUFFICIENT"
     },
     "confidence": "Insufficient",
-    "computed_at": "2026-12-05T19:57:14+05:30"
+    "computed_at": "2026-12-09T06:51:44+05:30"
   }
 }

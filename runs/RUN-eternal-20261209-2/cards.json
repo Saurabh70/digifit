@@ -2,7 +2,7 @@
   "cards": [
     {
       "id": "EV-001",
-      "source_id": "SRC-001",
+      "source_id": "SRC-002",
       "page_no": 22,
       "quote": "We remain on track to achieve our target of ~3,000 stores by Mar-27.",
       "indicator_id": "IN-01",
@@ -19,13 +19,13 @@
       "cp2_note": "",
       "final_tag": null,
       "final_anchor": null,
-      "ai_log_id": "AI-0040",
-      "added_at": "2026-12-09T06:36:36+05:30",
+      "ai_log_id": "AI-0051",
+      "added_at": "2026-12-09T06:47:47+05:30",
       "evidence_kind": "text"
     },
     {
       "id": "EV-002",
-      "source_id": "SRC-001",
+      "source_id": "SRC-002",
       "page_no": 46,
       "quote": "We are amongst the largest deployers of AI in India. We use it to expand our addressable market and improve efficiency across our operations",
       "indicator_id": "IN-03",
@@ -42,13 +42,13 @@
       "cp2_note": "",
       "final_tag": null,
       "final_anchor": null,
-      "ai_log_id": "AI-0041",
-      "added_at": "2026-12-09T06:36:36+05:30",
+      "ai_log_id": "AI-0052",
+      "added_at": "2026-12-09T06:47:47+05:30",
       "evidence_kind": "text"
     },
     {
       "id": "EV-003",
-      "source_id": "SRC-001",
+      "source_id": "SRC-002",
       "page_no": 99,
       "quote": "Continuous innovation across platform technology, product and services enhances customer experience, improves operational efficiency, enables discovery of new business opportunities and supports Eternal’s competitive positioning and long-term growth.",
       "indicator_id": "IN-03",
@@ -65,13 +65,13 @@
       "cp2_note": "",
       "final_tag": null,
       "final_anchor": null,
-      "ai_log_id": "AI-0042",
-      "added_at": "2026-12-09T06:36:36+05:30",
+      "ai_log_id": "AI-0053",
+      "added_at": "2026-12-09T06:47:47+05:30",
       "evidence_kind": "text"
     },
     {
       "id": "EV-004",
-      "source_id": "SRC-001",
+      "source_id": "SRC-002",
       "page_no": 175,
       "quote": "Albinder Singh Dhindsa CEO - Eternal Founder & CEO - Blinkit",
       "indicator_id": "IN-09",
@@ -88,13 +88,13 @@
       "cp2_note": "",
       "final_tag": null,
       "final_anchor": null,
-      "ai_log_id": "AI-0043",
-      "added_at": "2026-12-09T06:36:36+05:30",
+      "ai_log_id": "AI-0054",
+      "added_at": "2026-12-09T06:47:47+05:30",
       "evidence_kind": "text"
     },
     {
       "id": "EV-005",
-      "source_id": "SRC-001",
+      "source_id": "SRC-002",
       "page_no": 174,
       "quote": "To settle all questions, difficulties or doubts that may arise in regard to such issue(s) or allotments and utilization of the issue proceeds as it may, in its absolute discretion deem fit, without being required to seek any further consent or approval of the Board or the members or otherwise.",
       "indicator_id": "IN-10",
@@ -111,13 +111,13 @@
       "cp2_note": "",
       "final_tag": null,
       "final_anchor": null,
-      "ai_log_id": "AI-0044",
-      "added_at": "2026-12-09T06:36:36+05:30",
+      "ai_log_id": "AI-0055",
+      "added_at": "2026-12-09T06:47:47+05:30",
       "evidence_kind": "text"
     },
     {
       "id": "EV-006",
-      "source_id": "SRC-001",
+      "source_id": "SRC-002",
       "page_no": 63,
       "quote": "This framework ensures that all transactions are duly authorized, recorded, and reported in compliance with the applicable accounting standards.",
       "indicator_id": "IN-11",
@@ -134,13 +134,13 @@
       "cp2_note": "",
       "final_tag": null,
       "final_anchor": null,
-      "ai_log_id": "AI-0045",
-      "added_at": "2026-12-09T06:36:36+05:30",
+      "ai_log_id": "AI-0056",
+      "added_at": "2026-12-09T06:47:47+05:30",
       "evidence_kind": "text"
     },
     {
       "id": "EV-007",
-      "source_id": "SRC-001",
+      "source_id": "SRC-002",
       "page_no": 68,
       "quote": "Table: Utilisation of proceeds of Qualified Institutions Placement → Investment in technology infrastructure and capabilities / Amount as proposed in the offer document (INR crore) = 1,769.00",
       "indicator_id": "IN-15",
@@ -157,8 +157,8 @@
       "cp2_note": "",
       "final_tag": null,
       "final_anchor": null,
-      "ai_log_id": "AI-0046",
-      "added_at": "2026-12-09T06:36:37+05:30",
+      "ai_log_id": "AI-0057",
+      "added_at": "2026-12-09T06:47:48+05:30",
       "evidence_kind": "table_cell",
       "table_label": "Utilisation of proceeds of Qualified Institutions Placement",
       "row_label": "Investment in technology infrastructure and capabilities",
@@ -171,7 +171,7 @@
     },
     {
       "id": "EV-008",
-      "source_id": "SRC-001",
+      "source_id": "SRC-002",
       "page_no": 169,
       "quote": "As on March 31, 2026, the Board has 7 (seven) committees namely, Audit Committee, Nomination and Remuneration Committee, Stakeholders’ Relationship Committee, Risk Management Committee, Corporate Social Responsibility Committee, Investment Committee and Fund Raising Committee, comprising of the Board members.",
       "indicator_id": "IN-18",
@@ -188,13 +188,13 @@
       "cp2_note": "",
       "final_tag": null,
       "final_anchor": null,
-      "ai_log_id": "AI-0047",
-      "added_at": "2026-12-09T06:36:37+05:30",
+      "ai_log_id": "AI-0058",
+      "added_at": "2026-12-09T06:47:48+05:30",
       "evidence_kind": "text"
     },
     {
       "id": "EV-009",
-      "source_id": "SRC-001",
+      "source_id": "SRC-002",
       "page_no": 60,
       "quote": "Furthermore, aggressive competitor tactics—such as eliminating user handling fees and lowering delivery fee thresholds—exert strong pricing pressure, triggering risk of customer migration or heightened monthly inactivity on our B2C marketplaces.",
       "indicator_id": "IN-23",
@@ -211,13 +211,13 @@
       "cp2_note": "",
       "final_tag": null,
       "final_anchor": null,
-      "ai_log_id": "AI-0048",
-      "added_at": "2026-12-09T06:36:37+05:30",
+      "ai_log_id": "AI-0059",
+      "added_at": "2026-12-09T06:47:48+05:30",
       "evidence_kind": "text"
     },
     {
       "id": "EV-010",
-      "source_id": "SRC-001",
+      "source_id": "SRC-002",
       "page_no": 60,
       "quote": "The compliance landscape has become increasingly demanding following the notification of new centralized Labor Codes which introduced rigid system obligations and social security fund contributions for our fleet.",
       "indicator_id": "IN-23",
@@ -234,13 +234,13 @@
       "cp2_note": "",
       "final_tag": null,
       "final_anchor": null,
-      "ai_log_id": "AI-0049",
-      "added_at": "2026-12-09T06:36:37+05:30",
+      "ai_log_id": "AI-0060",
+      "added_at": "2026-12-09T06:47:48+05:30",
       "evidence_kind": "text"
     },
     {
       "id": "EV-011",
-      "source_id": "SRC-001",
+      "source_id": "SRC-002",
       "page_no": 60,
       "quote": "Labor volatility, underscored by nationwide or regional gig worker strikes orchestrated by platform unions over social security structures, presents an immediate threat to last-mile fulfillment continuity and order volumes.",
       "indicator_id": "IN-24",
@@ -257,13 +257,13 @@
       "cp2_note": "",
       "final_tag": null,
       "final_anchor": null,
-      "ai_log_id": "AI-0050",
-      "added_at": "2026-12-09T06:36:37+05:30",
+      "ai_log_id": "AI-0061",
+      "added_at": "2026-12-09T06:47:48+05:30",
       "evidence_kind": "text"
     },
     {
       "id": "EV-012",
-      "source_id": "SRC-001",
+      "source_id": "SRC-002",
       "page_no": 60,
       "quote": "Similarly, supply chain constraints across our B2B verticals—driven by intensive competitive hiring and high turnover among warehouse personnel seeking aggressive payout structures—can restrict our ability to reliably fulfill demand during peak business windows.",
       "indicator_id": "IN-24",
@@ -280,13 +280,13 @@
       "cp2_note": "",
       "final_tag": null,
       "final_anchor": null,
-      "ai_log_id": "AI-0051",
-      "added_at": "2026-12-09T06:36:37+05:30",
+      "ai_log_id": "AI-0062",
+      "added_at": "2026-12-09T06:47:48+05:30",
       "evidence_kind": "text"
     },
     {
       "id": "EV-013",
-      "source_id": "SRC-002",
+      "source_id": "SRC-003",
       "page_no": 17,
       "quote": "Through ‘District’ - our dedicated going-out app, we enable discovery and transactions for large going-out use cases including dining-out, movies, sports, concerts, live events, shopping and activities, for the most premium customer base in the country",
       "indicator_id": "IN-02",
@@ -303,13 +303,13 @@
       "cp2_note": "",
       "final_tag": null,
       "final_anchor": null,
-      "ai_log_id": "AI-0060",
-      "added_at": "2026-12-09T06:37:20+05:30",
+      "ai_log_id": "AI-0070",
+      "added_at": "2026-12-09T06:47:48+05:30",
       "evidence_kind": "text"
     },
     {
       "id": "EV-014",
-      "source_id": "SRC-002",
+      "source_id": "SRC-003",
       "page_no": 13,
       "quote": "What makes quick commerce possible? #1 Supply chain design #2 End-to-end proprietary technology",
       "indicator_id": "IN-05",
@@ -326,13 +326,13 @@
       "cp2_note": "",
       "final_tag": null,
       "final_anchor": null,
-      "ai_log_id": "AI-0061",
-      "added_at": "2026-12-09T06:37:20+05:30",
+      "ai_log_id": "AI-0071",
+      "added_at": "2026-12-09T06:47:48+05:30",
       "evidence_kind": "text"
     },
     {
       "id": "EV-015",
-      "source_id": "SRC-002",
+      "source_id": "SRC-003",
       "page_no": 7,
       "quote": "Complex “technology + operations” business - algorithms require years of training for real-time demand forecasting, fleet optimization and order dispatch, at scale",
       "indicator_id": "IN-05",
@@ -349,13 +349,13 @@
       "cp2_note": "",
       "final_tag": null,
       "final_anchor": null,
-      "ai_log_id": "AI-0062",
-      "added_at": "2026-12-09T06:37:20+05:30",
+      "ai_log_id": "AI-0072",
+      "added_at": "2026-12-09T06:47:48+05:30",
       "evidence_kind": "text"
     },
     {
       "id": "EV-016",
-      "source_id": "SRC-002",
+      "source_id": "SRC-003",
       "page_no": 2,
       "quote": "Our vision statements ZOMATO BLINKIT DISTRICT HYPERPURE FEEDING INDIA Better food for more people Instant commerce indistinguishable from magic World class going-out experiences Building India’s most trusted food supply chain",
       "indicator_id": "IN-19",
@@ -372,13 +372,13 @@
       "cp2_note": "",
       "final_tag": null,
       "final_anchor": null,
-      "ai_log_id": "AI-0063",
-      "added_at": "2026-12-09T06:37:20+05:30",
+      "ai_log_id": "AI-0073",
+      "added_at": "2026-12-09T06:47:48+05:30",
       "evidence_kind": "text"
     },
     {
       "id": "EV-017",
-      "source_id": "SRC-002",
+      "source_id": "SRC-003",
       "page_no": 15,
       "quote": "Achieved break-even in Q3FY26 and profitability has continued to improve for six consecutive quarters since then",
       "indicator_id": "IN-21",
@@ -395,13 +395,13 @@
       "cp2_note": "",
       "final_tag": null,
       "final_anchor": null,
-      "ai_log_id": "AI-0064",
-      "added_at": "2026-12-09T06:37:20+05:30",
+      "ai_log_id": "AI-0074",
+      "added_at": "2026-12-09T06:47:48+05:30",
       "evidence_kind": "text"
     },
     {
       "id": "EV-018",
-      "source_id": "SRC-003",
+      "source_id": "SRC-005",
       "page_no": 5,
       "quote": "We believe that agentic-style interfaces built within Zomato and Blinkit apps will be able to cater to these customer needs.",
       "indicator_id": "IN-02",
@@ -418,13 +418,13 @@
       "cp2_note": "",
       "final_tag": null,
       "final_anchor": null,
-      "ai_log_id": "AI-0065",
-      "added_at": "2026-12-09T06:37:20+05:30",
+      "ai_log_id": "AI-0075",
+      "added_at": "2026-12-09T06:47:48+05:30",
       "evidence_kind": "text"
     },
     {
       "id": "EV-019",
-      "source_id": "SRC-003",
+      "source_id": "SRC-005",
       "page_no": 4,
       "quote": "Dark uses fine-tuned frontier open-weight models, running inside our own infrastructure.",
       "indicator_id": "IN-02",
@@ -441,13 +441,13 @@
       "cp2_note": "",
       "final_tag": null,
       "final_anchor": null,
-      "ai_log_id": "AI-0066",
-      "added_at": "2026-12-09T06:37:20+05:30",
+      "ai_log_id": "AI-0076",
+      "added_at": "2026-12-09T06:47:48+05:30",
       "evidence_kind": "text"
     },
     {
       "id": "EV-020",
-      "source_id": "SRC-003",
+      "source_id": "SRC-005",
       "page_no": 9,
       "quote": "Large appliances need different storage and handling, fragile and high-value items need different packaging and security, and some categories have entirely different sourcing and returns.",
       "indicator_id": "IN-05",
@@ -464,13 +464,13 @@
       "cp2_note": "",
       "final_tag": null,
       "final_anchor": null,
-      "ai_log_id": "AI-0067",
-      "added_at": "2026-12-09T06:37:20+05:30",
+      "ai_log_id": "AI-0077",
+      "added_at": "2026-12-09T06:47:48+05:30",
       "evidence_kind": "text"
     },
     {
       "id": "EV-021",
-      "source_id": "SRC-003",
+      "source_id": "SRC-005",
       "page_no": 10,
       "quote": "Akshant: We now expect to cross 3,500 stores by March 2027, and our current plans point to about 5,000 stores by March 2028.",
       "indicator_id": "IN-19",
@@ -487,13 +487,13 @@
       "cp2_note": "",
       "final_tag": null,
       "final_anchor": null,
-      "ai_log_id": "AI-0068",
-      "added_at": "2026-12-09T06:37:20+05:30",
+      "ai_log_id": "AI-0078",
+      "added_at": "2026-12-09T06:47:48+05:30",
       "evidence_kind": "text"
     },
     {
       "id": "EV-022",
-      "source_id": "SRC-003",
+      "source_id": "SRC-005",
       "page_no": 11,
       "quote": "Cities contributing about 96% of our NOV are Contribution positive, and those contributing about 70% are Adjusted EBITDA positive.",
       "indicator_id": "IN-21",
@@ -510,13 +510,13 @@
       "cp2_note": "",
       "final_tag": null,
       "final_anchor": null,
-      "ai_log_id": "AI-0069",
-      "added_at": "2026-12-09T06:37:20+05:30",
+      "ai_log_id": "AI-0079",
+      "added_at": "2026-12-09T06:47:48+05:30",
       "evidence_kind": "text"
     },
     {
       "id": "EV-023",
-      "source_id": "SRC-003",
+      "source_id": "SRC-005",
       "page_no": 8,
       "quote": "Average monthly transacting customers grew 16% YoY to 28.0 million, and a growing share of new users are ordering food online for the first time, many of them outside our top eight cities.",
       "indicator_id": "IN-21",
@@ -533,13 +533,13 @@
       "cp2_note": "",
       "final_tag": null,
       "final_anchor": null,
-      "ai_log_id": "AI-0070",
-      "added_at": "2026-12-09T06:37:20+05:30",
+      "ai_log_id": "AI-0080",
+      "added_at": "2026-12-09T06:47:48+05:30",
       "evidence_kind": "text"
     },
     {
       "id": "EV-024",
-      "source_id": "SRC-005",
+      "source_id": "SRC-009",
       "page_no": 12,
       "quote": "We are on that path, and over the last 2-3 years, developments on the AI front have given us an opportunity to take a shot at building some new businesses, which is what we are doing.",
       "indicator_id": "IN-03",
@@ -556,13 +556,13 @@
       "cp2_note": "",
       "final_tag": null,
       "final_anchor": null,
-      "ai_log_id": "AI-0073",
-      "added_at": "2026-12-09T06:38:35+05:30",
+      "ai_log_id": "AI-0083",
+      "added_at": "2026-12-09T06:47:48+05:30",
       "evidence_kind": "text"
     },
     {
       "id": "EV-025",
-      "source_id": "SRC-006",
+      "source_id": "SRC-010",
       "page_no": 5,
       "quote": "but especially on capex, it will go up on a per store basis going forward because there's a lot of automation opportunity here which will increase productivity",
       "indicator_id": "IN-03",
@@ -579,13 +579,13 @@
       "cp2_note": "",
       "final_tag": null,
       "final_anchor": null,
-      "ai_log_id": "AI-0074",
-      "added_at": "2026-12-09T06:38:35+05:30",
+      "ai_log_id": "AI-0084",
+      "added_at": "2026-12-09T06:47:48+05:30",
       "evidence_kind": "text"
     },
     {
       "id": "EV-026",
-      "source_id": "SRC-007",
+      "source_id": "SRC-011",
       "page_no": 15,
       "quote": "It's all a function of the cost and the efficiency uplift we get because of automation.",
       "indicator_id": "IN-03",
@@ -602,13 +602,13 @@
       "cp2_note": "",
       "final_tag": null,
       "final_anchor": null,
-      "ai_log_id": "AI-0075",
-      "added_at": "2026-12-09T06:38:35+05:30",
+      "ai_log_id": "AI-0085",
+      "added_at": "2026-12-09T06:47:48+05:30",
       "evidence_kind": "text"
     },
     {
       "id": "EV-027",
-      "source_id": "SRC-004",
+      "source_id": "SRC-008",
       "page_no": 16,
       "quote": "The productivity gains are at the dark store level, at the warehouse level, supply chain, even our marketing is getting more efficient, assortment etc.",
       "indicator_id": "IN-05",
@@ -625,13 +625,13 @@
       "cp2_note": "",
       "final_tag": null,
       "final_anchor": null,
-      "ai_log_id": "AI-0076",
-      "added_at": "2026-12-09T06:38:35+05:30",
+      "ai_log_id": "AI-0086",
+      "added_at": "2026-12-09T06:47:48+05:30",
       "evidence_kind": "text"
     },
     {
       "id": "EV-028",
-      "source_id": "SRC-004",
+      "source_id": "SRC-008",
       "page_no": 11,
       "quote": "Replenishment and throughput across the stores and supply chain have enabled us to achieve lower inventory days in the business, and that has been the main driver of this reduction.",
       "indicator_id": "IN-05",
@@ -648,13 +648,13 @@
       "cp2_note": "",
       "final_tag": null,
       "final_anchor": null,
-      "ai_log_id": "AI-0077",
-      "added_at": "2026-12-09T06:38:35+05:30",
+      "ai_log_id": "AI-0087",
+      "added_at": "2026-12-09T06:47:48+05:30",
       "evidence_kind": "text"
     },
     {
       "id": "EV-029",
-      "source_id": "SRC-006",
+      "source_id": "SRC-010",
       "page_no": 16,
       "quote": "And on automation, actually, most of our automation is more related to our overall supply chain, not just the stores.",
       "indicator_id": "IN-05",
@@ -671,13 +671,13 @@
       "cp2_note": "",
       "final_tag": null,
       "final_anchor": null,
-      "ai_log_id": "AI-0078",
-      "added_at": "2026-12-09T06:38:35+05:30",
+      "ai_log_id": "AI-0088",
+      "added_at": "2026-12-09T06:47:48+05:30",
       "evidence_kind": "text"
     },
     {
       "id": "EV-030",
-      "source_id": "SRC-005",
+      "source_id": "SRC-009",
       "page_no": 3,
       "quote": "this product has been in the works for about a year, and it's not monetized yet, so all the costs here are accounted for in our ‘Others’ segment. So they are already carved out.",
       "indicator_id": "IN-15",
@@ -694,13 +694,13 @@
       "cp2_note": "",
       "final_tag": null,
       "final_anchor": null,
-      "ai_log_id": "AI-0079",
-      "added_at": "2026-12-09T06:38:35+05:30",
+      "ai_log_id": "AI-0089",
+      "added_at": "2026-12-09T06:47:48+05:30",
       "evidence_kind": "text"
     },
     {
       "id": "EV-031",
-      "source_id": "SRC-006",
+      "source_id": "SRC-010",
       "page_no": 12,
       "quote": "Also, we are investing a lot more in automation now.",
       "indicator_id": "IN-15",
@@ -717,13 +717,13 @@
       "cp2_note": "",
       "final_tag": null,
       "final_anchor": null,
-      "ai_log_id": "AI-0080",
-      "added_at": "2026-12-09T06:38:35+05:30",
+      "ai_log_id": "AI-0090",
+      "added_at": "2026-12-09T06:47:48+05:30",
       "evidence_kind": "text"
     },
     {
       "id": "EV-032",
-      "source_id": "SRC-007",
+      "source_id": "SRC-011",
       "page_no": 15,
       "quote": "But directionally, yes, we are seeing automation increasing in all our warehouses.",
       "indicator_id": "IN-15",
@@ -740,13 +740,13 @@
       "cp2_note": "",
       "final_tag": null,
       "final_anchor": null,
-      "ai_log_id": "AI-0081",
-      "added_at": "2026-12-09T06:38:35+05:30",
+      "ai_log_id": "AI-0091",
+      "added_at": "2026-12-09T06:47:48+05:30",
       "evidence_kind": "text"
     },
     {
       "id": "EV-033",
-      "source_id": "SRC-004",
+      "source_id": "SRC-008",
       "page_no": 12,
       "quote": "It's an enterprise AI product business and we are seeing good traction in that but it's an evolving market, as you know, the entire AI space.",
       "indicator_id": "IN-20",
@@ -763,13 +763,13 @@
       "cp2_note": "",
       "final_tag": null,
       "final_anchor": null,
-      "ai_log_id": "AI-0082",
-      "added_at": "2026-12-09T06:38:35+05:30",
+      "ai_log_id": "AI-0092",
+      "added_at": "2026-12-09T06:47:48+05:30",
       "evidence_kind": "text"
     },
     {
       "id": "EV-034",
-      "source_id": "SRC-005",
+      "source_id": "SRC-009",
       "page_no": 13,
       "quote": "It's an attempt to learn what the consumer behavior is, and we will continue to adapt and iterate on how we can make our interface better using the capabilities that AI offers us today.",
       "indicator_id": "IN-20",
@@ -786,13 +786,13 @@
       "cp2_note": "",
       "final_tag": null,
       "final_anchor": null,
-      "ai_log_id": "AI-0083",
-      "added_at": "2026-12-09T06:38:35+05:30",
+      "ai_log_id": "AI-0093",
+      "added_at": "2026-12-09T06:47:48+05:30",
       "evidence_kind": "text"
     },
     {
       "id": "EV-035",
-      "source_id": "SRC-001",
+      "source_id": "SRC-002",
       "page_no": 91,
       "quote": "Table: Turnover rate for permanent employees and workers → Permanent Employees / Total* = 54.02%",
       "indicator_id": "IN-25",
@@ -809,8 +809,8 @@
       "cp2_note": "",
       "final_tag": null,
       "final_anchor": null,
-      "ai_log_id": "AI-0092",
-      "added_at": "2026-12-09T06:39:33+05:30",
+      "ai_log_id": "AI-0101",
+      "added_at": "2026-12-09T06:47:48+05:30",
       "evidence_kind": "table_cell",
       "table_label": "Turnover rate for permanent employees and workers",
       "row_label": "Permanent Employees",
@@ -823,7 +823,7 @@
     },
     {
       "id": "EV-036",
-      "source_id": "SRC-001",
+      "source_id": "SRC-002",
       "page_no": 91,
       "quote": "*The above attrition numbers include employee exits on account of (a) inter-company movements from Eternal to its subsidiaries and (b) exits in our frontline personnel category (primarily including sales, customer support and logistics functions), which account for a large part of our exits.",
       "indicator_id": "IN-25",
@@ -840,13 +840,13 @@
       "cp2_note": "",
       "final_tag": null,
       "final_anchor": null,
-      "ai_log_id": "AI-0093",
-      "added_at": "2026-12-09T06:39:33+05:30",
+      "ai_log_id": "AI-0102",
+      "added_at": "2026-12-09T06:47:48+05:30",
       "evidence_kind": "text"
     },
     {
       "id": "EV-037",
-      "source_id": "SRC-001",
+      "source_id": "SRC-002",
       "page_no": 120,
       "quote": "Table: Details of training given to employees and workers → Total / % (C/A) = 98.04%",
       "indicator_id": "IN-25",
@@ -863,8 +863,8 @@
       "cp2_note": "",
       "final_tag": null,
       "final_anchor": null,
-      "ai_log_id": "AI-0094",
-      "added_at": "2026-12-09T06:39:33+05:30",
+      "ai_log_id": "AI-0103",
+      "added_at": "2026-12-09T06:47:48+05:30",
       "evidence_kind": "table_cell",
       "table_label": "Details of training given to employees and workers",
       "row_label": "Total",
@@ -877,7 +877,7 @@
     },
     {
       "id": "EV-038",
-      "source_id": "SRC-011",
+      "source_id": "SRC-016",
       "page_no": 1,
       "quote": "Eternal Ltd on Tuesday announced a strategic collaboration with OpenAI to advance AI capabilities across its businesses.",
       "indicator_id": "IN-02",
@@ -894,13 +894,13 @@
       "cp2_note": "",
       "final_tag": null,
       "final_anchor": null,
-      "ai_log_id": "AI-0096",
-      "added_at": "2026-12-09T06:39:33+05:30",
+      "ai_log_id": "AI-0105",
+      "added_at": "2026-12-09T06:47:48+05:30",
       "evidence_kind": "text"
     },
     {
       "id": "EV-039",
-      "source_id": "SRC-011",
+      "source_id": "SRC-016",
       "page_no": 1,
       "quote": "Internally, Eternal is also considering integrating OpenAI’s latest coding models, including GPT-5.3-Codex, within Stitch, its in-house automation and developer orchestration platform.",
       "indicator_id": "IN-02",
@@ -917,13 +917,13 @@
       "cp2_note": "",
       "final_tag": null,
       "final_anchor": null,
-      "ai_log_id": "AI-0097",
-      "added_at": "2026-12-09T06:39:33+05:30",
+      "ai_log_id": "AI-0106",
+      "added_at": "2026-12-09T06:47:48+05:30",
       "evidence_kind": "text"
     },
     {
       "id": "EV-040",
-      "source_id": "SRC-012",
+      "source_id": "SRC-018",
       "page_no": 1,
       "quote": "Eternal launched Nugget, an AI-native, no-code customer support platform to provide AI agents ranging from conversational AI chatbots to co-pilots, in February 2025.",
       "indicator_id": "IN-02",
@@ -940,13 +940,13 @@
       "cp2_note": "",
       "final_tag": null,
       "final_anchor": null,
-      "ai_log_id": "AI-0098",
-      "added_at": "2026-12-09T06:39:33+05:30",
+      "ai_log_id": "AI-0107",
+      "added_at": "2026-12-09T06:47:48+05:30",
       "evidence_kind": "text"
     },
     {
       "id": "EV-041",
-      "source_id": "SRC-012",
+      "source_id": "SRC-018",
       "page_no": 1,
       "quote": "As part of the exercise, Nugget will be transferred to its wholly owned subsidiary Carthero Technologies Pvt Ltd through a slump sale for ₹35 Cr.",
       "indicator_id": "IN-14",
@@ -963,13 +963,13 @@
       "cp2_note": "",
       "final_tag": null,
       "final_anchor": null,
-      "ai_log_id": "AI-0099",
-      "added_at": "2026-12-09T06:39:33+05:30",
+      "ai_log_id": "AI-0108",
+      "added_at": "2026-12-09T06:47:48+05:30",
       "evidence_kind": "text"
     },
     {
       "id": "EV-042",
-      "source_id": "SRC-012",
+      "source_id": "SRC-018",
       "page_no": 1,
       "quote": "Notably, ecommerce giants Flipkart and Amazon have stepped up investments to scale their quick commerce platforms, further increasing the competition in the segment, where Blinkit competes with Instamart and Zepto, over the past few quarters.",
       "indicator_id": "IN-23",
@@ -986,13 +986,13 @@
       "cp2_note": "",
       "final_tag": null,
       "final_anchor": null,
-      "ai_log_id": "AI-0100",
-      "added_at": "2026-12-09T06:39:33+05:30",
+      "ai_log_id": "AI-0109",
+      "added_at": "2026-12-09T06:47:48+05:30",
       "evidence_kind": "text"
     },
     {
       "id": "EV-043",
-      "source_id": "SRC-012",
+      "source_id": "SRC-018",
       "page_no": 1,
       "quote": "The food delivery segment has seen increased competition over the past few quarters with the launch of new platforms such as Swiggy-backed Toing and Rapido's Ownly, which have relied on lower commissions and delivery fees to attract customers.",
       "indicator_id": "IN-23",
@@ -1009,13 +1009,13 @@
       "cp2_note": "",
       "final_tag": null,
       "final_anchor": null,
-      "ai_log_id": "AI-0101",
-      "added_at": "2026-12-09T06:39:33+05:30",
+      "ai_log_id": "AI-0110",
+      "added_at": "2026-12-09T06:47:48+05:30",
       "evidence_kind": "text"
     },
     {
       "id": "EV-044",
-      "source_id": "SRC-013",
+      "source_id": "SRC-019",
       "page_no": 1,
       "quote": "Eternal founder Deepinder Goyal has downplayed concerns that artificial intelligence-led chat platforms from major tech players like Google and Amazon could pose a threat to the company’s core businesses.",
       "indicator_id": "IN-23",
@@ -1032,341 +1032,622 @@
       "cp2_note": "",
       "final_tag": null,
       "final_anchor": null,
-      "ai_log_id": "AI-0102",
-      "added_at": "2026-12-09T06:39:33+05:30",
+      "ai_log_id": "AI-0111",
+      "added_at": "2026-12-09T06:47:48+05:30",
+      "evidence_kind": "text"
+    },
+    {
+      "id": "EV-045",
+      "source_id": "SRC-001",
+      "page_no": 1,
+      "quote": "The BTA and aforesaid consolidation is being undertaken as part of an overall internal restructuring exercise to consolidate the Going-out India business operating across various group entities, in a single wholly owned subsidiary - ZEPL to streamline the group’s corporate structure and achieve operational synergies.",
+      "indicator_id": "IN-14",
+      "proposed_anchor": "mid",
+      "tag": "FACT",
+      "why": "A board decision moves the going-out (District) business into its own wholly owned subsidiary.",
+      "match_score": 100.0,
+      "match_status": "exact",
+      "match_reason": "exact",
+      "page_corrected_from": null,
+      "verified": true,
+      "off_source": false,
+      "cp2": "accepted",
+      "cp2_note": "",
+      "final_tag": null,
+      "final_anchor": null,
+      "ai_log_id": "AI-0113",
+      "added_at": "2026-12-09T06:48:59+05:30",
+      "evidence_kind": "text"
+    },
+    {
+      "id": "EV-046",
+      "source_id": "SRC-004",
+      "page_no": 7,
+      "quote": "Is the $3 billion NOV by FY30 target conservative, or is Q1 growth inflated by seasonality?",
+      "indicator_id": "IN-01",
+      "proposed_anchor": "high",
+      "tag": "COMPANY_CLAIM",
+      "why": "A numeric, dated target for the going-out app business ($3 billion NOV by FY30).",
+      "match_score": 100.0,
+      "match_status": "exact",
+      "match_reason": "exact",
+      "page_corrected_from": null,
+      "verified": true,
+      "off_source": false,
+      "cp2": "accepted",
+      "cp2_note": "",
+      "final_tag": null,
+      "final_anchor": null,
+      "ai_log_id": "AI-0114",
+      "added_at": "2026-12-09T06:48:59+05:30",
+      "evidence_kind": "text"
+    },
+    {
+      "id": "EV-047",
+      "source_id": "SRC-004",
+      "page_no": 5,
+      "quote": "We're rethinking kitchen operations from first principles here - designing custom equipment, workflows, and automation purpose-built for high-volume, limited-menu formats.",
+      "indicator_id": "IN-05",
+      "proposed_anchor": "mid",
+      "tag": "COMPANY_CLAIM",
+      "why": "The quick food-delivery initiative (Bistro) combines equipment design, workflows and automation.",
+      "match_score": 100.0,
+      "match_status": "exact",
+      "match_reason": "exact",
+      "page_corrected_from": null,
+      "verified": true,
+      "off_source": false,
+      "cp2": "accepted",
+      "cp2_note": "",
+      "final_tag": null,
+      "final_anchor": null,
+      "ai_log_id": "AI-0115",
+      "added_at": "2026-12-09T06:48:59+05:30",
+      "evidence_kind": "text"
+    },
+    {
+      "id": "EV-048",
+      "source_id": "SRC-006",
+      "page_no": 8,
+      "quote": "District Pass is a membership program offering customers attractive benefits across movies and dining-out on the District app",
+      "indicator_id": "IN-02",
+      "proposed_anchor": "mid",
+      "tag": "COMPANY_CLAIM",
+      "why": "Names one new digital product: a membership programme in the District app.",
+      "match_score": 100.0,
+      "match_status": "exact",
+      "match_reason": "exact",
+      "page_corrected_from": null,
+      "verified": true,
+      "off_source": false,
+      "cp2": "accepted",
+      "cp2_note": "",
+      "final_tag": null,
+      "final_anchor": null,
+      "ai_log_id": "AI-0116",
+      "added_at": "2026-12-09T06:48:59+05:30",
+      "evidence_kind": "text"
+    },
+    {
+      "id": "EV-049",
+      "source_id": "SRC-006",
+      "page_no": 8,
+      "quote": "Through continuous technology innovation and backward integration, it enables a flexible supply chain driving structurally better gross margins (better sourcing margins + lower wastage) while ensuring consistent availability and quality of fresh produce.",
+      "indicator_id": "IN-16",
+      "proposed_anchor": "mid",
+      "tag": "COMPANY_CLAIM",
+      "why": "Hyperpure (supply) and Blinkit (quick commerce) are linked through sourcing, an informal link between units.",
+      "match_score": 100.0,
+      "match_status": "exact",
+      "match_reason": "exact",
+      "page_corrected_from": null,
+      "verified": true,
+      "off_source": false,
+      "cp2": "accepted",
+      "cp2_note": "",
+      "final_tag": null,
+      "final_anchor": null,
+      "ai_log_id": "AI-0117",
+      "added_at": "2026-12-09T06:48:59+05:30",
+      "evidence_kind": "text"
+    },
+    {
+      "id": "EV-050",
+      "source_id": "SRC-007",
+      "page_no": 6,
+      "quote": "Zomato’s Healthy Mode and Natural Language Search (NLS) are early examples of this. They could not have been built without AI.",
+      "indicator_id": "IN-02",
+      "proposed_anchor": "high",
+      "tag": "COMPANY_CLAIM",
+      "why": "Names two new AI-built features (Healthy Mode and Natural Language Search).",
+      "match_score": 100.0,
+      "match_status": "exact",
+      "match_reason": "exact",
+      "page_corrected_from": null,
+      "verified": true,
+      "off_source": false,
+      "cp2": "accepted",
+      "cp2_note": "",
+      "final_tag": null,
+      "final_anchor": null,
+      "ai_log_id": "AI-0118",
+      "added_at": "2026-12-09T06:48:59+05:30",
+      "evidence_kind": "text"
+    },
+    {
+      "id": "EV-051",
+      "source_id": "SRC-013",
+      "page_no": 6,
+      "quote": "Variable Salary: SMP may be eligible for performance-linked variable remuneration based on: ●​ Company performance; ●​ business or functional performance; ●​ individual performance; ●​ achievement of strategic priorities; ●​ operational and financial outcomes; and ●​ such other performance measures as may be determined by the Company from time to time.",
+      "indicator_id": "IN-22",
+      "proposed_anchor": "low",
+      "tag": "COMPANY_CLAIM",
+      "why": "The full list of measures for senior managers’ variable pay names no digital measure.",
+      "match_score": 100.0,
+      "match_status": "exact",
+      "match_reason": "exact",
+      "page_corrected_from": null,
+      "verified": true,
+      "off_source": false,
+      "cp2": "accepted",
+      "cp2_note": "",
+      "final_tag": null,
+      "final_anchor": null,
+      "ai_log_id": "AI-0119",
+      "added_at": "2026-12-09T06:48:59+05:30",
       "evidence_kind": "text"
     }
   ],
   "not_found": [
     {
-      "source_id": "SRC-002",
+      "source_id": "SRC-003",
       "indicator_id": "IN-01",
-      "ai_log_id": "AI-0003",
-      "at": "2026-12-09T06:34:52+05:30"
+      "ai_log_id": "AI-0002",
+      "at": "2026-12-09T06:47:26+05:30"
     },
     {
-      "source_id": "SRC-002",
+      "source_id": "SRC-003",
+      "indicator_id": "IN-16",
+      "ai_log_id": "AI-0003",
+      "at": "2026-12-09T06:47:26+05:30"
+    },
+    {
+      "source_id": "SRC-004",
       "indicator_id": "IN-16",
       "ai_log_id": "AI-0004",
-      "at": "2026-12-09T06:34:52+05:30"
-    },
-    {
-      "source_id": "SRC-004",
-      "indicator_id": "IN-06",
-      "ai_log_id": "AI-0005",
-      "at": "2026-12-09T06:34:53+05:30"
-    },
-    {
-      "source_id": "SRC-004",
-      "indicator_id": "IN-16",
-      "ai_log_id": "AI-0006",
-      "at": "2026-12-09T06:34:54+05:30"
-    },
-    {
-      "source_id": "SRC-005",
-      "indicator_id": "IN-06",
-      "ai_log_id": "AI-0007",
-      "at": "2026-12-09T06:34:54+05:30"
-    },
-    {
-      "source_id": "SRC-005",
-      "indicator_id": "IN-16",
-      "ai_log_id": "AI-0008",
-      "at": "2026-12-09T06:34:54+05:30"
-    },
-    {
-      "source_id": "SRC-005",
-      "indicator_id": "IN-26",
-      "ai_log_id": "AI-0009",
-      "at": "2026-12-09T06:34:55+05:30"
+      "at": "2026-12-09T06:47:27+05:30"
     },
     {
       "source_id": "SRC-006",
-      "indicator_id": "IN-06",
-      "ai_log_id": "AI-0010",
-      "at": "2026-12-09T06:34:55+05:30"
-    },
-    {
-      "source_id": "SRC-006",
-      "indicator_id": "IN-16",
-      "ai_log_id": "AI-0011",
-      "at": "2026-12-09T06:34:55+05:30"
-    },
-    {
-      "source_id": "SRC-006",
-      "indicator_id": "IN-26",
-      "ai_log_id": "AI-0012",
-      "at": "2026-12-09T06:34:55+05:30"
-    },
-    {
-      "source_id": "SRC-007",
-      "indicator_id": "IN-06",
-      "ai_log_id": "AI-0013",
-      "at": "2026-12-09T06:34:56+05:30"
-    },
-    {
-      "source_id": "SRC-007",
-      "indicator_id": "IN-16",
-      "ai_log_id": "AI-0014",
-      "at": "2026-12-09T06:34:56+05:30"
-    },
-    {
-      "source_id": "SRC-007",
-      "indicator_id": "IN-26",
-      "ai_log_id": "AI-0015",
-      "at": "2026-12-09T06:34:56+05:30"
-    },
-    {
-      "source_id": "SRC-009",
-      "indicator_id": "IN-02",
-      "ai_log_id": "AI-0016",
-      "at": "2026-12-09T06:34:56+05:30"
-    },
-    {
-      "source_id": "SRC-009",
-      "indicator_id": "IN-04",
-      "ai_log_id": "AI-0017",
-      "at": "2026-12-09T06:34:56+05:30"
-    },
-    {
-      "source_id": "SRC-009",
-      "indicator_id": "IN-14",
-      "ai_log_id": "AI-0018",
-      "at": "2026-12-09T06:34:56+05:30"
-    },
-    {
-      "source_id": "SRC-009",
-      "indicator_id": "IN-23",
-      "ai_log_id": "AI-0019",
-      "at": "2026-12-09T06:34:56+05:30"
-    },
-    {
-      "source_id": "SRC-009",
-      "indicator_id": "IN-24",
-      "ai_log_id": "AI-0020",
-      "at": "2026-12-09T06:34:56+05:30"
-    },
-    {
-      "source_id": "SRC-009",
-      "indicator_id": "IN-26",
-      "ai_log_id": "AI-0021",
-      "at": "2026-12-09T06:34:57+05:30"
-    },
-    {
-      "source_id": "SRC-010",
-      "indicator_id": "IN-02",
-      "ai_log_id": "AI-0022",
-      "at": "2026-12-09T06:34:57+05:30"
-    },
-    {
-      "source_id": "SRC-010",
-      "indicator_id": "IN-04",
-      "ai_log_id": "AI-0023",
-      "at": "2026-12-09T06:34:57+05:30"
-    },
-    {
-      "source_id": "SRC-010",
-      "indicator_id": "IN-14",
-      "ai_log_id": "AI-0024",
-      "at": "2026-12-09T06:34:57+05:30"
-    },
-    {
-      "source_id": "SRC-010",
-      "indicator_id": "IN-23",
-      "ai_log_id": "AI-0025",
-      "at": "2026-12-09T06:34:57+05:30"
-    },
-    {
-      "source_id": "SRC-010",
-      "indicator_id": "IN-24",
-      "ai_log_id": "AI-0026",
-      "at": "2026-12-09T06:34:57+05:30"
-    },
-    {
-      "source_id": "SRC-010",
-      "indicator_id": "IN-26",
-      "ai_log_id": "AI-0027",
-      "at": "2026-12-09T06:34:57+05:30"
-    },
-    {
-      "source_id": "SRC-011",
-      "indicator_id": "IN-04",
-      "ai_log_id": "AI-0028",
-      "at": "2026-12-09T06:34:57+05:30"
-    },
-    {
-      "source_id": "SRC-011",
-      "indicator_id": "IN-14",
-      "ai_log_id": "AI-0029",
-      "at": "2026-12-09T06:34:57+05:30"
-    },
-    {
-      "source_id": "SRC-011",
-      "indicator_id": "IN-23",
-      "ai_log_id": "AI-0030",
-      "at": "2026-12-09T06:34:58+05:30"
-    },
-    {
-      "source_id": "SRC-011",
-      "indicator_id": "IN-24",
-      "ai_log_id": "AI-0031",
-      "at": "2026-12-09T06:34:58+05:30"
-    },
-    {
-      "source_id": "SRC-011",
-      "indicator_id": "IN-26",
-      "ai_log_id": "AI-0032",
-      "at": "2026-12-09T06:34:58+05:30"
-    },
-    {
-      "source_id": "SRC-012",
-      "indicator_id": "IN-04",
-      "ai_log_id": "AI-0033",
-      "at": "2026-12-09T06:34:58+05:30"
-    },
-    {
-      "source_id": "SRC-012",
-      "indicator_id": "IN-24",
-      "ai_log_id": "AI-0034",
-      "at": "2026-12-09T06:34:58+05:30"
-    },
-    {
-      "source_id": "SRC-012",
-      "indicator_id": "IN-26",
-      "ai_log_id": "AI-0035",
-      "at": "2026-12-09T06:34:58+05:30"
-    },
-    {
-      "source_id": "SRC-013",
-      "indicator_id": "IN-04",
-      "ai_log_id": "AI-0036",
-      "at": "2026-12-09T06:34:59+05:30"
-    },
-    {
-      "source_id": "SRC-013",
-      "indicator_id": "IN-14",
-      "ai_log_id": "AI-0037",
-      "at": "2026-12-09T06:34:59+05:30"
-    },
-    {
-      "source_id": "SRC-013",
-      "indicator_id": "IN-24",
-      "ai_log_id": "AI-0038",
-      "at": "2026-12-09T06:34:59+05:30"
-    },
-    {
-      "source_id": "SRC-013",
-      "indicator_id": "IN-26",
-      "ai_log_id": "AI-0039",
-      "at": "2026-12-09T06:34:59+05:30"
-    },
-    {
-      "source_id": "SRC-001",
-      "indicator_id": "IN-04",
-      "ai_log_id": "AI-0052",
-      "at": "2026-12-09T06:36:37+05:30"
-    },
-    {
-      "source_id": "SRC-001",
-      "indicator_id": "IN-07",
-      "ai_log_id": "AI-0053",
-      "at": "2026-12-09T06:36:37+05:30"
-    },
-    {
-      "source_id": "SRC-001",
-      "indicator_id": "IN-08",
-      "ai_log_id": "AI-0054",
-      "at": "2026-12-09T06:36:37+05:30"
-    },
-    {
-      "source_id": "SRC-001",
-      "indicator_id": "IN-14",
-      "ai_log_id": "AI-0055",
-      "at": "2026-12-09T06:36:37+05:30"
-    },
-    {
-      "source_id": "SRC-001",
-      "indicator_id": "IN-17",
-      "ai_log_id": "AI-0056",
-      "at": "2026-12-09T06:36:37+05:30"
-    },
-    {
-      "source_id": "SRC-001",
-      "indicator_id": "IN-22",
-      "ai_log_id": "AI-0057",
-      "at": "2026-12-09T06:36:37+05:30"
-    },
-    {
-      "source_id": "SRC-001",
-      "indicator_id": "IN-26",
-      "ai_log_id": "AI-0058",
-      "at": "2026-12-09T06:36:37+05:30"
-    },
-    {
-      "source_id": "SRC-003",
       "indicator_id": "IN-01",
-      "ai_log_id": "AI-0071",
-      "at": "2026-12-09T06:37:20+05:30"
-    },
-    {
-      "source_id": "SRC-003",
-      "indicator_id": "IN-16",
-      "ai_log_id": "AI-0072",
-      "at": "2026-12-09T06:37:20+05:30"
-    },
-    {
-      "source_id": "SRC-004",
-      "indicator_id": "IN-03",
-      "ai_log_id": "AI-0084",
-      "at": "2026-12-09T06:38:35+05:30"
-    },
-    {
-      "source_id": "SRC-005",
-      "indicator_id": "IN-05",
-      "ai_log_id": "AI-0085",
-      "at": "2026-12-09T06:38:35+05:30"
-    },
-    {
-      "source_id": "SRC-007",
-      "indicator_id": "IN-05",
-      "ai_log_id": "AI-0086",
-      "at": "2026-12-09T06:38:35+05:30"
-    },
-    {
-      "source_id": "SRC-004",
-      "indicator_id": "IN-15",
-      "ai_log_id": "AI-0087",
-      "at": "2026-12-09T06:38:35+05:30"
+      "ai_log_id": "AI-0005",
+      "at": "2026-12-09T06:47:28+05:30"
     },
     {
       "source_id": "SRC-006",
-      "indicator_id": "IN-20",
-      "ai_log_id": "AI-0088",
-      "at": "2026-12-09T06:38:35+05:30"
-    },
-    {
-      "source_id": "SRC-007",
-      "indicator_id": "IN-20",
-      "ai_log_id": "AI-0089",
-      "at": "2026-12-09T06:38:35+05:30"
-    },
-    {
-      "source_id": "SRC-004",
-      "indicator_id": "IN-26",
-      "ai_log_id": "AI-0090",
-      "at": "2026-12-09T06:38:35+05:30"
+      "indicator_id": "IN-21",
+      "ai_log_id": "AI-0006",
+      "at": "2026-12-09T06:47:28+05:30"
     },
     {
       "source_id": "SRC-008",
-      "indicator_id": "IN-25",
-      "ai_log_id": "AI-0095",
-      "at": "2026-12-09T06:39:33+05:30"
+      "indicator_id": "IN-06",
+      "ai_log_id": "AI-0007",
+      "at": "2026-12-09T06:47:29+05:30"
     },
     {
-      "source_id": "SRC-013",
+      "source_id": "SRC-008",
+      "indicator_id": "IN-16",
+      "ai_log_id": "AI-0008",
+      "at": "2026-12-09T06:47:29+05:30"
+    },
+    {
+      "source_id": "SRC-009",
+      "indicator_id": "IN-06",
+      "ai_log_id": "AI-0009",
+      "at": "2026-12-09T06:47:30+05:30"
+    },
+    {
+      "source_id": "SRC-009",
+      "indicator_id": "IN-16",
+      "ai_log_id": "AI-0010",
+      "at": "2026-12-09T06:47:30+05:30"
+    },
+    {
+      "source_id": "SRC-009",
+      "indicator_id": "IN-26",
+      "ai_log_id": "AI-0011",
+      "at": "2026-12-09T06:47:30+05:30"
+    },
+    {
+      "source_id": "SRC-010",
+      "indicator_id": "IN-06",
+      "ai_log_id": "AI-0012",
+      "at": "2026-12-09T06:47:31+05:30"
+    },
+    {
+      "source_id": "SRC-010",
+      "indicator_id": "IN-16",
+      "ai_log_id": "AI-0013",
+      "at": "2026-12-09T06:47:31+05:30"
+    },
+    {
+      "source_id": "SRC-010",
+      "indicator_id": "IN-26",
+      "ai_log_id": "AI-0014",
+      "at": "2026-12-09T06:47:31+05:30"
+    },
+    {
+      "source_id": "SRC-011",
+      "indicator_id": "IN-06",
+      "ai_log_id": "AI-0015",
+      "at": "2026-12-09T06:47:31+05:30"
+    },
+    {
+      "source_id": "SRC-011",
+      "indicator_id": "IN-16",
+      "ai_log_id": "AI-0016",
+      "at": "2026-12-09T06:47:32+05:30"
+    },
+    {
+      "source_id": "SRC-011",
+      "indicator_id": "IN-26",
+      "ai_log_id": "AI-0017",
+      "at": "2026-12-09T06:47:32+05:30"
+    },
+    {
+      "source_id": "SRC-014",
       "indicator_id": "IN-02",
-      "ai_log_id": "AI-0103",
-      "at": "2026-12-09T06:39:33+05:30"
+      "ai_log_id": "AI-0018",
+      "at": "2026-12-09T06:47:32+05:30"
+    },
+    {
+      "source_id": "SRC-014",
+      "indicator_id": "IN-04",
+      "ai_log_id": "AI-0019",
+      "at": "2026-12-09T06:47:32+05:30"
+    },
+    {
+      "source_id": "SRC-014",
+      "indicator_id": "IN-14",
+      "ai_log_id": "AI-0020",
+      "at": "2026-12-09T06:47:32+05:30"
+    },
+    {
+      "source_id": "SRC-014",
+      "indicator_id": "IN-23",
+      "ai_log_id": "AI-0021",
+      "at": "2026-12-09T06:47:33+05:30"
+    },
+    {
+      "source_id": "SRC-014",
+      "indicator_id": "IN-24",
+      "ai_log_id": "AI-0022",
+      "at": "2026-12-09T06:47:33+05:30"
+    },
+    {
+      "source_id": "SRC-014",
+      "indicator_id": "IN-26",
+      "ai_log_id": "AI-0023",
+      "at": "2026-12-09T06:47:33+05:30"
+    },
+    {
+      "source_id": "SRC-015",
+      "indicator_id": "IN-02",
+      "ai_log_id": "AI-0024",
+      "at": "2026-12-09T06:47:33+05:30"
+    },
+    {
+      "source_id": "SRC-015",
+      "indicator_id": "IN-04",
+      "ai_log_id": "AI-0025",
+      "at": "2026-12-09T06:47:33+05:30"
+    },
+    {
+      "source_id": "SRC-015",
+      "indicator_id": "IN-14",
+      "ai_log_id": "AI-0026",
+      "at": "2026-12-09T06:47:33+05:30"
+    },
+    {
+      "source_id": "SRC-015",
+      "indicator_id": "IN-23",
+      "ai_log_id": "AI-0027",
+      "at": "2026-12-09T06:47:33+05:30"
+    },
+    {
+      "source_id": "SRC-015",
+      "indicator_id": "IN-24",
+      "ai_log_id": "AI-0028",
+      "at": "2026-12-09T06:47:33+05:30"
+    },
+    {
+      "source_id": "SRC-015",
+      "indicator_id": "IN-26",
+      "ai_log_id": "AI-0029",
+      "at": "2026-12-09T06:47:33+05:30"
+    },
+    {
+      "source_id": "SRC-016",
+      "indicator_id": "IN-04",
+      "ai_log_id": "AI-0030",
+      "at": "2026-12-09T06:47:34+05:30"
+    },
+    {
+      "source_id": "SRC-016",
+      "indicator_id": "IN-14",
+      "ai_log_id": "AI-0031",
+      "at": "2026-12-09T06:47:34+05:30"
+    },
+    {
+      "source_id": "SRC-016",
+      "indicator_id": "IN-23",
+      "ai_log_id": "AI-0032",
+      "at": "2026-12-09T06:47:34+05:30"
+    },
+    {
+      "source_id": "SRC-016",
+      "indicator_id": "IN-24",
+      "ai_log_id": "AI-0033",
+      "at": "2026-12-09T06:47:34+05:30"
+    },
+    {
+      "source_id": "SRC-016",
+      "indicator_id": "IN-26",
+      "ai_log_id": "AI-0034",
+      "at": "2026-12-09T06:47:34+05:30"
+    },
+    {
+      "source_id": "SRC-017",
+      "indicator_id": "IN-02",
+      "ai_log_id": "AI-0035",
+      "at": "2026-12-09T06:47:34+05:30"
+    },
+    {
+      "source_id": "SRC-017",
+      "indicator_id": "IN-04",
+      "ai_log_id": "AI-0036",
+      "at": "2026-12-09T06:47:34+05:30"
+    },
+    {
+      "source_id": "SRC-017",
+      "indicator_id": "IN-14",
+      "ai_log_id": "AI-0037",
+      "at": "2026-12-09T06:47:34+05:30"
+    },
+    {
+      "source_id": "SRC-017",
+      "indicator_id": "IN-23",
+      "ai_log_id": "AI-0038",
+      "at": "2026-12-09T06:47:34+05:30"
+    },
+    {
+      "source_id": "SRC-017",
+      "indicator_id": "IN-24",
+      "ai_log_id": "AI-0039",
+      "at": "2026-12-09T06:47:35+05:30"
+    },
+    {
+      "source_id": "SRC-017",
+      "indicator_id": "IN-26",
+      "ai_log_id": "AI-0040",
+      "at": "2026-12-09T06:47:35+05:30"
+    },
+    {
+      "source_id": "SRC-018",
+      "indicator_id": "IN-04",
+      "ai_log_id": "AI-0041",
+      "at": "2026-12-09T06:47:35+05:30"
+    },
+    {
+      "source_id": "SRC-018",
+      "indicator_id": "IN-24",
+      "ai_log_id": "AI-0042",
+      "at": "2026-12-09T06:47:35+05:30"
+    },
+    {
+      "source_id": "SRC-018",
+      "indicator_id": "IN-26",
+      "ai_log_id": "AI-0043",
+      "at": "2026-12-09T06:47:35+05:30"
+    },
+    {
+      "source_id": "SRC-019",
+      "indicator_id": "IN-04",
+      "ai_log_id": "AI-0044",
+      "at": "2026-12-09T06:47:36+05:30"
+    },
+    {
+      "source_id": "SRC-019",
+      "indicator_id": "IN-14",
+      "ai_log_id": "AI-0045",
+      "at": "2026-12-09T06:47:36+05:30"
+    },
+    {
+      "source_id": "SRC-019",
+      "indicator_id": "IN-24",
+      "ai_log_id": "AI-0046",
+      "at": "2026-12-09T06:47:36+05:30"
+    },
+    {
+      "source_id": "SRC-019",
+      "indicator_id": "IN-26",
+      "ai_log_id": "AI-0047",
+      "at": "2026-12-09T06:47:36+05:30"
+    },
+    {
+      "source_id": "SRC-002",
+      "indicator_id": "IN-04",
+      "ai_log_id": "AI-0063",
+      "at": "2026-12-09T06:47:48+05:30"
+    },
+    {
+      "source_id": "SRC-002",
+      "indicator_id": "IN-07",
+      "ai_log_id": "AI-0064",
+      "at": "2026-12-09T06:47:48+05:30"
+    },
+    {
+      "source_id": "SRC-002",
+      "indicator_id": "IN-08",
+      "ai_log_id": "AI-0065",
+      "at": "2026-12-09T06:47:48+05:30"
+    },
+    {
+      "source_id": "SRC-002",
+      "indicator_id": "IN-14",
+      "ai_log_id": "AI-0066",
+      "at": "2026-12-09T06:47:48+05:30"
+    },
+    {
+      "source_id": "SRC-002",
+      "indicator_id": "IN-17",
+      "ai_log_id": "AI-0067",
+      "at": "2026-12-09T06:47:48+05:30"
+    },
+    {
+      "source_id": "SRC-002",
+      "indicator_id": "IN-22",
+      "ai_log_id": "AI-0068",
+      "at": "2026-12-09T06:47:48+05:30"
+    },
+    {
+      "source_id": "SRC-002",
+      "indicator_id": "IN-26",
+      "ai_log_id": "AI-0069",
+      "at": "2026-12-09T06:47:48+05:30"
+    },
+    {
+      "source_id": "SRC-005",
+      "indicator_id": "IN-01",
+      "ai_log_id": "AI-0081",
+      "at": "2026-12-09T06:47:48+05:30"
+    },
+    {
+      "source_id": "SRC-005",
+      "indicator_id": "IN-16",
+      "ai_log_id": "AI-0082",
+      "at": "2026-12-09T06:47:48+05:30"
+    },
+    {
+      "source_id": "SRC-008",
+      "indicator_id": "IN-03",
+      "ai_log_id": "AI-0094",
+      "at": "2026-12-09T06:47:48+05:30"
+    },
+    {
+      "source_id": "SRC-009",
+      "indicator_id": "IN-05",
+      "ai_log_id": "AI-0095",
+      "at": "2026-12-09T06:47:48+05:30"
+    },
+    {
+      "source_id": "SRC-011",
+      "indicator_id": "IN-05",
+      "ai_log_id": "AI-0096",
+      "at": "2026-12-09T06:47:48+05:30"
+    },
+    {
+      "source_id": "SRC-008",
+      "indicator_id": "IN-15",
+      "ai_log_id": "AI-0097",
+      "at": "2026-12-09T06:47:48+05:30"
+    },
+    {
+      "source_id": "SRC-010",
+      "indicator_id": "IN-20",
+      "ai_log_id": "AI-0098",
+      "at": "2026-12-09T06:47:48+05:30"
+    },
+    {
+      "source_id": "SRC-011",
+      "indicator_id": "IN-20",
+      "ai_log_id": "AI-0099",
+      "at": "2026-12-09T06:47:48+05:30"
+    },
+    {
+      "source_id": "SRC-008",
+      "indicator_id": "IN-26",
+      "ai_log_id": "AI-0100",
+      "at": "2026-12-09T06:47:48+05:30"
+    },
+    {
+      "source_id": "SRC-012",
+      "indicator_id": "IN-25",
+      "ai_log_id": "AI-0104",
+      "at": "2026-12-09T06:47:48+05:30"
+    },
+    {
+      "source_id": "SRC-019",
+      "indicator_id": "IN-02",
+      "ai_log_id": "AI-0112",
+      "at": "2026-12-09T06:47:48+05:30"
+    },
+    {
+      "source_id": "SRC-004",
+      "indicator_id": "IN-21",
+      "ai_log_id": "AI-0120",
+      "at": "2026-12-09T06:48:59+05:30"
+    },
+    {
+      "source_id": "SRC-007",
+      "indicator_id": "IN-21",
+      "ai_log_id": "AI-0121",
+      "at": "2026-12-09T06:48:59+05:30"
+    },
+    {
+      "source_id": "SRC-001",
+      "indicator_id": "IN-02",
+      "ai_log_id": "AI-0122",
+      "at": "2026-12-09T06:48:59+05:30"
+    },
+    {
+      "source_id": "SRC-004",
+      "indicator_id": "IN-02",
+      "ai_log_id": "AI-0123",
+      "at": "2026-12-09T06:48:59+05:30"
+    },
+    {
+      "source_id": "SRC-007",
+      "indicator_id": "IN-01",
+      "ai_log_id": "AI-0124",
+      "at": "2026-12-09T06:48:59+05:30"
+    },
+    {
+      "source_id": "SRC-007",
+      "indicator_id": "IN-16",
+      "ai_log_id": "AI-0125",
+      "at": "2026-12-09T06:48:59+05:30"
+    },
+    {
+      "source_id": "SRC-004",
+      "indicator_id": "IN-19",
+      "ai_log_id": "AI-0126",
+      "at": "2026-12-09T06:48:59+05:30"
+    },
+    {
+      "source_id": "SRC-006",
+      "indicator_id": "IN-19",
+      "ai_log_id": "AI-0127",
+      "at": "2026-12-09T06:48:59+05:30"
+    },
+    {
+      "source_id": "SRC-007",
+      "indicator_id": "IN-19",
+      "ai_log_id": "AI-0128",
+      "at": "2026-12-09T06:48:59+05:30"
+    },
+    {
+      "source_id": "SRC-006",
+      "indicator_id": "IN-05",
+      "ai_log_id": "AI-0129",
+      "at": "2026-12-09T06:48:59+05:30"
+    },
+    {
+      "source_id": "SRC-007",
+      "indicator_id": "IN-05",
+      "ai_log_id": "AI-0130",
+      "at": "2026-12-09T06:48:59+05:30"
     }
   ]
 }

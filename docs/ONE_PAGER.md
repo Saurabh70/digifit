@@ -44,17 +44,17 @@ Any INSUFFICIENT input makes a rule *not evaluable* (never 'not fired'). Severit
 
 ## How we know it works (latest eval run)
 
-_From evals/results_latest.json, generated 2026-12-05T19:57:14+05:30._
+_From evals/results_latest.json, generated 2026-12-09T06:51:45+05:30._
 
 | Eval | Target | Actual | Result |
 |---|---|---|---|
-| 1. Quote fidelity | 100% verified; 20/20 fakes rejected | 96/96 accepted cards verified (100%); 20/20 fakes rejected | PASS |
+| 1. Quote fidelity | 100% verified; 20/20 fakes rejected | 125/125 accepted cards verified (100%); 20/20 fakes rejected | PASS |
 | 2. Tagging | ≥ 80% agreement, plus Cohen's kappa | PENDING — 0/10 sample cards coded by members (gold must be human-coded; see evals/gold/README.md) | PENDING |
 | 3. Scoring consistency | Scripts identical 100%; member disagreements listed | scripts identical on 4/4 runs; members: PENDING — 0/10 indicators coded | PASS |
 | 4. Diagnosis | Exactly the expected rules fire | Company X (synthetic): fired ['R2', 'R3'] vs expected ['R2', 'R3'] (course case not added yet) | PASS |
 | 5. Robustness | Confidence drops; R8 fires on contradictory; nothing above Low on buzzword; no invented verdicts | weak: mean confidence 1.038 vs 1.462; contradictory: R8 fired; buzzword: max confidence Low, 7 rules not evaluable; invented verdicts: 0 | PASS |
 | 6. Trace completeness | 100% | 7/7 fired rules fully traced (100%) | PASS |
-| 7. Source validity | All required sources found or flagged MISSING | RUN-companyx-synthetic: 3/3 sources valid; RUN-eternal-20261205-1: 7/7 sources valid; RUN-state-20261205-1: 0/0 sources valid; RUN-swiggy-20261205-1: 6/7 sources valid; RUN-trent-20261204-1: 2/2 sources valid; manual packs PENDING (none in evals/gold/) | FAIL |
+| 7. Source validity | All required sources found or flagged MISSING | RUN-companyx-synthetic: 3/3 sources valid; RUN-eternal-20261209-2: 19/19 sources valid; RUN-swiggy-20261205-1: 6/7 sources valid; RUN-trent-20261204-1: 2/2 sources valid; manual packs PENDING (none in evals/gold/) | FAIL |
 
 ## Limits
 

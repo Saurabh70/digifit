@@ -1,0 +1,645 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why DigiFit works</title>
+<link rel="icon" href="data:,">
+<style>
+  :root { --brand:#f26b1d; --brand-dark:#c2510c; --tint:#fff6ee; --ink:#222; --muted:#6a6a6a; --line:#f1dccb; --soft:#faf3ec;
+          --shadow:0 6px 20px rgba(0,0,0,.06); --s2:#2e7d32; --s2bg:#e3f3e5; --s1:#b45309; --s1bg:#fdf0dc; --s0:#b42318; --s0bg:#fde4e1;
+          --na:#6a6a6a; --nabg:#efefef; --blue:#3b5bdb; --bluebg:#e6eefc; }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; font:15px/1.55 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", "Segoe UI", Roboto, sans-serif;
+         color:var(--ink); background:var(--tint); }
+  a { color:inherit; }
+  .nav { position:sticky; top:0; z-index:5; background:#fff; border-bottom:1px solid var(--line); }
+  .wrap { max-width:1100px; margin:0 auto; padding:14px 24px; display:flex; align-items:center; gap:28px; }
+  .logo { display:flex; align-items:center; gap:8px; color:var(--brand); font-weight:800; font-size:22px; letter-spacing:-.02em; text-decoration:none; }
+  .links { display:flex; gap:22px; font-weight:600; font-size:14px; flex-wrap:wrap; }
+  .links a { text-decoration:none; color:var(--muted); } .links a.on, .links a:hover { color:var(--ink); }
+  main { max-width:1100px; margin:0 auto; padding:24px 24px 64px; }
+  h1 { font-size:34px; letter-spacing:-.02em; margin:0 0 6px; line-height:1.15; }
+  h2 { font-size:25px; margin:44px 0 6px; letter-spacing:-.01em; scroll-margin-top:70px; }
+  h2 .num { display:inline-flex; width:32px; height:32px; border-radius:50%; background:var(--brand); color:#fff; font-size:16px;
+            align-items:center; justify-content:center; margin-right:8px; vertical-align:3px; }
+  h3 { margin:0 0 6px; font-size:17px; scroll-margin-top:70px; } h4 { margin:14px 0 6px; font-size:15px; scroll-margin-top:70px; }
+  .cap { font-size:12px; color:var(--muted); text-align:center; margin:-2px 0 8px; }
+  .lead { font-size:17px; color:#444; max-width:780px; }
+  .sub { color:var(--muted); margin:0 0 14px; max-width:820px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:18px; padding:18px 20px; margin:12px 0; box-shadow:var(--shadow); }
+  .q { color:var(--muted); margin:0 0 8px; }
+  .how { background:var(--tint); border-left:3px solid var(--brand); border-radius:8px; padding:8px 12px; margin:8px 0 12px; }
+  .note { background:var(--bluebg); border-left:3px solid var(--blue); border-radius:8px; padding:8px 12px; margin:8px 0; font-size:14px; }
+  .warn { background:var(--s1bg); border-left:3px solid var(--s1); border-radius:8px; padding:8px 12px; margin:8px 0; font-size:14px; }
+  table { border-collapse:collapse; width:100%; font-size:14px; }
+  th, td { text-align:left; padding:7px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { color:var(--muted); font-weight:600; font-size:12px; }
+  .tbl { overflow-x:auto; }
+  .code { font:11px ui-monospace, Menlo, Consolas, monospace; color:var(--muted); white-space:nowrap; }
+  .mono { font:12.5px/1.5 ui-monospace, Menlo, Consolas, monospace; background:var(--soft); border:1px solid var(--line); border-radius:10px;
+          padding:10px 12px; white-space:pre-wrap; word-break:break-word; margin:6px 0; }
+  .formula { font:14px/1.6 ui-monospace, Menlo, Consolas, monospace; background:#1f1f24; color:#fff; border-radius:12px; padding:12px 14px;
+             white-space:pre-wrap; margin:8px 0; }
+  .formula b { color:#ffb37a; font-weight:600; }
+  .two { display:grid; grid-template-columns:1fr 1fr; gap:12px; } .three { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+  ul { margin:6px 0; padding-left:20px; } li { margin:3px 0; }
+  .pill { display:inline-block; font-size:11.5px; font-weight:700; border-radius:999px; padding:1px 8px; white-space:nowrap; }
+  .s2 { background:var(--s2bg); color:var(--s2); } .s1 { background:var(--s1bg); color:var(--s1); } .s0 { background:var(--s0bg); color:var(--s0); }
+  .sna { background:var(--nabg); color:var(--na); } .sb { background:var(--bluebg); color:var(--blue); } .sbrand { background:#fde7d6; color:var(--brand-dark); }
+  .who { display:inline-block; font-size:10.5px; font-weight:700; border-radius:999px; padding:1px 7px; margin-left:3px; vertical-align:1px; }
+  .who.ai { background:#fde7d6; color:var(--brand-dark); } .who.script { background:#e3f3e5; color:#2e7d32; } .who.human { background:#e6eefc; color:#3b5bdb; }
+  .foot { color:var(--muted); font-size:12px; margin-top:40px; }
+  /* hero */
+  .hero { display:grid; grid-template-columns:120px 1fr; gap:18px; align-items:center; margin:16px 0 8px; }
+  .hero .face { width:120px; height:120px; border-radius:50%; overflow:hidden; background:#fde7d6; border:3px solid #fff; box-shadow:var(--shadow); }
+  .hero .face svg { width:120px; height:120px; display:block; }
+  .bubble { position:relative; background:#fff; border:1px solid var(--line); border-radius:20px; padding:16px 20px; box-shadow:var(--shadow); }
+  .bubble::before { content:""; position:absolute; left:-10px; top:44px; width:18px; height:18px; background:#fff; border-left:1px solid var(--line);
+                    border-bottom:1px solid var(--line); transform:rotate(45deg); }
+  .bubble p { margin:0 0 6px; }
+  .toc { display:flex; flex-wrap:wrap; gap:8px; margin:18px 0 6px; }
+  .toc a { text-decoration:none; background:#fff; border:1px solid var(--line); border-radius:999px; padding:6px 14px; font-weight:600; font-size:13.5px; }
+  .toc a:hover { border-color:var(--brand); color:var(--brand-dark); }
+  /* chain infographic */
+  .chain { display:flex; align-items:stretch; gap:0; flex-wrap:wrap; margin:10px 0; }
+  .chain .n { flex:1 1 120px; background:#fff; border:1px solid var(--line); border-radius:14px; padding:10px 12px; min-width:118px; position:relative; }
+  .chain .n b { display:block; font-size:14px; } .chain .n span { font-size:12.5px; color:var(--muted); display:block; }
+  .chain .arr { flex:0 0 22px; display:flex; align-items:center; justify-content:center; color:var(--brand); font-weight:800; font-size:18px; }
+  /* tree */
+  .tree { text-align:center; }
+  .tree .root { display:inline-block; background:var(--brand); color:#fff; border-radius:14px; padding:10px 18px; font-weight:700; max-width:560px; }
+  .tree .branches { display:grid; grid-template-columns:2fr 1fr; gap:14px; margin-top:22px; position:relative; }
+  .tree .branch { border:2px dashed #f4b688; border-radius:18px; padding:28px 10px 10px; position:relative; }
+  .tree .branch > .lbl { position:absolute; top:-13px; left:50%; transform:translateX(-50%); background:var(--tint); padding:0 10px; font-weight:700; color:var(--brand-dark); white-space:nowrap; }
+  .tree .fws { display:grid; gap:10px; }
+  .tree .fit .fws { grid-template-columns:repeat(4,1fr); } .tree .chg .fws { grid-template-columns:1fr 1fr; }
+  .fwnode { background:#fff; border:1px solid var(--line); border-radius:14px; padding:10px; text-align:left; box-shadow:var(--shadow); }
+  .fwnode .t { font-size:11px; color:var(--brand-dark); font-weight:700; text-transform:uppercase; letter-spacing:.04em; }
+  .fwnode .c { font-weight:700; font-size:13.5px; margin:2px 0 6px; line-height:1.3; }
+  .fwnode .chip { display:block; font-size:12px; border-radius:8px; padding:3px 6px; margin:3px 0; background:var(--soft); line-height:1.3; }
+  .fwnode .chip.claimed { background:#fde7d6; } .fwnode .chip i { font-style:normal; color:var(--muted); font-size:10.5px; font-family:ui-monospace, Menlo, monospace; }
+  .demand { font-size:12px; color:var(--muted); margin:6px 0 0; }
+  /* anchors */
+  .anc { display:grid; grid-template-columns:repeat(3,1fr); gap:4px; }
+  .anc div { border-radius:8px; padding:4px 7px; font-size:12.5px; line-height:1.3; }
+  .anc .h { background:var(--s2bg); } .anc .m { background:var(--s1bg); } .anc .l { background:var(--s0bg); }
+  .anc div b { display:block; font-size:10.5px; letter-spacing:.03em; text-transform:uppercase; opacity:.75; }
+  /* flowchart */
+  .flowv { display:flex; flex-direction:column; align-items:center; gap:0; }
+  .flowv .st { width:min(640px, 100%); background:#fff; border:1px solid var(--line); border-radius:14px; padding:10px 14px; box-shadow:var(--shadow); }
+  .flowv .st b { font-size:14.5px; } .flowv .st .d { font-size:13px; color:var(--muted); }
+  .flowv .dn { color:var(--brand); font-size:18px; line-height:22px; height:22px; }
+  .flowv .st.dec { border:2px solid var(--brand); background:var(--tint); }
+  .dtree { display:grid; gap:8px; }
+  .dq { display:grid; grid-template-columns:1.3fr 1fr 1fr; gap:8px; align-items:stretch; }
+  .dq > div { border-radius:12px; padding:8px 10px; font-size:13.5px; }
+  .dq .ask { background:#fff; border:2px solid var(--brand); font-weight:600; }
+  .dq .yes { background:var(--s2bg); } .dq .no { background:var(--soft); border:1px solid var(--line); }
+  .dq .yes b, .dq .no b { display:block; font-size:11px; text-transform:uppercase; letter-spacing:.04em; opacity:.7; }
+  /* ladder */
+  .ladder { display:flex; align-items:flex-end; gap:8px; margin:10px 0; }
+  .ladder div { flex:1; border-radius:12px 12px 4px 4px; padding:10px; font-size:13px; color:#fff; }
+  .ladder b { display:block; font-size:15px; }
+  /* stages */
+  .stages { display:grid; grid-template-columns:repeat(8,1fr); gap:6px; }
+  .stages .sg { border-radius:10px; padding:8px; font-size:12.5px; background:#fff; border:1px solid var(--line); min-height:96px; }
+  .stages .sg b { display:block; } .stages .sg.none { background:var(--nabg); color:var(--na); border-style:dashed; }
+  .phases { display:grid; grid-template-columns:4fr 3fr 1fr; gap:6px; margin-top:6px; }
+  .phases div { text-align:center; font-size:12px; font-weight:700; border-radius:8px; padding:4px; background:#fde7d6; color:var(--brand-dark); }
+  /* matrix */
+  .mx td, .mx th { text-align:center; } .mx td:first-child, .mx th:first-child { text-align:left; }
+  .dot { display:inline-block; width:14px; height:14px; border-radius:50%; background:var(--brand); }
+  .opt h3 { display:flex; gap:8px; align-items:baseline; flex-wrap:wrap; }
+  .pc { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:8px; }
+  .pc div { border-radius:12px; padding:8px 12px; font-size:13.5px; } .pc .p { background:var(--s2bg); } .pc .c { background:var(--s0bg); }
+  .pc h4 { margin:0 0 2px; font-size:12px; text-transform:uppercase; letter-spacing:.04em; }
+  .ai { border:1px dashed #f4b688; background:#fffaf5; border-radius:12px; padding:8px 12px; margin-top:8px; font-size:14px; }
+  .quote { font-style:italic; color:#333; }
+  details { background:#fff; border:1px solid var(--line); border-radius:14px; margin:8px 0; box-shadow:var(--shadow); }
+  details summary { cursor:pointer; padding:12px 16px; font-weight:700; list-style:none; position:relative; padding-right:40px; }
+  details summary::-webkit-details-marker { display:none; }
+  details summary::after { content:"+"; position:absolute; right:16px; top:9px; font-size:20px; color:var(--brand); }
+  details[open] summary::after { content:"−"; }
+  details .ans { padding:0 16px 14px; color:#333; }
+  .trace { display:flex; flex-wrap:wrap; gap:0; align-items:stretch; }
+  .trace .n { background:#fff; border:1px solid var(--line); border-radius:12px; padding:8px 10px; font-size:13px; flex:1 1 140px; }
+  .trace .n small { display:block; color:var(--muted); font-size:11px; text-transform:uppercase; letter-spacing:.04em; }
+  .trace .arr { flex:0 0 20px; display:flex; align-items:center; justify-content:center; color:var(--brand); font-weight:800; }
+  .ok { color:var(--s2); font-weight:700; } .bad { color:var(--s0); font-weight:700; }
+  svg.nl text { font:12px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  @media (max-width:860px){ .tree .branches, .tree .fit .fws, .tree .chg .fws, .three { grid-template-columns:1fr 1fr; } .stages { grid-template-columns:repeat(4,1fr); } }
+  @media (max-width:640px){ .two, .three, .pc, .tree .branches, .tree .fit .fws, .tree .chg .fws, .dq { grid-template-columns:1fr; } .wrap { gap:14px; padding:12px 16px; }
+    main { padding:16px 16px 48px; } .hero { grid-template-columns:1fr; } .hero .face { margin:0 auto; } .bubble::before { display:none; }
+    .stages { grid-template-columns:repeat(2,1fr); } .phases { display:none; } .pill, .code { white-space:normal; } main { overflow-wrap:anywhere; }
+    .ladder { flex-direction:column; align-items:stretch; } .ladder div { height:auto !important; border-radius:10px; } .chain .arr, .trace .arr { transform:rotate(90deg); flex-basis:100%; height:18px; } h1 { font-size:27px; } }
+</style>
+</head>
+<body>
+{%- macro ind(i, short=false) -%}{% set x = indicators[i] %}<b>{{ x.plain }}</b>{% if not short %} <span class="code">{{ i }}</span>{% endif %}{%- endmacro -%}
+{%- macro indc(i) -%}{{ indicators[i].plain }} <span class="code">({{ i }})</span>{%- endmacro -%}
+{%- macro rl(r) -%}{% set x = (rules|selectattr("id", "equalto", r)|first) %}<b>{{ x.plain }}</b> <span class="code">{{ r }}</span>{%- endmacro -%}
+{%- macro op(o) -%}{% set x = (options|selectattr("id", "equalto", o)|first) %}<b>{{ x.name }}</b> <span class="code">{{ o }}</span>{%- endmacro -%}
+{%- macro sc(v) -%}{% if v == 2 %}<span class="pill s2">2 high</span>{% elif v == 1 %}<span class="pill s1">1 mid</span>{% elif v == 0 %}<span class="pill s0">0 low</span>{% else %}<span class="pill sna">not enough evidence</span>{% endif %}{%- endmacro -%}
+{%- macro anc(a) -%}{% if a == "high" %}<span class="pill s2">high</span>{% elif a == "mid" %}<span class="pill s1">mid</span>{% elif a == "low" %}<span class="pill s0">low</span>{% else %}<span class="pill sna">–</span>{% endif %}{%- endmacro -%}
+{%- macro legend(ids) -%}<div class="q" style="font-size:12.5px">where {% for i in ids %}{{ i }} = {{ indicators[i].plain }}{% if not loop.last %}; {% endif %}{% endfor %}</div>{%- endmacro -%}
+{%- macro srcname(sid) -%}{% set s = example.sidx.get(sid) %}{% if s %}{{ doc_names.get(s.doc_type, s.doc_type) }}{% else %}document{% endif %} <span class="code">{{ sid }}</span>{%- endmacro -%}
+{% set FWNAME = {"miles_snow": "Strategy type (Miles and Snow)", "thompson": "Teamwork (Thompson)", "structure": "Structure (mechanistic vs organic)", "ambidexterity": "Home for digital (ambidexterity)", "kotter": "Progress of the change (Kotter)", "lewin": "Forces for and against (Lewin)"} %}
+{% set ms = R.frameworks.miles_snow %}{% set th = R.frameworks.thompson %}{% set stc = R.frameworks.structure %}
+{% set amb = R.frameworks.ambidexterity %}{% set ko = R.frameworks.kotter %}{% set lw = R.frameworks.lewin %}
+{% set E = example %}
+<nav class="nav"><div class="wrap">
+  <a class="logo" href="dashboard.html" aria-label="DigiFit home">{% include "logo.svg.j2" %}DigiFit</a>
+  <div class="links"><a href="dashboard.html#top">Start</a><a href="dashboard.html#runs">All runs</a><a href="how_it_works.html">How it works</a><a class="on" href="explainer.html">Why it works</a></div>
+</div></nav>
+<main>
+  <div class="hero">
+    <div class="face">{% with vb="68 38 84 92", w=120, h=120 %}{% include "mascot.svg.j2" %}{% endwith %}</div>
+    <div class="bubble">
+      <h1>Why DigiFit works</h1>
+      <p class="lead" style="margin:0">Every result in a DigiFit report can be defended in four steps: <b>what we measured</b>, <b>why a reading means what it means</b>,
+      <b>how the readings add up to a diagnosis</b>, and <b>why the options follow from it</b>. This page walks through each, with the exact formulas the scripts use
+      and a real report worked end to end.</p>
+    </div>
+  </div>
+  <div class="toc">
+    <a href="#measures">1. The measures</a><a href="#rationale">2. Why each reading means what it does</a><a href="#outcome">3. From quotes to a verdict</a>
+    <a href="#options">4. The options</a><a href="#example">5. Worked example{% if E %}: {{ E.company }}{% endif %}</a><a href="#dataset">6. The dataset</a><a href="#qa">7. Questions and answers</a>
+  </div>
+
+  <div class="card">
+    <h3>The whole method on one line</h3>
+    <div class="chain">
+      <div class="n"><b>Quote</b><span>exact words from a company document, with its page</span></div><div class="arr">→</div>
+      <div class="n"><b>Evidence card</b><span>quote + question + level (high / mid / low) + evidence type</span></div><div class="arr">→</div>
+      <div class="n"><b>Indicator score</b><span>0, 1, 2 or not enough evidence, with a confidence</span></div><div class="arr">→</div>
+      <div class="n"><b>Framework result</b><span>e.g. strategy type, structure class, readiness</span></div><div class="arr">→</div>
+      <div class="n"><b>Rule</b><span>fired, not fired or not evaluable, with severity</span></div><div class="arr">→</div>
+      <div class="n"><b>Verdict</b><span>Fit … Misfit</span></div><div class="arr">→</div>
+      <div class="n"><b>Options</b><span>2–4 per problem, chosen by fixed conditions</span></div>
+    </div>
+    <p class="q" style="margin:6px 0 0">The AI only does the first step (finding and copying quotes) and writes short explanations at the end. A person approves every document and every quote.
+    <b>Everything from "indicator score" onward is a script reading fixed rules from <span class="code">config/rules.yaml</span>.</b></p>
+  </div>
+
+  <!-- ======================================================================= 1 -->
+  <h2 id="measures"><span class="num">1</span>The measures, mapped to the frameworks</h2>
+  <p class="sub">One big question is split into six frameworks. Each framework measures one construct, and each construct is read from a few small, observable indicators (26 in all).
+  Orange chips are <b>claimed</b> indicators (what the company says it will do); white chips are <b>enacted</b> indicators (what it actually does).</p>
+  <div class="card tree">
+    <div class="root">Can the way the company is organised deliver its digital strategy, and where does it fall short?</div>
+    <div class="branches">
+      <div class="branch fit"><span class="lbl">Fit: is the design right for the strategy?</span>
+        <div class="fws">
+        {% for f in frameworks if f.key in ["miles_snow", "thompson", "structure", "ambidexterity"] %}
+          <a class="fwnode" href="#fw-{{ f.key }}" style="text-decoration:none"><div class="t">{{ f.theory_short }}</div><div class="c">{{ f.construct.split(':')[0] }}</div>
+          {% for i in f.ids + f.extra_ids %}<span class="chip {{ indicators[i].kind }}">{{ indicators[i].plain }} <i>{{ i }}</i>{% if i in f.extra_ids %} <i>(also used)</i>{% endif %}</span>{% endfor %}</a>
+        {% endfor %}
+        </div>
+        <p class="demand">Strategy type sets the demand; teamwork, structure and the home for digital are judged against it.</p>
+      </div>
+      <div class="branch chg"><span class="lbl">Change: can the company get there?</span>
+        <div class="fws">
+        {% for f in frameworks if f.key in ["kotter", "lewin"] %}
+          <a class="fwnode" href="#fw-{{ f.key }}" style="text-decoration:none"><div class="t">{{ f.theory_short }}</div><div class="c">{{ f.construct.split(':')[0] }}</div>
+          {% for i in f.ids %}<span class="chip {{ indicators[i].kind }}">{{ indicators[i].plain }} <i>{{ i }}</i></span>{% endfor %}</a>
+        {% endfor %}
+        </div>
+        <p class="demand">Kotter: how far along the change is. Lewin: whether the forces for change outweigh the forces against.</p>
+      </div>
+    </div>
+  </div>
+
+  <h3 style="margin-top:22px">All 26 indicators: what is measured, the three levels, and where it is read</h3>
+  <p class="q">Each quote is given one of three levels. The level becomes the score: high = {{ R.anchor_scores.high }}, mid = {{ R.anchor_scores.mid }}, low = {{ R.anchor_scores.low }}.
+  The levels below are word for word from <span class="code">config/indicator_library.csv</span>, the same yardstick the extraction prompts and the consultant use.</p>
+  {% for f in frameworks %}
+  <div class="card">
+    <h3>{{ FWNAME[f.key] }}</h3>
+    <div class="q">{{ f.construct }}</div>
+    <div class="tbl"><table>
+      <tr><th style="width:24%">Indicator</th><th style="width:40%">Levels (score 2 / 1 / 0)</th><th>Main sources</th><th style="width:10%">Type</th></tr>
+      {% for i in f.ids + f.extra_ids %}{% set x = indicators[i] %}
+      <tr><td>{{ ind(i) }}<div class="q" style="font-size:12.5px;margin:2px 0 0">{{ x.name }}{% if i in f.extra_ids %} · borrowed from the Kotter list{% endif %}</div></td>
+        <td><div class="anc"><div class="h"><b>high · 2</b>{{ x.high }}</div><div class="m"><b>mid · 1</b>{{ x.mid }}</div><div class="l"><b>low · 0</b>{{ x.low }}</div></div></td>
+        <td>{{ x.sources|join(", ") }}</td>
+        <td>{% if x.kind == "claimed" %}<span class="pill sbrand">claimed</span>{% else %}<span class="pill sb">enacted</span>{% endif %}</td></tr>
+      {% endfor %}
+    </table></div>
+  </div>
+  {% endfor %}
+
+  <!-- ======================================================================= 2 -->
+  <h2 id="rationale"><span class="num">2</span>Why each reading means what it does</h2>
+  <p class="sub">For every framework: the theory, the hypothesis we test, and for every indicator the reasoning that links a high, mid or low reading to the construct,
+  and the exact job the score does in the calculation.</p>
+  {% for f in frameworks %}
+  <div class="card" id="fw-{{ f.key }}">
+    <div class="code">{{ f.theory }}</div>
+    <h3>{{ f.question }}</h3>
+    <div class="two" style="margin:8px 0">
+      <div><h4 style="margin-top:0">The theory in one paragraph</h4><div>{{ f.core_idea }}</div></div>
+      <div><h4 style="margin-top:0">Our hypothesis</h4><div class="how" style="margin-top:0">{{ f.hypothesis }}</div><div class="q">{{ f.why_here }}</div></div>
+    </div>
+    <div class="tbl"><table>
+      <tr><th style="width:22%">Indicator</th><th>Why the reading means what it does</th><th style="width:28%">Its job in the calculation</th></tr>
+      {% for i in f.ids + f.extra_ids %}{% set x = indicators[i] %}
+      <tr><td>{{ ind(i) }}<div class="q" style="font-size:12.5px;margin:4px 0 0">{{ x.scale }}</div></td>
+        <td>{{ x.why }}{% if x.look_for %}<div class="q" style="font-size:12.5px;margin:6px 0 0"><b>The extraction prompt asks for:</b> {{ x.look_for }}</div>{% endif %}</td>
+        <td>{{ x.role }}{% if x.rules %}<div style="margin-top:4px">{% for r in x.rules %}<span class="pill sbrand" style="margin:1px 2px 1px 0">{{ r }} · {{ (rules|selectattr("id","equalto",r)|first).plain }}</span>{% endfor %}</div>{% endif %}</td></tr>
+      {% endfor %}
+    </table></div>
+  </div>
+  {% endfor %}
+
+  <!-- ======================================================================= 3 -->
+  <h2 id="outcome"><span class="num">3</span>From quotes to a verdict: the basis for the diagnosis</h2>
+  <p class="sub">Every step below is a script. The formulas are copied from the code (<span class="code">scripts/common.py</span>, <span class="code">scripts/score_*.py</span>,
+  <span class="code">scripts/diagnose.py</span>) and every number is read from <span class="code">config/rules.yaml</span> when this page is built.</p>
+
+  <div class="card">
+    <h3>3.1 The full flow</h3>
+    <div class="flowv">
+      <div class="st"><b>Find and approve documents</b><span class="who ai">AI</span><span class="who human">You · Checkpoint 1</span><div class="d">Official filings first. Each document gets a reliability tier from its type.</div></div><div class="dn">▼</div>
+      <div class="st"><b>Copy a quote into an evidence card</b><span class="who ai">AI</span><div class="d">One quote, one indicator, a proposed level (high / mid / low) and an evidence type (fact, company claim, outside view, inference).</div></div><div class="dn">▼</div>
+      <div class="st dec"><b>Is the quote really on that page?</b><span class="who script">Script</span><div class="d">Exact match, or fuzzy ≥ {{ R.quote_match.fuzzy_threshold }} that keeps every number, negation and long word. No → card rejected, never used.</div></div><div class="dn">▼</div>
+      <div class="st"><b>Accept, reject or re-level the card</b><span class="who human">You · Checkpoint 2</span><div class="d">Only accepted, verified cards go further.</div></div><div class="dn">▼</div>
+      <div class="st"><b>Indicator score + confidence</b><span class="who script">Script</span><div class="d">The shared score rule (3.2) and the confidence ladder (3.3).</div></div><div class="dn">▼</div>
+      <div class="st"><b>Six framework results</b><span class="who script">Script</span><div class="d">Strategy type, teamwork, structure, home for digital, progress of change, readiness (3.4).</div></div><div class="dn">▼</div>
+      <div class="st dec"><b>Eight rules check for problems</b><span class="who script">Script</span><div class="d">Each rule: fired, not fired, or not evaluable if an input has no evidence (3.5).</div></div><div class="dn">▼</div>
+      <div class="st"><b>Severity and overall verdict</b><span class="who script">Script</span><div class="d">Severity from sector and evidence strength; verdict from the count of fired problems (3.6).</div></div><div class="dn">▼</div>
+      <div class="st"><b>Options and the trace</b><span class="who script">Script</span><span class="who ai">AI explains</span><div class="d">Options chosen by fixed conditions; every finding traced back to a page.</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>3.2 How one indicator is scored (the shared score rule)</h3>
+    <p class="q">From <span class="code">common.score_indicator</span>. The same rule for all 26 indicators, except that the job-postings indicator {{ indc("IN-13") }} is counted from the postings sample when one is approved.</p>
+    <div class="dtree">
+      <div class="dq"><div class="ask">Are there accepted, verified cards for this indicator that are not inferences?</div>
+        <div class="no"><b>No</b>Score = <b>not enough evidence</b> (INSUFFICIENT). Never 0. Inference cards never score on their own.</div><div class="yes"><b>Yes</b>Go on.</div></div>
+      <div class="dq"><div class="ask">Do all those cards give the same level?</div>
+        <div class="yes"><b>Yes</b>Score = that level (high {{ R.anchor_scores.high }}, mid {{ R.anchor_scores.mid }}, low {{ R.anchor_scores.low }}). No conflict.</div>
+        <div class="no"><b>No → conflict</b>Take only cards from the most reliable tier present. If they still disagree, take the <b>lower</b> level. Conflict = true; the "evidence points both ways" rule (R8) flags it.</div></div>
+      <div class="dq"><div class="ask">Confidence</div>
+        <div class="yes"><b>Computed on</b>only the cards that agree with the level used (ladder in 3.3).</div>
+        <div class="no"><b>If conflict</b>High → Medium, Medium → Low (never below Low).</div></div>
+    </div>
+    <h4>Job-postings sample for {{ indc("IN-13") }}</h4>
+    <div class="formula">share = postings whose TITLE matches a product/agile role ÷ all postings in approved packs
+if postings &lt; <b>{{ stc.in13_job_sample.min_sample }}</b>      → not enough evidence ("sample too small")
+share ≥ <b>{{ (stc.in13_job_sample.common_share * 100)|round|int }}%</b> → high (Common) · share ≥ <b>{{ (stc.in13_job_sample.some_share * 100)|round|int }}%</b> → mid (Some) · else → low (Rare)
+confidence fixed at <b>{{ stc.in13_job_sample.confidence }}</b></div>
+  </div>
+
+  <div class="card">
+    <h3>3.3 How sure are we? The confidence ladder</h3>
+    <p class="q">From <span class="code">common.confidence</span>. It never changes a score, only how far you can lean on it.</p>
+    <div class="ladder">
+      <div style="height:70px;background:#9e9e9e"><b>Not enough evidence</b>no accepted card, or inferences only</div>
+      <div style="height:100px;background:#d08a3a"><b>Low</b>anything weaker than Medium, e.g. one company claim</div>
+      <div style="height:130px;background:#c2510c"><b>Medium</b>at least one FACT, or 2+ company claims giving the same level</div>
+      <div style="height:160px;background:#2e7d32"><b>High</b>at least one FACT, and cards from 2+ different documents of 2+ different types</div>
+    </div>
+    <div class="two">
+      <div class="how"><b>A framework is as sure as its weakest input.</b> <span class="code">framework_conf</span> takes the lowest confidence among the indicators it used.</div>
+      <div class="how"><b>Document tiers</b> (from the document type): {% for t, dt in tiers %}{% if loop.first or tiers[loop.index0-1][0] != t %}{% if not loop.first %}; {% endif %}<b>Tier {{ t }}</b>: {% else %}, {% endif %}{{ doc_names.get(dt, dt) }}{% endfor %}.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>3.4 The six framework formulas</h3>
+    <p class="q">"Score" below means the indicator score 0, 1 or 2. Missing scores stay missing: a framework never fills a gap with 0.</p>
+
+    <h4 id="f-ms">Strategy type (Miles and Snow) <span class="code">score_miles_snow.py</span></h4>
+    <div class="formula">Reactor test : if <b>{{ ms.reactor_if_zero|join(" = 0 AND ") }} = 0</b> → <b>Reactor</b> (strategy incoherence; design not analysed)
+posture sum  : <b>{{ ms.posture_sum|join(" + ") }}</b>   (0 to 6)
+bands        : {% for b in ms.bands %}{{ b.min }}–{{ b.max }} → <b>{{ b.posture }}</b>{% if not loop.last %} · {% endif %}{% endfor %}
+any of {{ ms.posture_sum|join(", ") }} missing → not enough evidence</div>
+    {{ legend(ms.indicators) }}
+    {% set psum = E.fr.miles_snow.posture_sum if E and E.fr.miles_snow else none %}
+    <svg class="nl" viewBox="0 0 660 86" width="100%" role="img" aria-label="Posture sum from 0 to 6 with bands">
+      {% for b in ms.bands %}{% set x1 = 30 + (b.min - 0.5 if b.min > 0 else 0) * 100 %}{% set x2 = 30 + (b.max + 0.5 if b.max < 6 else 6) * 100 %}
+      <rect x="{{ x1 }}" y="22" width="{{ x2 - x1 }}" height="26" rx="6" fill="{{ {'Prospector': '#e3f3e5', 'Analyzer': '#fdf0dc', 'Defender': '#efefef'}[b.posture] }}"/>
+      <text x="{{ (x1 + x2) / 2 }}" y="39" text-anchor="middle" fill="#333" font-weight="700">{{ b.posture }}</text>{% endfor %}
+      {% for v in range(7) %}<line x1="{{ 30 + v*100 }}" y1="48" x2="{{ 30 + v*100 }}" y2="55" stroke="#999"/><text x="{{ 30 + v*100 }}" y="68" text-anchor="middle" fill="#666">{{ v }}</text>{% endfor %}
+      {% if psum is not none %}<path d="M{{ 30 + psum*100 }} 20 l-7 -12 h14 z" fill="#f26b1d"/><text x="{{ 30 + psum*100 }}" y="84" text-anchor="middle" fill="#c2510c" font-weight="700">{{ E.company }}: {{ psum }}</text>{% endif %}
+    </svg>
+
+    <h4 id="f-th">Teamwork (Thompson) <span class="code">score_thompson.py</span></h4>
+    <div class="formula">required = map({{ th.required_from }}) : {% for k, v in th.required_map.items() %}{{ k }} → <b>{{ v }}</b>{% if not loop.last %}, {% endif %}{% endfor %}
+actual   = <b>3</b> if any of {{ th.actual_from|join(", ") }} = 2
+           else (if any is missing → not enough evidence, lower bound shown)
+           else <b>2</b> if any = 1, else <b>1</b>
+levels   : {% for k, v in th.level_names.items() %}{{ k }} = {{ v }}{% if not loop.last %} · {% endif %}{% endfor %}</div>
+    {{ legend(th.indicators) }}
+
+    <h4 id="f-st">Structure (mechanistic vs organic) <span class="code">score_structure.py</span></h4>
+    <div class="formula">each dimension = rigid scale of its indicator score : {% for k, v in stc.mechanistic_scale.items() %}{{ k }} → <b>{{ v }}</b>{% if not loop.last %}, {% endif %}{% endfor %}   (1 organic … 3 mechanistic)
+dimensions : {% for d, i in stc.dimensions.items() %}{{ d }} = {{ i }}{% if not loop.last %}, {% endif %}{% endfor %}
+need ≥ <b>{{ stc.min_dimensions }}</b> scored dimensions, else not enough evidence
+average    = sum of scored dimensions ÷ their count   (rounded to 1 decimal, half up)
+class      : average ≤ <b>{{ stc.bands.organic_max }}</b> → organic · ≥ <b>{{ stc.bands.mechanistic_min }}</b> → mechanistic · else mixed
+target     : {% for p, t in stc.posture_target.items() %}{{ p }} → {{ t if t is not none else "none" }}{% if not loop.last %}, {% endif %}{% endfor %} ; the dimension furthest from the target is named</div>
+    {{ legend(stc.indicators) }}
+    {% set savg = E.fr.structure.average if E and E.fr.structure else none %}
+    <svg class="nl" viewBox="0 0 660 86" width="100%" role="img" aria-label="Structure average from 1 to 3 with bands">
+      {% set xo = 30 + (stc.bands.organic_max - 1) * 300 %}{% set xm = 30 + (stc.bands.mechanistic_min - 1) * 300 %}
+      <rect x="30" y="22" width="{{ xo - 30 }}" height="26" rx="6" fill="#e3f3e5"/><text x="{{ (30 + xo)/2 }}" y="39" text-anchor="middle" font-weight="700" fill="#333">organic</text>
+      <rect x="{{ xo }}" y="22" width="{{ xm - xo }}" height="26" fill="#fdf0dc"/><text x="{{ (xo + xm)/2 }}" y="39" text-anchor="middle" font-weight="700" fill="#333">mixed</text>
+      <rect x="{{ xm }}" y="22" width="{{ 630 - xm }}" height="26" rx="6" fill="#fde4e1"/><text x="{{ (xm + 630)/2 }}" y="39" text-anchor="middle" font-weight="700" fill="#333">mechanistic</text>
+      {% for v in [1, stc.bands.organic_max, 2, stc.bands.mechanistic_min, 3] %}<line x1="{{ 30 + (v-1)*300 }}" y1="48" x2="{{ 30 + (v-1)*300 }}" y2="55" stroke="#999"/><text x="{{ 30 + (v-1)*300 }}" y="68" text-anchor="middle" fill="#666">{{ v }}</text>{% endfor %}
+      {% if savg is not none %}<path d="M{{ 30 + (savg-1)*300 }} 20 l-7 -12 h14 z" fill="#f26b1d"/><text x="{{ 30 + (savg-1)*300 }}" y="84" text-anchor="middle" fill="#c2510c" font-weight="700">{{ E.company }}: {{ savg }}</text>
+      {% elif E %}<text x="330" y="84" text-anchor="middle" fill="#888">{{ E.company }}: not enough evidence (fewer than {{ stc.min_dimensions }} dimensions scored)</text>{% endif %}
+    </svg>
+    <div class="cap">An average of exactly {{ stc.bands.organic_max }} counts as organic and exactly {{ stc.bands.mechanistic_min }} as mechanistic.</div>
+
+    <h4 id="f-amb">Home for digital (ambidexterity) <span class="code">score_ambidexterity.py</span></h4>
+    <div class="dtree">
+      <div class="dq"><div class="ask">{{ indc("IN-14") }} = 2 AND {{ indc("IN-15") }} ≥ 1 ?</div><div class="yes"><b>Yes</b><b style="font-size:14px;text-transform:none;opacity:1">Structural</b>separate unit with its own leader, and money</div><div class="no"><b>No</b>next question</div></div>
+      <div class="dq"><div class="ask">{{ indc("IN-14") }} ≤ 1 AND {{ indc("IN-16") }} = 2 ?</div><div class="yes"><b>Yes</b><b style="font-size:14px;text-transform:none;opacity:1">Integrated</b>digital inside the core with formal links</div><div class="no"><b>No</b>next question</div></div>
+      <div class="dq"><div class="ask">{{ indc(amb.contextual_indicator) }} ≥ 1 ?</div><div class="yes"><b>Yes</b><b style="font-size:14px;text-transform:none;opacity:1">Contextual</b>people balance both, steered by pay</div><div class="no"><b>No</b><b style="font-size:14px;text-transform:none;opacity:1">None</b>no home for digital</div></div>
+    </div>
+    <p class="q" style="margin-top:6px">Three-valued logic: if a missing score could change the answer at any step, the result is "not enough evidence". If both {{ indc("IN-14") }} and {{ indc("IN-16") }} are missing, it is "not enough evidence" straight away.</p>
+
+    <h4 id="f-ko">Progress of the change (Kotter) <span class="code">score_kotter.py</span></h4>
+    <div class="stages">
+      {% for s, i in kotter_stage_ind.items() %}<div class="sg{% if not i %} none{% endif %}"><span class="code">{{ s }}</span><b>{{ stage_names[s] }}</b>{% if i %}{{ indicators[i].plain }} <span class="code">{{ i }}</span>{% else %}no indicator: always not enough evidence{% endif %}</div>{% endfor %}
+    </div>
+    <div class="phases"><div>Getting ready (unfreeze): {{ ko.phases.unfreeze|join(", ") }}</div><div>Changing: {{ ko.phases.change|join(", ") }}</div><div>Sticking: {{ ko.phases.refreeze|join(", ") }}</div></div>
+    <div class="formula">phase average = mean of its SCORED steps (missing steps left out; all missing → not enough evidence)
+current phase = the LATEST phase whose average ≥ <b>{{ ko.phase_threshold }}</b>   (none → "no phase with average ≥ 1")
+also kept for rule R4: avg({{ R.rules.R4.early_stages|join(", ") }}) and avg({{ R.rules.R4.late_stages|join(", ") }})</div>
+
+    <h4 id="f-lw">Forces for and against (Lewin) <span class="code">score_lewin.py</span></h4>
+    <div class="formula">each accepted, non-inference card on {{ (lw.drivers + lw.restraints)|join(", ") }} is one force:
+  strength = <b>3</b> if level high AND Tier 1 document AND the quote contains a number
+             <b>2</b> if level high or mid
+             <b>1</b> otherwise{% if lw.count_low_anchor_as_force %} (a low-level card still counts as a weak force){% endif %}
+drivers    = sum of strengths on {{ lw.drivers|join(", ") }}
+restraints = sum of strengths on {{ lw.restraints|join(", ") }}
+net        = drivers − restraints
+readiness  : net ≥ <b>+{{ lw.bands.high_min }}</b> → High · net ≤ <b>{{ lw.bands.low_max }}</b> → Low · else Moderate
+largest restraint = highest strength, then most reliable tier, then lowest card number
+no accepted card on the driver side, or on every restraint → not enough evidence</div>
+    {{ legend(lw.indicators) }}
+    <div class="note">The force field uses each card's strength, not the indicator score. The indicator scores of {{ (lw.drivers + lw.restraints)|join(", ") }} only decide whether there is evidence on each side and how confident the result is.</div>
+    {% set lnet = E.fr.lewin.net if E and E.fr.lewin else none %}
+    <svg class="nl" viewBox="0 0 660 86" width="100%" role="img" aria-label="Lewin net from -8 to +8 with bands">
+      {% set xl = 330 + lw.bands.low_max * 37.5 %}{% set xh = 330 + lw.bands.high_min * 37.5 %}
+      <rect x="30" y="22" width="{{ xl - 30 }}" height="26" rx="6" fill="#fde4e1"/><text x="{{ (30 + xl)/2 }}" y="39" text-anchor="middle" font-weight="700" fill="#333">Low readiness</text>
+      <rect x="{{ xl }}" y="22" width="{{ xh - xl }}" height="26" fill="#fdf0dc"/><text x="330" y="39" text-anchor="middle" font-weight="700" fill="#333">Moderate</text>
+      <rect x="{{ xh }}" y="22" width="{{ 630 - xh }}" height="26" rx="6" fill="#e3f3e5"/><text x="{{ (xh + 630)/2 }}" y="39" text-anchor="middle" font-weight="700" fill="#333">High readiness</text>
+      {% for v in range(-8, 9, 2) %}<line x1="{{ 330 + v*37.5 }}" y1="48" x2="{{ 330 + v*37.5 }}" y2="55" stroke="#999"/><text x="{{ 330 + v*37.5 }}" y="68" text-anchor="middle" fill="#666">{{ '%+d' % v if v else 0 }}</text>{% endfor %}
+      {% if lnet is not none %}{% set lx = [[30, 330 + lnet*37.5]|max, 630]|min %}<path d="M{{ lx }} 20 l-7 -12 h14 z" fill="#f26b1d"/><text x="{{ lx }}" y="84" text-anchor="middle" fill="#c2510c" font-weight="700">{{ E.company }}: {{ '%+d' % lnet }}</text>{% endif %}
+    </svg>
+    <div class="cap">A net of exactly {{ lw.bands.low_max }} counts as Low and exactly +{{ lw.bands.high_min }} as High.</div>
+  </div>
+
+  <div class="card">
+    <h3>3.5 The eight rules that look for problems</h3>
+    <p class="q">From <span class="code">diagnose.py</span>. A rule is <b>fired</b> when its condition is true, <b>not fired</b> when it is false, and <b>not evaluable</b> when any input
+    has no evidence. A Reactor strategy makes every rule not evaluable.</p>
+    <div class="tbl"><table>
+      <tr><th style="width:24%">Rule</th><th>Exact condition</th><th style="width:22%">Indicators behind it</th><th style="width:13%">Counts in verdict?</th></tr>
+      {% for r in rules %}<tr><td>{{ rl(r.id) }}<div class="q" style="font-size:12.5px;margin:2px 0 0">Verdict label: {{ r.verdict }}</div></td>
+        <td><span class="mono" style="display:block;margin:0">{{ r.condition }}</span><div class="q" style="font-size:12.5px;margin:4px 0 0">{{ r.what }}</div></td>
+        <td style="font-size:12.5px">{% if r.indicators %}{% for i in r.indicators %}{{ indicators[i].plain }} <span class="code">{{ i }}</span>{% if not loop.last %}; {% endif %}{% endfor %}{% else %}any indicator{% endif %}</td>
+        <td>{% if r.counted %}<span class="pill sbrand">yes</span>{% else %}<span class="pill sna">no, to the consultant</span>{% endif %}</td></tr>{% endfor %}
+    </table></div>
+  </div>
+
+  <div class="card">
+    <h3>3.6 Severity and the overall verdict</h3>
+    <div class="two">
+      <div>
+        <h4 style="margin-top:0">Severity of each fired rule</h4>
+        <div class="formula">start   = <b>{{ R.severity.base }}</b>   (scale {{ R.severity.levels|join(" < ") }})
++ sector turbulence : high <b>+{{ cm.severity_adjustment.sector_turbulence.high }}</b>, medium +{{ cm.severity_adjustment.sector_turbulence.medium }}, low +{{ cm.severity_adjustment.sector_turbulence.low }}
++ size {{ cm.severity_adjustment.size.values()|list|join("/") }} · ownership {{ cm.severity_adjustment.ownership.values()|list|join("/") }} (recorded, no effect by default)
+clamp to {{ R.severity.levels[0] }}…{{ R.severity.levels[-1] }}
+cap  : weakest input confidence Low → at most <b>{{ R.severity.cap_if_weakest_confidence.Low }}</b></div>
+        <p class="q">High-turbulence sectors: {{ turbulence.high|join(", ")|replace("_", " ") }}. Low: {{ turbulence.low|join(", ")|replace("_", " ") }}. Any other sector is medium.</p>
+      </div>
+      <div>
+        <h4 style="margin-top:0">Overall verdict (checked top to bottom)</h4>
+        <div class="dtree">
+          <div class="dq" style="grid-template-columns:1.4fr 1fr"><div class="ask">Strategy type is Reactor?</div><div class="yes" style="background:var(--s0bg)"><b>Yes</b>{{ R.overall_verdict.reactor }}</div></div>
+          <div class="dq" style="grid-template-columns:1.4fr 1fr"><div class="ask">No misfit rule ({{ R.misfit_rules|join(", ") }}) fired?</div><div class="yes"><b>Yes</b>{{ R.overall_verdict.none }}</div></div>
+          <div class="dq" style="grid-template-columns:1.4fr 1fr"><div class="ask">{{ R.overall_verdict.misfit_min_high }}+ fired with High severity?</div><div class="yes" style="background:var(--s0bg)"><b>Yes</b>Misfit</div></div>
+          <div class="dq" style="grid-template-columns:1.4fr 1fr"><div class="ask">{{ R.overall_verdict.partial_min_count }}+ fired, or exactly one High?</div><div class="yes" style="background:var(--s1bg)"><b>Yes</b>Partial misfit</div></div>
+          <div class="dq" style="grid-template-columns:1.4fr 1fr"><div class="ask">Otherwise (at most {{ R.overall_verdict.broad_fit_max_count }}, all Low or Medium)</div><div class="yes" style="background:var(--s2bg)"><b>Then</b>Broad fit</div></div>
+        </div>
+        <p class="q" style="margin-top:8px">Rule R8 (evidence points both ways) and rules that are not evaluable never count. The report lists the not-evaluable rules next to the verdict.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================= 4 -->
+  <h2 id="options"><span class="num">4</span>The options, and why they follow from the diagnosis</h2>
+  <p class="sub">Options are not invented per company. Each problem (rule) has a fixed list of candidate design options in <span class="code">config/options_library.csv</span>,
+  and each option has a "fits when" condition in <span class="code">config/rules.yaml</span>. A script (<span class="code">select_options.py</span>) picks them.</p>
+  <div class="two">
+    <div class="card">
+      <h3>How options are picked</h3>
+      <div class="flowv">
+        <div class="st"><b>For each misfit rule that fired</b><div class="d">R8 and not-evaluable rules get no options.</div></div><div class="dn">▼</div>
+        <div class="st"><b>Take its candidate options</b><div class="d">the library rows whose "triggered by" list names the rule</div></div><div class="dn">▼</div>
+        <div class="st dec"><b>Test each "fits when" condition</b><div class="d">a small expression over posture, structure, ownership, sector and the number of misfits, checked by a safe parser (no free code)</div></div><div class="dn">▼</div>
+        <div class="st"><b>{{ R.options.min }} or more fit → keep the first {{ R.options.max }}</b><div class="d">Fewer than {{ R.options.min }} fit → show every candidate, marking the others "fit not confirmed".</div></div><div class="dn">▼</div>
+        <div class="st"><b>Attach the evidence</b><div class="d">the accepted cards behind the rule's inputs (for low readiness, plus the largest restraint)</div></div><div class="dn">▼</div>
+        <div class="st"><b>AI writes 2–3 plain sentences</b><span class="who ai">AI</span><div class="d">Refused if it cites a card not behind the rule, or is not 1–4 sentences. Logged and marked AI-written.</div></div>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Which problem leads to which option</h3>
+      <div class="tbl"><table class="mx">
+        <tr><th>Option</th>{% for r in rules if r.counted %}<th title="{{ r.plain }}">{{ r.id }}</th>{% endfor %}</tr>
+        {% for o in options %}<tr><td style="font-size:13px"><b>{{ o.name }}</b> <span class="code">{{ o.id }}</span></td>
+          {% for r in rules if r.counted %}<td>{% if r.id in o.triggered_by %}<span class="dot" title="{{ r.plain }}"></span>{% endif %}</td>{% endfor %}</tr>{% endfor %}
+      </table></div>
+      <p class="q" style="font-size:12.5px;margin-top:8px">{% for r in rules if r.counted %}{{ r.id }} = {{ r.plain }}{% if not loop.last %}; {% endif %}{% endfor %}.</p>
+    </div>
+  </div>
+  {% for o in options %}
+  <div class="card opt" id="{{ o.id }}">
+    <h3>{{ o.name }} <span class="code">{{ o.id }}</span>{% for r in o.triggered_by %}<span class="pill sbrand">{{ r }} · {{ (rules|selectattr("id","equalto",r)|first).plain }}</span>{% endfor %}</h3>
+    <div class="q"><b>Fits when:</b> {{ o.fits_when_text }} · <span class="code">{{ o.fits_when_expr }}</span>{% if o.best_when %}<br><b>In plain words:</b> {{ o.best_when }}{% endif %}</div>
+    <div class="pc">
+      <div class="p"><h4>Pros</h4><b>{{ o.benefit }}</b> <span class="code">(library)</span>{% if o.pros %}<ul>{% for p in o.pros %}<li>{{ p }}</li>{% endfor %}</ul>{% endif %}</div>
+      <div class="c"><h4>Cons</h4><b>{{ o.risk }}</b> <span class="code">(library)</span>{% if o.cons %}<ul>{% for p in o.cons %}<li>{{ p }}</li>{% endfor %}</ul>{% endif %}</div>
+    </div>
+    <div class="q" style="margin-top:8px"><b>Assumes:</b> {{ o.assumptions }}</div>
+  </div>
+  {% endfor %}
+
+  <!-- ======================================================================= 5 -->
+  <h2 id="example"><span class="num">5</span>Worked example{% if E %}: {{ E.company }}{% endif %}</h2>
+  {% if E %}
+  <p class="sub">A real, finished report, shown step by step with the data it stored. Sector: {{ E.sector }} ({{ E.turbulence }} turbulence) · size: {{ E.size }} · ownership: {{ E.ownership }}.
+  Full report: <a href="{{ E.dashboard }}">open the {{ E.company }} dashboard</a>.</p>
+  {% set rc = E.recompute %}
+  <div class="{{ 'note' if not rc.diffs else 'warn' }}">
+    {% if not rc.diffs %}<b class="ok">Reproduced.</b> When this page was built, every formula was re-run on the report's accepted quotes: all 26 indicator scores, 6 framework results, {{ E.diag.rules|length }} rules,
+    the verdict and the options came out exactly as stored ({{ rc.checked }} checks, 0 differences).
+    {% else %}<b class="bad">Not fully reproduced.</b> Re-running the formulas on the stored quotes gave {{ rc.diffs|length }} difference(s), most likely because a rule in config changed after this report was made:
+    <ul>{% for d in rc.diffs %}<li class="code" style="white-space:normal">{{ d }}</li>{% endfor %}</ul>{% endif %}
+  </div>
+
+  <div class="card">
+    <h3>Step 1 · The documents</h3>
+    <div class="tbl"><table>
+      <tr><th>Document</th><th>Type</th><th>Tier</th><th>Status</th></tr>
+      {% for s in E.sources %}<tr><td>{% if s.status == "MISSING" %}Not found: {{ doc_names.get(s.doc_type, s.doc_type) }}{% else %}{{ s.title or s.id }}{% endif %} <span class="code">{{ s.id }}</span></td><td>{{ doc_names.get(s.doc_type, s.doc_type) }}</td><td>{{ s.tier }}</td>
+        <td>{% if s.status == "PRESENT" %}<span class="pill s2">used</span>{% else %}<span class="pill sna">missing</span>{% endif %}</td></tr>{% endfor %}
+    </table></div>
+    {% set nmiss = E.sources|selectattr("status", "equalto", "MISSING")|list|length %}
+    {% if nmiss %}<p class="q" style="margin-top:6px">{{ nmiss }} required document(s) could not be used. Every indicator that depends on them is "not enough evidence", which is why some rules below are not evaluable.</p>{% endif %}
+  </div>
+
+  <div class="card">
+    <h3>Step 2 · The evidence cards ({{ E.cards|length }} accepted and verified{% if E.n_cards_all != E.cards|length %} of {{ E.n_cards_all }}{% endif %})</h3>
+    <div class="tbl"><table>
+      <tr><th style="width:8%">Card</th><th style="width:18%">Question</th><th style="width:15%">Where</th><th>Quote</th><th style="width:9%">Level</th><th style="width:10%">Type</th></tr>
+      {% for c in E.cards %}<tr><td class="code">{{ c.id }}</td><td>{{ ind(c.indicator_id) }}</td><td>{{ srcname(c.source_id) }}, p. {{ c.page_no }}<div class="code">Tier {{ c.tier }}</div></td>
+        <td class="quote">"{{ c.quote }}"</td><td>{{ anc(c.anchor) }}</td><td style="font-size:12.5px">{{ c.etag|replace("_", " ")|lower }}</td></tr>{% endfor %}
+    </table></div>
+  </div>
+
+  <div class="card">
+    <h3>Step 3 · The 26 indicator scores</h3>
+    <p class="q">Each row is the shared score rule (3.2) applied to the cards above. "Working" is the script's own text.</p>
+    <div class="tbl"><table>
+      <tr><th style="width:26%">Indicator</th><th style="width:13%">Score</th><th style="width:11%">Confidence</th><th>Working</th></tr>
+      {% for i, s in E.scores.items() %}<tr><td>{{ ind(i) }}</td><td>{{ sc(s.score) }}</td>
+        <td>{{ s.confidence }}{% if s.conflict %}<div><span class="pill s1">conflict</span></div>{% endif %}</td><td style="font-size:13px">{{ s.working }}</td></tr>{% endfor %}
+    </table></div>
+  </div>
+
+  <div class="card">
+    <h3>Step 4 · The six framework results</h3>
+    <div class="tbl"><table>
+      <tr><th style="width:22%">Framework</th><th style="width:16%">Result</th><th style="width:10%">Confidence</th><th>The calculation, exactly as stored</th></tr>
+      {% for k in ["miles_snow", "thompson", "structure", "ambidexterity", "kotter", "lewin"] %}{% set f = E.fr.get(k) %}{% if f %}
+      <tr><td><b>{{ FWNAME[k] }}</b></td><td><b>{{ f.result }}</b></td><td>{{ f.confidence }}</td>
+        <td><div class="mono" style="margin:0">{{ f.calculation }}</div>{{ legend(f.indicators_used if k != "lewin" else (lw.indicators)) if f.indicators_used else "" }}{% if k == "kotter" %}<div class="q" style="font-size:12.5px">steps: {% for s, n in stage_names.items() %}{{ s }} = {{ n }}{% if not loop.last %}; {% endif %}{% endfor %}</div>{% endif %}</td></tr>{% endif %}{% endfor %}
+    </table></div>
+    {% if E.forces %}
+    <h4>The force field in detail</h4>
+    <div class="tbl"><table>
+      <tr><th>Card</th><th>Side</th><th>Question</th><th>Level</th><th>Tier</th><th>Number in quote?</th><th>Strength</th></tr>
+      {% for f in E.forces %}<tr><td class="code">{{ f.card_id }}</td><td>{% if f.side == "driver" %}<span class="pill s2">for change</span>{% else %}<span class="pill s0">against</span>{% endif %}</td>
+        <td>{{ ind(f.indicator_id) }}</td><td>{{ anc(f.anchor) }}</td><td>{{ f.tier }}</td><td>{{ "yes" if f.has_number else "no" }}</td><td><b>{{ f.strength }}</b></td></tr>{% endfor %}
+      <tr><td colspan="6" style="text-align:right"><b>drivers − restraints = net</b></td><td><b>{{ E.fr.lewin.drivers_total }} − {{ E.fr.lewin.restraints_total }} = {{ '%+d' % E.fr.lewin.net if E.fr.lewin.net is not none else "–" }}</b></td></tr>
+    </table></div>
+    {% if E.largest %}<p class="q" style="margin-top:6px">Largest restraint: card <span class="code">{{ E.largest.card_id }}</span> on {{ indc(E.largest.indicator_id) }}, strength {{ E.largest.strength }}: <span class="quote">"{{ E.largest.quote }}"</span></p>{% endif %}
+    {% endif %}
+  </div>
+
+  <div class="card">
+    <h3>Step 5 · The rules and the verdict</h3>
+    <div class="tbl"><table>
+      <tr><th style="width:24%">Rule</th><th style="width:13%">Status</th><th>Why (the script's own text)</th><th style="width:22%">Severity working</th></tr>
+      {% for r in E.diag.rules %}<tr><td>{{ rl(r.id) }}</td>
+        <td>{% if r.status == "fired" and r.id not in R.misfit_rules %}<span class="pill s1">flagged</span>{% elif r.status == "fired" %}<span class="pill s0">fired</span>{% elif r.status == "not_fired" %}<span class="pill s2">not fired</span>{% else %}<span class="pill sna">not evaluable</span>{% endif %}{% if r.severity %}<div style="margin-top:3px"><span class="pill s1">{{ r.severity }}</span></div>{% endif %}</td>
+        <td style="font-size:13px">{{ r.reason }}</td><td style="font-size:12.5px">{{ r.severity_working or "" }}</td></tr>{% endfor %}
+    </table></div>
+    {% if E.reason_codes %}{{ legend(E.reason_codes) }}{% endif %}
+    <div class="how" style="margin-top:10px"><b>Overall verdict: {{ E.diag.overall_verdict }}.</b> {{ E.diag.overall_working }}.
+      Strategy type {{ E.diag.posture }} ({{ E.diag.posture_confidence }} confidence) · readiness {{ E.diag.readiness }} ({{ E.diag.readiness_confidence }} confidence).</div>
+    {% set fired = E.diag.rules|selectattr("status", "equalto", "fired")|selectattr("id", "in", R.misfit_rules)|list %}
+    {% if fired and E.largest and fired[0].id == "R5" %}
+    <h4>Tracing the finding back to a page</h4>
+    <div class="trace">
+      <div class="n"><small>Verdict</small><b>{{ E.diag.overall_verdict }}</b></div><div class="arr">→</div>
+      <div class="n"><small>Rule</small>{{ rl("R5") }}, {{ fired[0].severity }}</div><div class="arr">→</div>
+      <div class="n"><small>Framework</small>Forces for and against: net {{ '%+d' % E.fr.lewin.net }}</div><div class="arr">→</div>
+      <div class="n"><small>Indicator</small>{{ ind(E.largest.indicator_id) }}</div><div class="arr">→</div>
+      <div class="n"><small>Card</small><span class="code">{{ E.largest.card_id }}</span>, strength {{ E.largest.strength }}</div><div class="arr">→</div>
+      {% set lc = E.cards|selectattr("id", "equalto", E.largest.card_id)|first %}
+      <div class="n"><small>Page</small>{% if lc %}{{ srcname(lc.source_id) }}, p. {{ lc.page_no }}{% endif %}</div>
+    </div>
+    {% endif %}
+  </div>
+
+  <div class="card">
+    <h3>Step 6 · The options</h3>
+    {% if not E.options %}<p>No misfit rule fired, so no options were selected.</p>{% endif %}
+    {% for g in E.options %}
+      <p><b>{{ rl(g.rule) }}</b>, severity {{ g.severity }}. The script's note: <i>{{ g.selection_note }}</i>.
+      Variables tested: {% for k, v in g.variables.items() %}{{ k|replace("_", " ") }} = {{ v }}{% if not loop.last %}, {% endif %}{% endfor %}.</p>
+      {% for o in g.options %}
+      <div class="card" style="box-shadow:none;margin:8px 0">
+        <h3>{{ o.name }} <span class="code">{{ o.id }}</span> {% if o.fit_confirmed %}<span class="pill s2">fit confirmed</span>{% else %}<span class="pill sna">fit not confirmed</span>{% endif %}</h3>
+        <div class="q">fits when <span class="code">{{ o.fits_when_expr }}</span> → {{ "true" if o.fit_confirmed else "false" }} · benefit: {{ o.benefit }} · risk: {{ o.risk }}</div>
+        {% if o.explanation %}<div class="ai"><span class="who ai">AI-written</span> {{ o.explanation.text }}<div class="code" style="margin-top:4px">logged as {{ o.explanation.ai_log_id }}; card numbers (EV-…) are the evidence cards in step 2</div></div>{% endif %}
+      </div>
+      {% endfor %}
+    {% endfor %}
+  </div>
+  {% else %}
+  <p class="sub">No finished report is available yet. Finish a run and rebuild this page to see a worked example.</p>
+  {% endif %}
+
+  <!-- ======================================================================= 6 -->
+  <h2 id="dataset"><span class="num">6</span>The dataset: every finished report side by side</h2>
+  <p class="sub">Indicator scores of every finished report (the made-up test company is left out). Colour = score; the small text is the confidence. "–" means not enough evidence.</p>
+  {% set cols = dataset.cols %}
+  {% if cols %}
+  <div class="card tbl">
+    <table class="mx">
+      <tr><th>Indicator</th>{% for c in cols %}<th>{{ c.company }}<div class="code">{{ c.sector }}</div></th>{% endfor %}</tr>
+      <tr><td><b>Documents used / missing</b></td>{% for c in cols %}<td>{{ c.present }} / {{ c.missing }}</td>{% endfor %}</tr>
+      <tr><td><b>Accepted quotes</b></td>{% for c in cols %}<td>{{ c.accepted }}</td>{% endfor %}</tr>
+      {% for f in frameworks %}
+      <tr><td colspan="{{ cols|length + 1 }}" style="background:var(--soft);font-weight:700;font-size:12.5px">{{ FWNAME[f.key] }}</td></tr>
+      {% for i in f.ids %}<tr><td>{{ ind(i) }}</td>{% for c in cols %}{% set v = c.scores.get(i) %}
+        <td>{% if v and v[0] in [0, 1, 2] %}<span class="pill s{{ v[0] }}">{{ v[0] }}</span><div class="code">{{ v[1] }}{% if v[2] %} · conflict{% endif %}</div>{% else %}<span class="pill sna">–</span>{% endif %}</td>{% endfor %}</tr>{% endfor %}
+      {% endfor %}
+      <tr><td colspan="{{ cols|length + 1 }}" style="background:var(--soft);font-weight:700;font-size:12.5px">Results</td></tr>
+      <tr><td><b>Strategy type</b></td>{% for c in cols %}<td>{{ c.posture }}</td>{% endfor %}</tr>
+      <tr><td><b>Readiness</b></td>{% for c in cols %}<td>{{ c.readiness }}</td>{% endfor %}</tr>
+      <tr><td><b>Problems found</b></td>{% for c in cols %}<td style="font-size:12.5px">{% for r in c.fired %}{{ r }} · {{ (rules|selectattr("id","equalto",r)|first).plain }}<br>{% else %}none{% endfor %}</td>{% endfor %}</tr>
+      <tr><td><b>Not evaluable</b></td>{% for c in cols %}<td style="font-size:12.5px">{{ c.not_eval|join(", ") or "none" }}</td>{% endfor %}</tr>
+      <tr><td><b>Overall verdict</b></td>{% for c in cols %}<td><b>{{ c.verdict }}</b></td>{% endfor %}</tr>
+    </table>
+    <p class="q" style="font-size:12.5px;margin-top:8px">Rules: {% for r in rules %}{{ r.id }} = {{ r.plain }}{% if not loop.last %}; {% endif %}{% endfor %}.</p>
+  </div>
+  {% else %}<p class="q">No finished reports yet.</p>{% endif %}
+
+  {% if evals %}
+  <div class="card">
+    <h3>How the tool itself is tested (latest eval results)</h3>
+    <div class="tbl"><table>
+      <tr><th>Eval</th><th>Target</th><th>Latest result</th><th>Status</th></tr>
+      {% for e in evals %}<tr><td><b>{{ e.name }}</b></td><td>{{ e.target }}</td><td style="font-size:13px">{{ e.actual }}</td>
+        <td>{% if e.pass is sameas true %}<span class="pill s2">pass</span>{% elif e.pass is sameas false %}<span class="pill s0">fail</span>{% else %}<span class="pill sna">pending</span>{% endif %}</td></tr>{% endfor %}
+    </table></div>
+  </div>
+  {% endif %}
+
+  <!-- ======================================================================= 7 -->
+  <h2 id="qa"><span class="num">7</span>Questions and answers</h2>
+  <p class="sub">Questions an examiner or a client is likely to ask, with answers that point back to the formulas above.</p>
+  {% for g in qa %}
+  <h3 style="margin-top:20px">{{ g.group }}</h3>
+  {% for it in g["items"] %}<details><summary>{{ it.q }}</summary><div class="ans">{{ it.a }}</div></details>{% endfor %}
+  {% endfor %}
+
+  <h2 style="font-size:20px">Words used on this page</h2>
+  <div class="card"><table>
+    <tr><td style="width:22%"><b>Not enough evidence</b> <span class="code">INSUFFICIENT</span></td><td>{{ terms.INSUFFICIENT }}</td></tr>
+    <tr><td><b>Level</b></td><td>{{ terms.anchor }}</td></tr>
+    <tr><td><b>Evidence types</b></td><td>{{ terms.FACT }}<br>{{ terms.COMPANY_CLAIM }}<br>{{ terms.THIRD_PARTY_CLAIM }}<br>{{ terms.INFERENCE }}</td></tr>
+    <tr><td><b>Tier</b></td><td>{{ terms.tier }}</td></tr>
+    <tr><td><b>Conflict</b></td><td>{{ terms.conflict }}</td></tr>
+    <tr><td><b>Checkpoints</b></td><td>{{ terms.CP1 }}<br>{{ terms.CP2 }}</td></tr>
+    <tr><td><b>Codes</b></td><td>IN-01 … IN-26 are the 26 indicators (small questions); R1 … R8 are the eight problem rules; OP-01 … OP-08 are the design options;
+      S1 … S8 are Kotter's eight steps; EV-… numbers are evidence cards; SRC-… numbers are documents. Each code on this page is shown next to its plain name.</td></tr>
+  </table></div>
+  <p class="foot">Built {{ built_at }} by scripts/build_explainer.py from config/rules.yaml, config/context_modifiers.yaml, config/indicator_library.csv, config/options_library.csv,
+  config/plain_english.yaml, config/explainer.yaml, the extraction prompts and the finished run folders. Display only: nothing on this page scores or decides anything.</p>
+</main>
+</body>
+</html>

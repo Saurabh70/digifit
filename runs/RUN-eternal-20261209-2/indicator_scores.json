@@ -2,19 +2,22 @@
   "IN-01": {
     "indicator_id": "IN-01",
     "evidence_ids": [
-      "EV-001"
+      "EV-001",
+      "EV-046"
     ],
     "scoring_ids": [
-      "EV-001"
+      "EV-001",
+      "EV-046"
     ],
     "sources": [
-      "SRC-001"
+      "SRC-002",
+      "SRC-004"
     ],
     "score": 2,
     "anchor": "high",
-    "confidence": "Low",
+    "confidence": "Medium",
     "conflict": false,
-    "working": "1 card(s) agree on 'high'"
+    "working": "2 card(s) agree on 'high'"
   },
   "IN-02": {
     "indicator_id": "IN-02",
@@ -24,7 +27,9 @@
       "EV-019",
       "EV-038",
       "EV-039",
-      "EV-040"
+      "EV-040",
+      "EV-048",
+      "EV-050"
     ],
     "scoring_ids": [
       "EV-013",
@@ -32,19 +37,23 @@
       "EV-019",
       "EV-038",
       "EV-039",
-      "EV-040"
+      "EV-040",
+      "EV-048",
+      "EV-050"
     ],
     "sources": [
-      "SRC-002",
       "SRC-003",
-      "SRC-011",
-      "SRC-012"
+      "SRC-005",
+      "SRC-006",
+      "SRC-007",
+      "SRC-016",
+      "SRC-018"
     ],
     "score": 1,
     "anchor": "mid",
-    "confidence": "Medium",
-    "conflict": false,
-    "working": "6 card(s) agree on 'mid'"
+    "confidence": "Low",
+    "conflict": true,
+    "working": "conflict: EV-013=mid (T2), EV-018=mid (T2), EV-019=mid (T2), EV-038=mid (T3), EV-039=mid (T3), EV-040=mid (T3), EV-048=mid (T2), EV-050=high (T2) → Tier 2 anchor 'mid' used (Tier-2 cards also disagree; lower anchor used); confidence lowered one step for the conflict → Low"
   },
   "IN-03": {
     "indicator_id": "IN-03",
@@ -63,10 +72,10 @@
       "EV-026"
     ],
     "sources": [
-      "SRC-001",
-      "SRC-005",
-      "SRC-006",
-      "SRC-007"
+      "SRC-002",
+      "SRC-009",
+      "SRC-010",
+      "SRC-011"
     ],
     "score": 1,
     "anchor": "mid",
@@ -93,7 +102,8 @@
       "EV-020",
       "EV-027",
       "EV-028",
-      "EV-029"
+      "EV-029",
+      "EV-047"
     ],
     "scoring_ids": [
       "EV-014",
@@ -101,19 +111,21 @@
       "EV-020",
       "EV-027",
       "EV-028",
-      "EV-029"
+      "EV-029",
+      "EV-047"
     ],
     "sources": [
-      "SRC-002",
       "SRC-003",
       "SRC-004",
-      "SRC-006"
+      "SRC-005",
+      "SRC-008",
+      "SRC-010"
     ],
     "score": 1,
     "anchor": "mid",
     "confidence": "Medium",
     "conflict": false,
-    "working": "6 card(s) agree on 'mid'"
+    "working": "7 card(s) agree on 'mid'"
   },
   "IN-06": {
     "indicator_id": "IN-06",
@@ -157,7 +169,7 @@
       "EV-004"
     ],
     "sources": [
-      "SRC-001"
+      "SRC-002"
     ],
     "score": 2,
     "anchor": "high",
@@ -174,7 +186,7 @@
       "EV-005"
     ],
     "sources": [
-      "SRC-001"
+      "SRC-002"
     ],
     "score": 1,
     "anchor": "mid",
@@ -191,7 +203,7 @@
       "EV-006"
     ],
     "sources": [
-      "SRC-001"
+      "SRC-002"
     ],
     "score": 0,
     "anchor": "low",
@@ -224,19 +236,22 @@
   "IN-14": {
     "indicator_id": "IN-14",
     "evidence_ids": [
-      "EV-041"
+      "EV-041",
+      "EV-045"
     ],
     "scoring_ids": [
-      "EV-041"
+      "EV-041",
+      "EV-045"
     ],
     "sources": [
-      "SRC-012"
+      "SRC-001",
+      "SRC-018"
     ],
     "score": 1,
     "anchor": "mid",
-    "confidence": "Low",
+    "confidence": "High",
     "conflict": false,
-    "working": "1 card(s) agree on 'mid'"
+    "working": "2 card(s) agree on 'mid'"
   },
   "IN-15": {
     "indicator_id": "IN-15",
@@ -253,10 +268,10 @@
       "EV-032"
     ],
     "sources": [
-      "SRC-001",
-      "SRC-005",
-      "SRC-006",
-      "SRC-007"
+      "SRC-002",
+      "SRC-009",
+      "SRC-010",
+      "SRC-011"
     ],
     "score": 2,
     "anchor": "high",
@@ -266,14 +281,20 @@
   },
   "IN-16": {
     "indicator_id": "IN-16",
-    "evidence_ids": [],
-    "scoring_ids": [],
-    "sources": [],
-    "score": "INSUFFICIENT",
-    "anchor": null,
-    "confidence": "Insufficient",
+    "evidence_ids": [
+      "EV-049"
+    ],
+    "scoring_ids": [
+      "EV-049"
+    ],
+    "sources": [
+      "SRC-006"
+    ],
+    "score": 1,
+    "anchor": "mid",
+    "confidence": "Low",
     "conflict": false,
-    "working": "no accepted, verified evidence"
+    "working": "1 card(s) agree on 'mid'"
   },
   "IN-17": {
     "indicator_id": "IN-17",
@@ -295,7 +316,7 @@
       "EV-008"
     ],
     "sources": [
-      "SRC-001"
+      "SRC-002"
     ],
     "score": 0,
     "anchor": "low",
@@ -314,8 +335,8 @@
       "EV-021"
     ],
     "sources": [
-      "SRC-002",
-      "SRC-003"
+      "SRC-003",
+      "SRC-005"
     ],
     "score": 0,
     "anchor": "low",
@@ -334,8 +355,8 @@
       "EV-034"
     ],
     "sources": [
-      "SRC-004",
-      "SRC-005"
+      "SRC-008",
+      "SRC-009"
     ],
     "score": 1,
     "anchor": "mid",
@@ -356,8 +377,8 @@
       "EV-023"
     ],
     "sources": [
-      "SRC-002",
-      "SRC-003"
+      "SRC-003",
+      "SRC-005"
     ],
     "score": 2,
     "anchor": "high",
@@ -367,14 +388,20 @@
   },
   "IN-22": {
     "indicator_id": "IN-22",
-    "evidence_ids": [],
-    "scoring_ids": [],
-    "sources": [],
-    "score": "INSUFFICIENT",
-    "anchor": null,
-    "confidence": "Insufficient",
+    "evidence_ids": [
+      "EV-051"
+    ],
+    "scoring_ids": [
+      "EV-051"
+    ],
+    "sources": [
+      "SRC-013"
+    ],
+    "score": 0,
+    "anchor": "low",
+    "confidence": "Low",
     "conflict": false,
-    "working": "no accepted, verified evidence"
+    "working": "1 card(s) agree on 'low'"
   },
   "IN-23": {
     "indicator_id": "IN-23",
@@ -393,9 +420,9 @@
       "EV-044"
     ],
     "sources": [
-      "SRC-001",
-      "SRC-012",
-      "SRC-013"
+      "SRC-002",
+      "SRC-018",
+      "SRC-019"
     ],
     "score": 1,
     "anchor": "mid",
@@ -414,7 +441,7 @@
       "EV-012"
     ],
     "sources": [
-      "SRC-001"
+      "SRC-002"
     ],
     "score": 1,
     "anchor": "mid",
@@ -435,7 +462,7 @@
       "EV-037"
     ],
     "sources": [
-      "SRC-001"
+      "SRC-002"
     ],
     "score": 0,
     "anchor": "low",

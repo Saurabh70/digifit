@@ -1,0 +1,74 @@
+[
+  {
+    "n": 1,
+    "url": "https://b.zmtcdn.com/investor-relations/aca82f73ee270a291d1ae6836b804007_1784985127.pdf",
+    "doc_type": "remuneration_policy",
+    "tier": 1,
+    "title": "Eternal Nomination and Remuneration Policy (official governance page)",
+    "fy": "FY2026-27",
+    "note": "",
+    "host": "b.zmtcdn.com",
+    "credibility": "official",
+    "proposed_at": "2026-12-09T06:45:59+05:30"
+  },
+  {
+    "n": 2,
+    "url": "https://b.zmtcdn.com/investor-relations/Eternal_Shareholders_Letter_Q4FY26_Results.pdf",
+    "doc_type": "investor_deck",
+    "tier": 2,
+    "title": "Eternal Shareholders' Letter Q4 FY26",
+    "fy": "FY2025-26",
+    "note": "",
+    "host": "b.zmtcdn.com",
+    "credibility": "official",
+    "proposed_at": "2026-12-09T06:45:59+05:30"
+  },
+  {
+    "n": 3,
+    "url": "https://b.zmtcdn.com/investor-relations/Eternal_Shareholders_Letter_Q3FY26_Results.pdf",
+    "doc_type": "investor_deck",
+    "tier": 2,
+    "title": "Eternal Shareholders' Letter Q3 FY26",
+    "fy": "FY2025-26",
+    "note": "",
+    "host": "b.zmtcdn.com",
+    "credibility": "official",
+    "proposed_at": "2026-12-09T06:45:59+05:30"
+  },
+  {
+    "n": 4,
+    "url": "https://b.zmtcdn.com/investor-relations/Eternal_Limited_Shareholders_Letter_Q1FY27_Results.pdf",
+    "doc_type": "investor_deck",
+    "tier": 2,
+    "title": "Eternal Shareholders' Letter Q1 FY27",
+    "fy": "FY2026-27",
+    "note": "",
+    "host": "b.zmtcdn.com",
+    "credibility": "official",
+    "proposed_at": "2026-12-09T06:45:59+05:30"
+  },
+  {
+    "n": 5,
+    "url": "https://b.zmtcdn.com/investor-relations/6ad899150a2ed_1792579861.pdf",
+    "doc_type": "press_release",
+    "tier": 2,
+    "title": "Outcome of Board meeting, 21 Oct 2026 (Going-out slump sale, Mygate share swap)",
+    "fy": "FY2026-27",
+    "note": "",
+    "host": "b.zmtcdn.com",
+    "credibility": "official",
+    "proposed_at": "2026-12-09T06:45:59+05:30"
+  },
+  {
+    "n": 6,
+    "url": "https://yourstory.com/2026/10/eternal-pick-44-stake-mygate-divestment-digital-ad-business",
+    "doc_type": "news",
+    "tier": 3,
+    "title": "YourStory: Eternal to pick 4.4% stake in Mygate after divesting digital ad business",
+    "fy": "FY2026-27",
+    "note": "",
+    "host": "yourstory.com",
+    "credibility": "credible publisher",
+    "proposed_at": "2026-12-09T06:45:59+05:30"
+  }
+]

@@ -21,7 +21,7 @@
       "digital_housing": "Structural ambidexterity",
       "structure_target": "mixed"
     },
-    "computed_at": "2026-12-09T06:40:23+05:30"
+    "computed_at": "2026-12-09T06:49:28+05:30"
   },
   "thompson": {
     "result": "required 2, actual INSUFFICIENT",
@@ -39,7 +39,7 @@
       "IN-08": "INSUFFICIENT"
     },
     "confidence": "Medium",
-    "computed_at": "2026-12-09T06:40:23+05:30"
+    "computed_at": "2026-12-09T06:49:28+05:30"
   },
   "structure": {
     "result": "mixed",
@@ -74,23 +74,25 @@
       "digital_proximity": "IN-09"
     },
     "confidence": "Low",
-    "computed_at": "2026-12-09T06:40:23+05:30"
+    "computed_at": "2026-12-09T06:49:28+05:30"
   },
   "ambidexterity": {
-    "result": "INSUFFICIENT",
+    "result": "None",
     "indicators_used": [
       "IN-14",
-      "IN-15"
+      "IN-15",
+      "IN-16",
+      "IN-22"
     ],
-    "calculation": "Structural (IN-14=2 and IN-15≥1): IN-14=1, IN-15=2 → false; Integrated (IN-14≤1 and IN-16=2): IN-16=INSUFFICIENT → unknown → class undecided because of missing evidence → INSUFFICIENT",
+    "calculation": "Structural (IN-14=2 and IN-15≥1): IN-14=1, IN-15=2 → false; Integrated (IN-14≤1 and IN-16=2): IN-16=1 → false; Contextual (IN-22≥1, default): IN-22=0 → false → None",
     "inputs": {
       "IN-14": 1,
       "IN-15": 2,
-      "IN-16": "INSUFFICIENT",
-      "IN-22": "INSUFFICIENT"
+      "IN-16": 1,
+      "IN-22": 0
     },
-    "confidence": "Insufficient",
-    "computed_at": "2026-12-09T06:40:23+05:30"
+    "confidence": "Low",
+    "computed_at": "2026-12-09T06:49:28+05:30"
   },
   "kotter": {
     "result": "change",
@@ -102,26 +104,26 @@
       "S5": null,
       "S6": 2,
       "S7": null,
-      "S8": null
+      "S8": 0
     },
     "phase_averages": {
       "unfreeze": 0.3,
       "change": 2.0,
-      "refreeze": null
+      "refreeze": 0.0
     },
     "missing": [
       "S2",
-      "S3"
+      "S3",
+      "S8"
     ],
     "not_evidenced": [
       "S1",
       "S5",
-      "S7",
-      "S8"
+      "S7"
     ],
     "avg_S1_S3": 0.0,
-    "avg_S6_S8": 2.0,
-    "calculation": "unfreeze: S1=INSUFFICIENT, S2=0, S3=0, S4=1 → avg 0.3; change: S5=INSUFFICIENT, S6=2, S7=INSUFFICIENT → avg 2.0; refreeze: S8=INSUFFICIENT → avg INSUFFICIENT → current phase = change",
+    "avg_S6_S8": 1.0,
+    "calculation": "unfreeze: S1=INSUFFICIENT, S2=0, S3=0, S4=1 → avg 0.3; change: S5=INSUFFICIENT, S6=2, S7=INSUFFICIENT → avg 2.0; refreeze: S8=0 → avg 0.0 → current phase = change",
     "stage_map": {
       "S1": "IN-17",
       "S2": "IN-18",
@@ -136,7 +138,8 @@
       "IN-18",
       "IN-19",
       "IN-20",
-      "IN-21"
+      "IN-21",
+      "IN-22"
     ],
     "inputs": {
       "IN-17": "INSUFFICIENT",
@@ -144,10 +147,10 @@
       "IN-19": 0,
       "IN-20": 1,
       "IN-21": 2,
-      "IN-22": "INSUFFICIENT"
+      "IN-22": 0
     },
     "confidence": "Low",
-    "computed_at": "2026-12-09T06:40:23+05:30"
+    "computed_at": "2026-12-09T06:49:28+05:30"
   },
   "lewin": {
     "result": "Moderate",
@@ -279,6 +282,6 @@
       "IN-26": "INSUFFICIENT"
     },
     "confidence": "Low",
-    "computed_at": "2026-12-09T06:40:23+05:30"
+    "computed_at": "2026-12-09T06:49:28+05:30"
   }
 }

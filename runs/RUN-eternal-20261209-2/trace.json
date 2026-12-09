@@ -1,0 +1,1289 @@
+{
+  "run_id": "RUN-eternal-20261209-2",
+  "checked_at": "2026-12-09T06:49:30+05:30",
+  "rules": [
+    {
+      "rule": "R3",
+      "verdict": "Ambidexterity gap",
+      "status": "fired",
+      "pass": true,
+      "broken_reason": null,
+      "chain": {
+        "type": "verdict",
+        "id": "Ambidexterity gap",
+        "children": [
+          {
+            "type": "rule",
+            "id": "R3",
+            "status": "fired",
+            "children": [
+              {
+                "type": "framework",
+                "id": "miles_snow",
+                "ref": "miles_snow.result",
+                "value": "Analyzer",
+                "children": [
+                  {
+                    "type": "indicator",
+                    "id": "IN-01",
+                    "children": [
+                      {
+                        "type": "card",
+                        "id": "EV-001",
+                        "ok": true,
+                        "problems": [],
+                        "indicator_id": "IN-01",
+                        "quote": "We remain on track to achieve our target of ~3,000 stores by Mar-27.",
+                        "tag": "COMPANY_CLAIM",
+                        "anchor": "high",
+                        "children": [
+                          {
+                            "type": "page",
+                            "id": "SRC-002#p22",
+                            "source_id": "SRC-002",
+                            "page_no": 22,
+                            "ok": true,
+                            "problems": [],
+                            "title": "Eternal Annual Report FY2025-26"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "card",
+                        "id": "EV-046",
+                        "ok": true,
+                        "problems": [],
+                        "indicator_id": "IN-01",
+                        "quote": "Is the $3 billion NOV by FY30 target conservative, or is Q1 growth inflated by seasonality?",
+                        "tag": "COMPANY_CLAIM",
+                        "anchor": "high",
+                        "children": [
+                          {
+                            "type": "page",
+                            "id": "SRC-004#p7",
+                            "source_id": "SRC-004",
+                            "page_no": 7,
+                            "ok": true,
+                            "problems": [],
+                            "title": "Eternal Shareholders' Letter Q1 FY27"
+                          }
+                        ]
+                      }
+                    ],
+                    "score": 2,
+                    "confidence": "Medium"
+                  },
+                  {
+                    "type": "indicator",
+                    "id": "IN-02",
+                    "children": [
+                      {
+                        "type": "card",
+                        "id": "EV-013",
+                        "ok": true,
+                        "problems": [],
+                        "indicator_id": "IN-02",
+                        "quote": "Through ‘District’ - our dedicated going-out app, we enable discovery and transactions for large going-out use cases including dining-out, movies, sports, concerts, live events, shopping and activities, for the most premium customer base in the country",
+                        "tag": "COMPANY_CLAIM",
+                        "anchor": "mid",
+                        "children": [
+                          {
+                            "type": "page",
+                            "id": "SRC-003#p17",
+                            "source_id": "SRC-003",
+                            "page_no": 17,
+                            "ok": true,
+                            "problems": [],
+                            "title": "Eternal Company Overview presentation, October 2026"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "card",
+                        "id": "EV-018",
+                        "ok": true,
+                        "problems": [],
+                        "indicator_id": "IN-02",
+                        "quote": "We believe that agentic-style interfaces built within Zomato and Blinkit apps will be able to cater to these customer needs.",
+                        "tag": "COMPANY_CLAIM",
+                        "anchor": "mid",
+                        "children": [
+                          {
+                            "type": "page",
+                            "id": "SRC-005#p5",
+                            "source_id": "SRC-005",
+                            "page_no": 5,
+                            "ok": true,
+                            "problems": [],
+                            "title": "Eternal Shareholders' Letter Q2 FY27"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "card",
+                        "id": "EV-019",
+                        "ok": true,
+                        "problems": [],
+                        "indicator_id": "IN-02",
+                        "quote": "Dark uses fine-tuned frontier open-weight models, running inside our own infrastructure.",
+                        "tag": "COMPANY_CLAIM",
+                        "anchor": "mid",
+                        "children": [
+                          {
+                            "type": "page",
+                            "id": "SRC-005#p4",
+                            "source_id": "SRC-005",
+                            "page_no": 4,
+                            "ok": true,
+                            "problems": [],
+                            "title": "Eternal Shareholders' Letter Q2 FY27"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "card",
+                        "id": "EV-038",
+                        "ok": true,
+                        "problems": [],
+                        "indicator_id": "IN-02",
+                        "quote": "Eternal Ltd on Tuesday announced a strategic collaboration with OpenAI to advance AI capabilities across its businesses.",
+                        "tag": "THIRD_PARTY_CLAIM",
+                        "anchor": "mid",
+                        "children": [
+                          {
+                            "type": "page",
+                            "id": "SRC-016#p1",
+                            "source_id": "SRC-016",
+                            "page_no": 1,
+                            "ok": true,
+                            "problems": [],
+                            "title": "Outlook Business: Eternal and OpenAI partner on AI-native commerce"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "card",
+                        "id": "EV-039",
+                        "ok": true,
+                        "problems": [],
+                        "indicator_id": "IN-02",
+                        "quote": "Internally, Eternal is also considering integrating OpenAI’s latest coding models, including GPT-5.3-Codex, within Stitch, its in-house automation and developer orchestration platform.",
+                        "tag": "THIRD_PARTY_CLAIM",
+                        "anchor": "mid",
+                        "children": [
+                          {
+                            "type": "page",
+                            "id": "SRC-016#p1",
+                            "source_id": "SRC-016",
+                            "page_no": 1,
+                            "ok": true,
+                            "problems": [],
+                            "title": "Outlook Business: Eternal and OpenAI partner on AI-native commerce"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "card",
+                        "id": "EV-040",
+                        "ok": true,
+                        "problems": [],
+                        "indicator_id": "IN-02",
+                        "quote": "Eternal launched Nugget, an AI-native, no-code customer support platform to provide AI agents ranging from conversational AI chatbots to co-pilots, in February 2025.",
+                        "tag": "THIRD_PARTY_CLAIM",
+                        "anchor": "mid",
+                        "children": [
+                          {
+                            "type": "page",
+                            "id": "SRC-018#p1",
+                            "source_id": "SRC-018",
+                            "page_no": 1,
+                            "ok": true,
+                            "problems": [],
+                            "title": "Inc42: Eternal Q1 FY27 profit nearly triples (District, Blinkit numbers)"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "card",
+                        "id": "EV-048",
+                        "ok": true,
+                        "problems": [],
+                        "indicator_id": "IN-02",
+                        "quote": "District Pass is a membership program offering customers attractive benefits across movies and dining-out on the District app",
+                        "tag": "COMPANY_CLAIM",
+                        "anchor": "mid",
+                        "children": [
+                          {
+                            "type": "page",
+                            "id": "SRC-006#p8",
+                            "source_id": "SRC-006",
+                            "page_no": 8,
+                            "ok": true,
+                            "problems": [],
+                            "title": "Eternal Shareholders' Letter Q3 FY26"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "card",
+                        "id": "EV-050",
+                        "ok": true,
+                        "problems": [],
+                        "indicator_id": "IN-02",
+                        "quote": "Zomato’s Healthy Mode and Natural Language Search (NLS) are early examples of this. They could not have been built without AI.",
+                        "tag": "COMPANY_CLAIM",
+                        "anchor": "high",
+                        "children": [
+                          {
+                            "type": "page",
+                            "id": "SRC-007#p6",
+                            "source_id": "SRC-007",
+                            "page_no": 6,
+                            "ok": true,
+                            "problems": [],
+                            "title": "Eternal Shareholders' Letter Q4 FY26"
+                          }
+                        ]
+                      }
+                    ],
+                    "score": 1,
+                    "confidence": "Low"
+                  },
+                  {
+                    "type": "indicator",
+                    "id": "IN-03",
+                    "children": [
+                      {
+                        "type": "card",
+                        "id": "EV-002",
+                        "ok": true,
+                        "problems": [],
+                        "indicator_id": "IN-03",
+                        "quote": "We are amongst the largest deployers of AI in India. We use it to expand our addressable market and improve efficiency across our operations",
+                        "tag": "COMPANY_CLAIM",
+                        "anchor": "mid",
+                        "children": [
+                          {
+                            "type": "page",
+                            "id": "SRC-002#p46",
+                            "source_id": "SRC-002",
+                            "page_no": 46,
+                            "ok": true,
+                            "problems": [],
+                            "title": "Eternal Annual Report FY2025-26"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "card",
+                        "id": "EV-003",
+                        "ok": true,
+                        "problems": [],
+                        "indicator_id": "IN-03",
+                        "quote": "Continuous innovation across platform technology, product and services enhances customer experience, improves operational efficiency, enables discovery of new business opportunities and supports Eternal’s competitive positioning and long-term growth.",
+                        "tag": "COMPANY_CLAIM",
+                        "anchor": "mid",
+                        "children": [
+                          {
+                            "type": "page",
+                            "id": "SRC-002#p99",
+                            "source_id": "SRC-002",
+                            "page_no": 99,
+                            "ok": true,
+                            "problems": [],
+                            "title": "Eternal Annual Report FY2025-26"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "card",
+                        "id": "EV-024",
+                        "ok": true,
+                        "problems": [],
+                        "indicator_id": "IN-03",
+                        "quote": "We are on that path, and over the last 2-3 years, developments on the AI front have given us an opportunity to take a shot at building some new businesses, which is what we are doing.",
+                        "tag": "COMPANY_CLAIM",
+                        "anchor": "high",
+                        "children": [
+                          {
+                            "type": "page",
+                            "id": "SRC-009#p12",
+                            "source_id": "SRC-009",
+                            "page_no": 12,
+                            "ok": true,
+                            "problems": [],
+                            "title": "Earnings call transcript Q2 FY27"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "card",
+                        "id": "EV-025",
+                        "ok": true,
+                        "problems": [],
+                        "indicator_id": "IN-03",
+                        "quote": "but especially on capex, it will go up on a per store basis going forward because there's a lot of automation opportunity here which will increase productivity",
+                        "tag": "COMPANY_CLAIM",
+                        "anchor": "low",
+                        "children": [
+                          {
+                            "type": "page",
+                            "id": "SRC-010#p5",
+                            "source_id": "SRC-010",
+                            "page_no": 5,
+                            "ok": true,
+                            "problems": [],
+                            "title": "Earnings call transcript Q3 FY26"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "card",
+                        "id": "EV-026",
+                        "ok": true,
+                        "problems": [],
+                        "indicator_id": "IN-03",
+                        "quote": "It's all a function of the cost and the efficiency uplift we get because of automation.",
+                        "tag": "COMPANY_CLAIM",
+                        "anchor": "low",
+                        "children": [
+                          {
+                            "type": "page",
+                            "id": "SRC-011#p15",
+                            "source_id": "SRC-011",
+                            "page_no": 15,
+                            "ok": true,
+                            "problems": [],
+                            "title": "Earnings call transcript Q4 FY26"
+                          }
+                        ]
+                      }
+                    ],
+                    "score": 1,
+                    "confidence": "Low"
+                  }
+                ]
+              },
+              {
+                "type": "framework",
+                "id": "ambidexterity",
+                "ref": "ambidexterity.result",
+                "value": "None",
+                "children": [
+                  {
+                    "type": "indicator",
+                    "id": "IN-14",
+                    "children": [
+                      {
+                        "type": "card",
+                        "id": "EV-041",
+                        "ok": true,
+                        "problems": [],
+                        "indicator_id": "IN-14",
+                        "quote": "As part of the exercise, Nugget will be transferred to its wholly owned subsidiary Carthero Technologies Pvt Ltd through a slump sale for ₹35 Cr.",
+                        "tag": "THIRD_PARTY_CLAIM",
+                        "anchor": "mid",
+                        "children": [
+                          {
+                            "type": "page",
+                            "id": "SRC-018#p1",
+                            "source_id": "SRC-018",
+                            "page_no": 1,
+                            "ok": true,
+                            "problems": [],
+                            "title": "Inc42: Eternal Q1 FY27 profit nearly triples (District, Blinkit numbers)"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "card",
+                        "id": "EV-045",
+                        "ok": true,
+                        "problems": [],
+                        "indicator_id": "IN-14",
+                        "quote": "The BTA and aforesaid consolidation is being undertaken as part of an overall internal restructuring exercise to consolidate the Going-out India business operating across various group entities, in a single wholly owned subsidiary - ZEPL to streamline the group’s corporate structure and achieve operational synergies.",
+                        "tag": "FACT",
+                        "anchor": "mid",
+                        "children": [
+                          {
+                            "type": "page",
+                            "id": "SRC-001#p1",
+                            "source_id": "SRC-001",
+                            "page_no": 1,
+                            "ok": true,
+                            "problems": [],
+                            "title": "Outcome of Board meeting, 21 Oct 2026 (Going-out slump sale, Mygate share swap)"
+                          }
+                        ]
+                      }
+                    ],
+                    "score": 1,
+                    "confidence": "High"
+                  },
+                  {
+                    "type": "indicator",
+                    "id": "IN-15",
+                    "children": [
+                      {
+                        "type": "card",
+                        "id": "EV-007",
+                        "ok": true,
+                        "problems": [],
+                        "indicator_id": "IN-15",
+                        "quote": "Table: Utilisation of proceeds of Qualified Institutions Placement → Investment in technology infrastructure and capabilities / Amount as proposed in the offer document (INR crore) = 1,769.00",
+                        "tag": "FACT",
+                        "anchor": "high",
+                        "children": [
+                          {
+                            "type": "page",
+                            "id": "SRC-002#p68",
+                            "source_id": "SRC-002",
+                            "page_no": 68,
+                            "ok": true,
+                            "problems": [],
+                            "title": "Eternal Annual Report FY2025-26"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "card",
+                        "id": "EV-030",
+                        "ok": true,
+                        "problems": [],
+                        "indicator_id": "IN-15",
+                        "quote": "this product has been in the works for about a year, and it's not monetized yet, so all the costs here are accounted for in our ‘Others’ segment. So they are already carved out.",
+                        "tag": "COMPANY_CLAIM",
+                        "anchor": "mid",
+                        "children": [
+                          {
+                            "type": "page",
+                            "id": "SRC-009#p3",
+                            "source_id": "SRC-009",
+                            "page_no": 3,
+                            "ok": true,
+                            "problems": [],
+                            "title": "Earnings call transcript Q2 FY27"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "card",
+                        "id": "EV-031",
+                        "ok": true,
+                        "problems": [],
+                        "indicator_id": "IN-15",
+                        "quote": "Also, we are investing a lot more in automation now.",
+                        "tag": "COMPANY_CLAIM",
+                        "anchor": "mid",
+                        "children": [
+                          {
+                            "type": "page",
+                            "id": "SRC-010#p12",
+                            "source_id": "SRC-010",
+                            "page_no": 12,
+                            "ok": true,
+                            "problems": [],
+                            "title": "Earnings call transcript Q3 FY26"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "card",
+                        "id": "EV-032",
+                        "ok": true,
+                        "problems": [],
+                        "indicator_id": "IN-15",
+                        "quote": "But directionally, yes, we are seeing automation increasing in all our warehouses.",
+                        "tag": "COMPANY_CLAIM",
+                        "anchor": "mid",
+                        "children": [
+                          {
+                            "type": "page",
+                            "id": "SRC-011#p15",
+                            "source_id": "SRC-011",
+                            "page_no": 15,
+                            "ok": true,
+                            "problems": [],
+                            "title": "Earnings call transcript Q4 FY26"
+                          }
+                        ]
+                      }
+                    ],
+                    "score": 2,
+                    "confidence": "Low"
+                  },
+                  {
+                    "type": "indicator",
+                    "id": "IN-16",
+                    "children": [
+                      {
+                        "type": "card",
+                        "id": "EV-049",
+                        "ok": true,
+                        "problems": [],
+                        "indicator_id": "IN-16",
+                        "quote": "Through continuous technology innovation and backward integration, it enables a flexible supply chain driving structurally better gross margins (better sourcing margins + lower wastage) while ensuring consistent availability and quality of fresh produce.",
+                        "tag": "COMPANY_CLAIM",
+                        "anchor": "mid",
+                        "children": [
+                          {
+                            "type": "page",
+                            "id": "SRC-006#p8",
+                            "source_id": "SRC-006",
+                            "page_no": 8,
+                            "ok": true,
+                            "problems": [],
+                            "title": "Eternal Shareholders' Letter Q3 FY26"
+                          }
+                        ]
+                      }
+                    ],
+                    "score": 1,
+                    "confidence": "Low"
+                  },
+                  {
+                    "type": "indicator",
+                    "id": "IN-22",
+                    "children": [
+                      {
+                        "type": "card",
+                        "id": "EV-051",
+                        "ok": true,
+                        "problems": [],
+                        "indicator_id": "IN-22",
+                        "quote": "Variable Salary: SMP may be eligible for performance-linked variable remuneration based on: ●​ Company performance; ●​ business or functional performance; ●​ individual performance; ●​ achievement of strategic priorities; ●​ operational and financial outcomes; and ●​ such other performance measures as may be determined by the Company from time to time.",
+                        "tag": "COMPANY_CLAIM",
+                        "anchor": "low",
+                        "children": [
+                          {
+                            "type": "page",
+                            "id": "SRC-013#p6",
+                            "source_id": "SRC-013",
+                            "page_no": 6,
+                            "ok": true,
+                            "problems": [],
+                            "title": "Eternal Nomination and Remuneration Policy (official governance page)"
+                          }
+                        ]
+                      }
+                    ],
+                    "score": 0,
+                    "confidence": "Low"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "rule": "R8",
+      "verdict": "Tension, not resolved",
+      "status": "fired",
+      "pass": true,
+      "broken_reason": null,
+      "chain": {
+        "type": "verdict",
+        "id": "Tension, not resolved",
+        "children": [
+          {
+            "type": "rule",
+            "id": "R8",
+            "status": "fired",
+            "children": [
+              {
+                "type": "indicator",
+                "id": "IN-02",
+                "children": [
+                  {
+                    "type": "card",
+                    "id": "EV-013",
+                    "ok": true,
+                    "problems": [],
+                    "indicator_id": "IN-02",
+                    "quote": "Through ‘District’ - our dedicated going-out app, we enable discovery and transactions for large going-out use cases including dining-out, movies, sports, concerts, live events, shopping and activities, for the most premium customer base in the country",
+                    "tag": "COMPANY_CLAIM",
+                    "anchor": "mid",
+                    "children": [
+                      {
+                        "type": "page",
+                        "id": "SRC-003#p17",
+                        "source_id": "SRC-003",
+                        "page_no": 17,
+                        "ok": true,
+                        "problems": [],
+                        "title": "Eternal Company Overview presentation, October 2026"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "card",
+                    "id": "EV-018",
+                    "ok": true,
+                    "problems": [],
+                    "indicator_id": "IN-02",
+                    "quote": "We believe that agentic-style interfaces built within Zomato and Blinkit apps will be able to cater to these customer needs.",
+                    "tag": "COMPANY_CLAIM",
+                    "anchor": "mid",
+                    "children": [
+                      {
+                        "type": "page",
+                        "id": "SRC-005#p5",
+                        "source_id": "SRC-005",
+                        "page_no": 5,
+                        "ok": true,
+                        "problems": [],
+                        "title": "Eternal Shareholders' Letter Q2 FY27"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "card",
+                    "id": "EV-019",
+                    "ok": true,
+                    "problems": [],
+                    "indicator_id": "IN-02",
+                    "quote": "Dark uses fine-tuned frontier open-weight models, running inside our own infrastructure.",
+                    "tag": "COMPANY_CLAIM",
+                    "anchor": "mid",
+                    "children": [
+                      {
+                        "type": "page",
+                        "id": "SRC-005#p4",
+                        "source_id": "SRC-005",
+                        "page_no": 4,
+                        "ok": true,
+                        "problems": [],
+                        "title": "Eternal Shareholders' Letter Q2 FY27"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "card",
+                    "id": "EV-038",
+                    "ok": true,
+                    "problems": [],
+                    "indicator_id": "IN-02",
+                    "quote": "Eternal Ltd on Tuesday announced a strategic collaboration with OpenAI to advance AI capabilities across its businesses.",
+                    "tag": "THIRD_PARTY_CLAIM",
+                    "anchor": "mid",
+                    "children": [
+                      {
+                        "type": "page",
+                        "id": "SRC-016#p1",
+                        "source_id": "SRC-016",
+                        "page_no": 1,
+                        "ok": true,
+                        "problems": [],
+                        "title": "Outlook Business: Eternal and OpenAI partner on AI-native commerce"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "card",
+                    "id": "EV-039",
+                    "ok": true,
+                    "problems": [],
+                    "indicator_id": "IN-02",
+                    "quote": "Internally, Eternal is also considering integrating OpenAI’s latest coding models, including GPT-5.3-Codex, within Stitch, its in-house automation and developer orchestration platform.",
+                    "tag": "THIRD_PARTY_CLAIM",
+                    "anchor": "mid",
+                    "children": [
+                      {
+                        "type": "page",
+                        "id": "SRC-016#p1",
+                        "source_id": "SRC-016",
+                        "page_no": 1,
+                        "ok": true,
+                        "problems": [],
+                        "title": "Outlook Business: Eternal and OpenAI partner on AI-native commerce"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "card",
+                    "id": "EV-040",
+                    "ok": true,
+                    "problems": [],
+                    "indicator_id": "IN-02",
+                    "quote": "Eternal launched Nugget, an AI-native, no-code customer support platform to provide AI agents ranging from conversational AI chatbots to co-pilots, in February 2025.",
+                    "tag": "THIRD_PARTY_CLAIM",
+                    "anchor": "mid",
+                    "children": [
+                      {
+                        "type": "page",
+                        "id": "SRC-018#p1",
+                        "source_id": "SRC-018",
+                        "page_no": 1,
+                        "ok": true,
+                        "problems": [],
+                        "title": "Inc42: Eternal Q1 FY27 profit nearly triples (District, Blinkit numbers)"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "card",
+                    "id": "EV-048",
+                    "ok": true,
+                    "problems": [],
+                    "indicator_id": "IN-02",
+                    "quote": "District Pass is a membership program offering customers attractive benefits across movies and dining-out on the District app",
+                    "tag": "COMPANY_CLAIM",
+                    "anchor": "mid",
+                    "children": [
+                      {
+                        "type": "page",
+                        "id": "SRC-006#p8",
+                        "source_id": "SRC-006",
+                        "page_no": 8,
+                        "ok": true,
+                        "problems": [],
+                        "title": "Eternal Shareholders' Letter Q3 FY26"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "card",
+                    "id": "EV-050",
+                    "ok": true,
+                    "problems": [],
+                    "indicator_id": "IN-02",
+                    "quote": "Zomato’s Healthy Mode and Natural Language Search (NLS) are early examples of this. They could not have been built without AI.",
+                    "tag": "COMPANY_CLAIM",
+                    "anchor": "high",
+                    "children": [
+                      {
+                        "type": "page",
+                        "id": "SRC-007#p6",
+                        "source_id": "SRC-007",
+                        "page_no": 6,
+                        "ok": true,
+                        "problems": [],
+                        "title": "Eternal Shareholders' Letter Q4 FY26"
+                      }
+                    ]
+                  }
+                ],
+                "score": 1,
+                "confidence": "Low"
+              },
+              {
+                "type": "indicator",
+                "id": "IN-03",
+                "children": [
+                  {
+                    "type": "card",
+                    "id": "EV-002",
+                    "ok": true,
+                    "problems": [],
+                    "indicator_id": "IN-03",
+                    "quote": "We are amongst the largest deployers of AI in India. We use it to expand our addressable market and improve efficiency across our operations",
+                    "tag": "COMPANY_CLAIM",
+                    "anchor": "mid",
+                    "children": [
+                      {
+                        "type": "page",
+                        "id": "SRC-002#p46",
+                        "source_id": "SRC-002",
+                        "page_no": 46,
+                        "ok": true,
+                        "problems": [],
+                        "title": "Eternal Annual Report FY2025-26"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "card",
+                    "id": "EV-003",
+                    "ok": true,
+                    "problems": [],
+                    "indicator_id": "IN-03",
+                    "quote": "Continuous innovation across platform technology, product and services enhances customer experience, improves operational efficiency, enables discovery of new business opportunities and supports Eternal’s competitive positioning and long-term growth.",
+                    "tag": "COMPANY_CLAIM",
+                    "anchor": "mid",
+                    "children": [
+                      {
+                        "type": "page",
+                        "id": "SRC-002#p99",
+                        "source_id": "SRC-002",
+                        "page_no": 99,
+                        "ok": true,
+                        "problems": [],
+                        "title": "Eternal Annual Report FY2025-26"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "card",
+                    "id": "EV-024",
+                    "ok": true,
+                    "problems": [],
+                    "indicator_id": "IN-03",
+                    "quote": "We are on that path, and over the last 2-3 years, developments on the AI front have given us an opportunity to take a shot at building some new businesses, which is what we are doing.",
+                    "tag": "COMPANY_CLAIM",
+                    "anchor": "high",
+                    "children": [
+                      {
+                        "type": "page",
+                        "id": "SRC-009#p12",
+                        "source_id": "SRC-009",
+                        "page_no": 12,
+                        "ok": true,
+                        "problems": [],
+                        "title": "Earnings call transcript Q2 FY27"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "card",
+                    "id": "EV-025",
+                    "ok": true,
+                    "problems": [],
+                    "indicator_id": "IN-03",
+                    "quote": "but especially on capex, it will go up on a per store basis going forward because there's a lot of automation opportunity here which will increase productivity",
+                    "tag": "COMPANY_CLAIM",
+                    "anchor": "low",
+                    "children": [
+                      {
+                        "type": "page",
+                        "id": "SRC-010#p5",
+                        "source_id": "SRC-010",
+                        "page_no": 5,
+                        "ok": true,
+                        "problems": [],
+                        "title": "Earnings call transcript Q3 FY26"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "card",
+                    "id": "EV-026",
+                    "ok": true,
+                    "problems": [],
+                    "indicator_id": "IN-03",
+                    "quote": "It's all a function of the cost and the efficiency uplift we get because of automation.",
+                    "tag": "COMPANY_CLAIM",
+                    "anchor": "low",
+                    "children": [
+                      {
+                        "type": "page",
+                        "id": "SRC-011#p15",
+                        "source_id": "SRC-011",
+                        "page_no": 15,
+                        "ok": true,
+                        "problems": [],
+                        "title": "Earnings call transcript Q4 FY26"
+                      }
+                    ]
+                  }
+                ],
+                "score": 1,
+                "confidence": "Low"
+              },
+              {
+                "type": "indicator",
+                "id": "IN-15",
+                "children": [
+                  {
+                    "type": "card",
+                    "id": "EV-007",
+                    "ok": true,
+                    "problems": [],
+                    "indicator_id": "IN-15",
+                    "quote": "Table: Utilisation of proceeds of Qualified Institutions Placement → Investment in technology infrastructure and capabilities / Amount as proposed in the offer document (INR crore) = 1,769.00",
+                    "tag": "FACT",
+                    "anchor": "high",
+                    "children": [
+                      {
+                        "type": "page",
+                        "id": "SRC-002#p68",
+                        "source_id": "SRC-002",
+                        "page_no": 68,
+                        "ok": true,
+                        "problems": [],
+                        "title": "Eternal Annual Report FY2025-26"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "card",
+                    "id": "EV-030",
+                    "ok": true,
+                    "problems": [],
+                    "indicator_id": "IN-15",
+                    "quote": "this product has been in the works for about a year, and it's not monetized yet, so all the costs here are accounted for in our ‘Others’ segment. So they are already carved out.",
+                    "tag": "COMPANY_CLAIM",
+                    "anchor": "mid",
+                    "children": [
+                      {
+                        "type": "page",
+                        "id": "SRC-009#p3",
+                        "source_id": "SRC-009",
+                        "page_no": 3,
+                        "ok": true,
+                        "problems": [],
+                        "title": "Earnings call transcript Q2 FY27"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "card",
+                    "id": "EV-031",
+                    "ok": true,
+                    "problems": [],
+                    "indicator_id": "IN-15",
+                    "quote": "Also, we are investing a lot more in automation now.",
+                    "tag": "COMPANY_CLAIM",
+                    "anchor": "mid",
+                    "children": [
+                      {
+                        "type": "page",
+                        "id": "SRC-010#p12",
+                        "source_id": "SRC-010",
+                        "page_no": 12,
+                        "ok": true,
+                        "problems": [],
+                        "title": "Earnings call transcript Q3 FY26"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "card",
+                    "id": "EV-032",
+                    "ok": true,
+                    "problems": [],
+                    "indicator_id": "IN-15",
+                    "quote": "But directionally, yes, we are seeing automation increasing in all our warehouses.",
+                    "tag": "COMPANY_CLAIM",
+                    "anchor": "mid",
+                    "children": [
+                      {
+                        "type": "page",
+                        "id": "SRC-011#p15",
+                        "source_id": "SRC-011",
+                        "page_no": 15,
+                        "ok": true,
+                        "problems": [],
+                        "title": "Earnings call transcript Q4 FY26"
+                      }
+                    ]
+                  }
+                ],
+                "score": 2,
+                "confidence": "Low"
+              },
+              {
+                "type": "indicator",
+                "id": "IN-19",
+                "children": [
+                  {
+                    "type": "card",
+                    "id": "EV-016",
+                    "ok": true,
+                    "problems": [],
+                    "indicator_id": "IN-19",
+                    "quote": "Our vision statements ZOMATO BLINKIT DISTRICT HYPERPURE FEEDING INDIA Better food for more people Instant commerce indistinguishable from magic World class going-out experiences Building India’s most trusted food supply chain",
+                    "tag": "COMPANY_CLAIM",
+                    "anchor": "low",
+                    "children": [
+                      {
+                        "type": "page",
+                        "id": "SRC-003#p2",
+                        "source_id": "SRC-003",
+                        "page_no": 2,
+                        "ok": true,
+                        "problems": [],
+                        "title": "Eternal Company Overview presentation, October 2026"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "card",
+                    "id": "EV-021",
+                    "ok": true,
+                    "problems": [],
+                    "indicator_id": "IN-19",
+                    "quote": "Akshant: We now expect to cross 3,500 stores by March 2027, and our current plans point to about 5,000 stores by March 2028.",
+                    "tag": "COMPANY_CLAIM",
+                    "anchor": "high",
+                    "children": [
+                      {
+                        "type": "page",
+                        "id": "SRC-005#p10",
+                        "source_id": "SRC-005",
+                        "page_no": 10,
+                        "ok": true,
+                        "problems": [],
+                        "title": "Eternal Shareholders' Letter Q2 FY27"
+                      }
+                    ]
+                  }
+                ],
+                "score": 0,
+                "confidence": "Low"
+              },
+              {
+                "type": "indicator",
+                "id": "IN-23",
+                "children": [
+                  {
+                    "type": "card",
+                    "id": "EV-009",
+                    "ok": true,
+                    "problems": [],
+                    "indicator_id": "IN-23",
+                    "quote": "Furthermore, aggressive competitor tactics—such as eliminating user handling fees and lowering delivery fee thresholds—exert strong pricing pressure, triggering risk of customer migration or heightened monthly inactivity on our B2C marketplaces.",
+                    "tag": "COMPANY_CLAIM",
+                    "anchor": "high",
+                    "children": [
+                      {
+                        "type": "page",
+                        "id": "SRC-002#p60",
+                        "source_id": "SRC-002",
+                        "page_no": 60,
+                        "ok": true,
+                        "problems": [],
+                        "title": "Eternal Annual Report FY2025-26"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "card",
+                    "id": "EV-010",
+                    "ok": true,
+                    "problems": [],
+                    "indicator_id": "IN-23",
+                    "quote": "The compliance landscape has become increasingly demanding following the notification of new centralized Labor Codes which introduced rigid system obligations and social security fund contributions for our fleet.",
+                    "tag": "COMPANY_CLAIM",
+                    "anchor": "mid",
+                    "children": [
+                      {
+                        "type": "page",
+                        "id": "SRC-002#p60",
+                        "source_id": "SRC-002",
+                        "page_no": 60,
+                        "ok": true,
+                        "problems": [],
+                        "title": "Eternal Annual Report FY2025-26"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "card",
+                    "id": "EV-042",
+                    "ok": true,
+                    "problems": [],
+                    "indicator_id": "IN-23",
+                    "quote": "Notably, ecommerce giants Flipkart and Amazon have stepped up investments to scale their quick commerce platforms, further increasing the competition in the segment, where Blinkit competes with Instamart and Zepto, over the past few quarters.",
+                    "tag": "THIRD_PARTY_CLAIM",
+                    "anchor": "high",
+                    "children": [
+                      {
+                        "type": "page",
+                        "id": "SRC-018#p1",
+                        "source_id": "SRC-018",
+                        "page_no": 1,
+                        "ok": true,
+                        "problems": [],
+                        "title": "Inc42: Eternal Q1 FY27 profit nearly triples (District, Blinkit numbers)"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "card",
+                    "id": "EV-043",
+                    "ok": true,
+                    "problems": [],
+                    "indicator_id": "IN-23",
+                    "quote": "The food delivery segment has seen increased competition over the past few quarters with the launch of new platforms such as Swiggy-backed Toing and Rapido's Ownly, which have relied on lower commissions and delivery fees to attract customers.",
+                    "tag": "THIRD_PARTY_CLAIM",
+                    "anchor": "high",
+                    "children": [
+                      {
+                        "type": "page",
+                        "id": "SRC-018#p1",
+                        "source_id": "SRC-018",
+                        "page_no": 1,
+                        "ok": true,
+                        "problems": [],
+                        "title": "Inc42: Eternal Q1 FY27 profit nearly triples (District, Blinkit numbers)"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "card",
+                    "id": "EV-044",
+                    "ok": true,
+                    "problems": [],
+                    "indicator_id": "IN-23",
+                    "quote": "Eternal founder Deepinder Goyal has downplayed concerns that artificial intelligence-led chat platforms from major tech players like Google and Amazon could pose a threat to the company’s core businesses.",
+                    "tag": "THIRD_PARTY_CLAIM",
+                    "anchor": "mid",
+                    "children": [
+                      {
+                        "type": "page",
+                        "id": "SRC-019#p1",
+                        "source_id": "SRC-019",
+                        "page_no": 1,
+                        "ok": true,
+                        "problems": [],
+                        "title": "Outlook Business: Eternal Q4 FY26, Goyal pushes back on AI threat"
+                      }
+                    ]
+                  }
+                ],
+                "score": 1,
+                "confidence": "Low"
+              },
+              {
+                "type": "indicator",
+                "id": "IN-24",
+                "children": [
+                  {
+                    "type": "card",
+                    "id": "EV-011",
+                    "ok": true,
+                    "problems": [],
+                    "indicator_id": "IN-24",
+                    "quote": "Labor volatility, underscored by nationwide or regional gig worker strikes orchestrated by platform unions over social security structures, presents an immediate threat to last-mile fulfillment continuity and order volumes.",
+                    "tag": "COMPANY_CLAIM",
+                    "anchor": "high",
+                    "children": [
+                      {
+                        "type": "page",
+                        "id": "SRC-002#p60",
+                        "source_id": "SRC-002",
+                        "page_no": 60,
+                        "ok": true,
+                        "problems": [],
+                        "title": "Eternal Annual Report FY2025-26"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "card",
+                    "id": "EV-012",
+                    "ok": true,
+                    "problems": [],
+                    "indicator_id": "IN-24",
+                    "quote": "Similarly, supply chain constraints across our B2B verticals—driven by intensive competitive hiring and high turnover among warehouse personnel seeking aggressive payout structures—can restrict our ability to reliably fulfill demand during peak business windows.",
+                    "tag": "COMPANY_CLAIM",
+                    "anchor": "mid",
+                    "children": [
+                      {
+                        "type": "page",
+                        "id": "SRC-002#p60",
+                        "source_id": "SRC-002",
+                        "page_no": 60,
+                        "ok": true,
+                        "problems": [],
+                        "title": "Eternal Annual Report FY2025-26"
+                      }
+                    ]
+                  }
+                ],
+                "score": 1,
+                "confidence": "Low"
+              },
+              {
+                "type": "indicator",
+                "id": "IN-25",
+                "children": [
+                  {
+                    "type": "card",
+                    "id": "EV-035",
+                    "ok": true,
+                    "problems": [],
+                    "indicator_id": "IN-25",
+                    "quote": "Table: Turnover rate for permanent employees and workers → Permanent Employees / Total* = 54.02%",
+                    "tag": "FACT",
+                    "anchor": "high",
+                    "children": [
+                      {
+                        "type": "page",
+                        "id": "SRC-002#p91",
+                        "source_id": "SRC-002",
+                        "page_no": 91,
+                        "ok": true,
+                        "problems": [],
+                        "title": "Eternal Annual Report FY2025-26"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "card",
+                    "id": "EV-036",
+                    "ok": true,
+                    "problems": [],
+                    "indicator_id": "IN-25",
+                    "quote": "*The above attrition numbers include employee exits on account of (a) inter-company movements from Eternal to its subsidiaries and (b) exits in our frontline personnel category (primarily including sales, customer support and logistics functions), which account for a large part of our exits.",
+                    "tag": "COMPANY_CLAIM",
+                    "anchor": "mid",
+                    "children": [
+                      {
+                        "type": "page",
+                        "id": "SRC-002#p91",
+                        "source_id": "SRC-002",
+                        "page_no": 91,
+                        "ok": true,
+                        "problems": [],
+                        "title": "Eternal Annual Report FY2025-26"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "card",
+                    "id": "EV-037",
+                    "ok": true,
+                    "problems": [],
+                    "indicator_id": "IN-25",
+                    "quote": "Table: Details of training given to employees and workers → Total / % (C/A) = 98.04%",
+                    "tag": "FACT",
+                    "anchor": "low",
+                    "children": [
+                      {
+                        "type": "page",
+                        "id": "SRC-002#p120",
+                        "source_id": "SRC-002",
+                        "page_no": 120,
+                        "ok": true,
+                        "problems": [],
+                        "title": "Eternal Annual Report FY2025-26"
+                      }
+                    ]
+                  }
+                ],
+                "score": 0,
+                "confidence": "Low"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "options": [
+    {
+      "rule": "R3",
+      "options": [
+        "OP-02",
+        "OP-03"
+      ],
+      "pass": true,
+      "broken_reason": null
+    }
+  ],
+  "overall": {
+    "verdict": "Broad fit",
+    "pass": true,
+    "fired_rules": [
+      "R3"
+    ]
+  },
+  "summary": {
+    "fired": 2,
+    "passed": 2,
+    "failed": []
+  }
+}

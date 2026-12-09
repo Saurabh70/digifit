@@ -1,0 +1,32 @@
+{
+  "company": "Eternal Limited",
+  "basis": "sources",
+  "pages_used": [
+    "SRC-002 p99",
+    "SRC-002 p46",
+    "SRC-002 p65",
+    "SRC-019 p1"
+  ],
+  "generated_at": "2026-12-09T06:46:38+05:30",
+  "status": "ok",
+  "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "sections": [
+    {
+      "title": "Who they are",
+      "text": "Eternal Limited runs India's leading food-delivery platform Zomato, quick-commerce service Blinkit, and the going-out app District, operating as distinct \"super brands\" rather than a single super-app (SRC-019 p1). The company serves high-frequency daily habits — millions order dinner on Zomato several times a week and groceries on Blinkit every other day — while also running social initiatives like Feeding India, which delivers 1.4 lakh meals daily to school children (SRC-002 p46)."
+    },
+    {
+      "title": "Their digital story so far",
+      "text": "Eternal has made AI a core operating layer. In FY25 it launched Nugget, an AI-native customer-support platform that now handles over 15 million automated interactions monthly and is also sold as a B2B product (SRC-002 p99; SRC-002 p65). In FY26 it rolled out \"Healthy Mode\" on Zomato, using a proprietary AI model to score dishes on nutrition and drive 8.5 million orders (SRC-002 p99; SRC-002 p65). AI also powers demand forecasting, logistics, supply-chain, fraud detection and customer service across the group (SRC-019 p1). On the trust side, Feeding India built a donor-facing app with facial-recognition attendance and meal validation, surfaced inside Zomato and Blinkit (SRC-002 p46). The firm holds ISO 27001:2022 and reported zero data breaches in FY26 (SRC-002 p46)."
+    },
+    {
+      "title": "What to watch for",
+      "text": "The multi-app brand strategy creates clear consumer recall but may fragment data, talent and roadmap ownership across Zomato, Blinkit and District. Nugget's shift from internal tool to external B2B product blurs the line between platform capability and standalone business, raising questions about product ownership and go-to-market speed. Responsible-AI guardrails (labelled outputs, bias monitoring, access-controlled data) are in place, yet the pace of AI deployment across operations — forecasting, logistics, fraud, support — demands a clear governance model that balances speed with accountability (SRC-002 p46; SRC-019 p1). Social-tech projects like Feeding India's verification app show innovation at the edges, but integration with core platforms remains unclear."
+    },
+    {
+      "title": "Questions this diagnosis will answer",
+      "text": "1. How are digital product, data and AI capabilities governed across the separate app brands — centralised, federated or embedded? 2. Where does ownership sit for horizontal platforms like Nugget when they serve both internal operations and external customers? 3. What mechanisms ensure responsible-AI practices keep pace with the rapid rollout of models in logistics, fraud, support and new consumer features?"
+    }
+  ],
+  "ai_log_id": "AI-0048"
+}

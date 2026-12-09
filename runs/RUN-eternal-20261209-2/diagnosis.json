@@ -9,10 +9,13 @@
     "size": "large",
     "ownership": "private"
   },
-  "overall_verdict": "Fit",
-  "overall_working": "no misfit rule fired; fired: none; not evaluable: R2, R3, R6",
-  "fired": [],
+  "overall_verdict": "Broad fit",
+  "overall_working": "1 Low/Medium misfit(s) (≤ 2), no High; fired: R3; not evaluable: R2, R6",
+  "fired": [
+    "R3"
+  ],
   "tensions": [
+    "IN-02",
     "IN-03",
     "IN-15",
     "IN-19",
@@ -113,19 +116,22 @@
         {
           "ref": "ambidexterity.result",
           "label": "ambidexterity",
-          "value": null,
+          "value": "None",
           "framework": "ambidexterity",
           "indicator_ids": [
             "IN-14",
-            "IN-15"
+            "IN-15",
+            "IN-16",
+            "IN-22"
           ],
-          "confidence": "Insufficient"
+          "confidence": "Low"
         }
       ],
-      "severity": null,
-      "severity_working": null,
-      "status": "not_evaluable",
-      "reason": "INSUFFICIENT input(s): ambidexterity"
+      "severity": "Medium",
+      "severity_working": "base Medium +1 high-turbulence sector (ecommerce) → High ; weakest input confidence Low → capped at Medium",
+      "status": "fired",
+      "reason": "condition met: posture=Analyzer, ambidexterity=None",
+      "weakest_confidence": "Low"
     },
     {
       "id": "R4",
@@ -146,18 +152,19 @@
         {
           "ref": "kotter.avg_S6_S8",
           "label": "avg(S6–S8)",
-          "value": 2.0,
+          "value": 1.0,
           "framework": "kotter",
           "indicator_ids": [
-            "IN-21"
+            "IN-21",
+            "IN-22"
           ],
-          "confidence": "Medium"
+          "confidence": "Low"
         }
       ],
       "severity": null,
       "severity_working": null,
       "status": "not_fired",
-      "reason": "condition not met: avg(S1–S3)=0.0, avg(S6–S8)=2.0"
+      "reason": "condition not met: avg(S1–S3)=0.0, avg(S6–S8)=1.0"
     },
     {
       "id": "R5",
@@ -217,7 +224,7 @@
           "indicator_ids": [
             "IN-02"
           ],
-          "confidence": "Medium"
+          "confidence": "Low"
         },
         {
           "ref": "structure.result",
@@ -277,27 +284,38 @@
         {
           "ref": "R7.action_mean",
           "label": "mean of scored (IN-06, IN-07, IN-08, IN-21, IN-22)",
-          "value": 2.0,
+          "value": 1.0,
           "framework": null,
           "indicator_ids": [
-            "IN-21"
+            "IN-21",
+            "IN-22"
           ],
-          "confidence": "Medium",
-          "working": "IN-21=2 / 1 = 2.0"
+          "confidence": "Low",
+          "working": "IN-21=2 + IN-22=0 / 2 = 1.0"
         }
       ],
       "severity": null,
       "severity_working": null,
       "status": "not_fired",
-      "reason": "condition not met: posture_sum=4, mean of scored (IN-06, IN-07, IN-08, IN-21, IN-22)=2.0"
+      "reason": "condition not met: posture_sum=4, mean of scored (IN-06, IN-07, IN-08, IN-21, IN-22)=1.0"
     },
     {
       "id": "R8",
       "verdict": "Tension, not resolved",
       "condition": "any indicator with conflict = true",
       "status": "fired",
-      "reason": "conflicting cards on IN-03, IN-15, IN-19, IN-23, IN-24, IN-25 → to the consultant",
+      "reason": "conflicting cards on IN-02, IN-03, IN-15, IN-19, IN-23, IN-24, IN-25 → to the consultant",
       "inputs": [
+        {
+          "ref": "IN-02",
+          "label": "IN-02",
+          "value": "conflict: EV-013=mid (T2), EV-018=mid (T2), EV-019=mid (T2), EV-038=mid (T3), EV-039=mid (T3), EV-040=mid (T3), EV-048=mid (T2), EV-050=high (T2) → Tier 2 anchor 'mid' used (Tier-2 cards also disagree; lower anchor used); confidence lowered one step for the conflict → Low",
+          "framework": null,
+          "indicator_ids": [
+            "IN-02"
+          ],
+          "confidence": "Low"
+        },
         {
           "ref": "IN-03",
           "label": "IN-03",
@@ -364,5 +382,5 @@
       "counted_in_verdict": false
     }
   ],
-  "computed_at": "2026-12-09T06:40:26+05:30"
+  "computed_at": "2026-12-09T06:49:28+05:30"
 }

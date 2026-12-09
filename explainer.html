@@ -1,0 +1,1331 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why DigiFit works</title>
+<link rel="icon" href="data:,">
+<style>
+  :root { --brand:#f26b1d; --brand-dark:#c2510c; --tint:#fff6ee; --ink:#222; --muted:#6a6a6a; --line:#f1dccb; --soft:#faf3ec;
+          --shadow:0 6px 20px rgba(0,0,0,.06); --s2:#2e7d32; --s2bg:#e3f3e5; --s1:#b45309; --s1bg:#fdf0dc; --s0:#b42318; --s0bg:#fde4e1;
+          --na:#6a6a6a; --nabg:#efefef; --blue:#3b5bdb; --bluebg:#e6eefc; }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; font:15px/1.55 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", "Segoe UI", Roboto, sans-serif;
+         color:var(--ink); background:var(--tint); }
+  a { color:inherit; }
+  .nav { position:sticky; top:0; z-index:5; background:#fff; border-bottom:1px solid var(--line); }
+  .wrap { max-width:1100px; margin:0 auto; padding:14px 24px; display:flex; align-items:center; gap:28px; }
+  .logo { display:flex; align-items:center; gap:8px; color:var(--brand); font-weight:800; font-size:22px; letter-spacing:-.02em; text-decoration:none; }
+  .links { display:flex; gap:22px; font-weight:600; font-size:14px; flex-wrap:wrap; }
+  .links a { text-decoration:none; color:var(--muted); } .links a.on, .links a:hover { color:var(--ink); }
+  main { max-width:1100px; margin:0 auto; padding:24px 24px 64px; }
+  h1 { font-size:34px; letter-spacing:-.02em; margin:0 0 6px; line-height:1.15; }
+  h2 { font-size:25px; margin:44px 0 6px; letter-spacing:-.01em; scroll-margin-top:70px; }
+  h2 .num { display:inline-flex; width:32px; height:32px; border-radius:50%; background:var(--brand); color:#fff; font-size:16px;
+            align-items:center; justify-content:center; margin-right:8px; vertical-align:3px; }
+  h3 { margin:0 0 6px; font-size:17px; scroll-margin-top:70px; } h4 { margin:14px 0 6px; font-size:15px; scroll-margin-top:70px; }
+  .cap { font-size:12px; color:var(--muted); text-align:center; margin:-2px 0 8px; }
+  .lead { font-size:17px; color:#444; max-width:780px; }
+  .sub { color:var(--muted); margin:0 0 14px; max-width:820px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:18px; padding:18px 20px; margin:12px 0; box-shadow:var(--shadow); }
+  .q { color:var(--muted); margin:0 0 8px; }
+  .how { background:var(--tint); border-left:3px solid var(--brand); border-radius:8px; padding:8px 12px; margin:8px 0 12px; }
+  .note { background:var(--bluebg); border-left:3px solid var(--blue); border-radius:8px; padding:8px 12px; margin:8px 0; font-size:14px; }
+  .warn { background:var(--s1bg); border-left:3px solid var(--s1); border-radius:8px; padding:8px 12px; margin:8px 0; font-size:14px; }
+  table { border-collapse:collapse; width:100%; font-size:14px; }
+  th, td { text-align:left; padding:7px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { color:var(--muted); font-weight:600; font-size:12px; }
+  .tbl { overflow-x:auto; }
+  .code { font:11px ui-monospace, Menlo, Consolas, monospace; color:var(--muted); white-space:nowrap; }
+  .mono { font:12.5px/1.5 ui-monospace, Menlo, Consolas, monospace; background:var(--soft); border:1px solid var(--line); border-radius:10px;
+          padding:10px 12px; white-space:pre-wrap; word-break:break-word; margin:6px 0; }
+  .formula { font:14px/1.6 ui-monospace, Menlo, Consolas, monospace; background:#1f1f24; color:#fff; border-radius:12px; padding:12px 14px;
+             white-space:pre-wrap; margin:8px 0; }
+  .formula b { color:#ffb37a; font-weight:600; }
+  .two { display:grid; grid-template-columns:1fr 1fr; gap:12px; } .three { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+  ul { margin:6px 0; padding-left:20px; } li { margin:3px 0; }
+  .pill { display:inline-block; font-size:11.5px; font-weight:700; border-radius:999px; padding:1px 8px; white-space:nowrap; }
+  .s2 { background:var(--s2bg); color:var(--s2); } .s1 { background:var(--s1bg); color:var(--s1); } .s0 { background:var(--s0bg); color:var(--s0); }
+  .sna { background:var(--nabg); color:var(--na); } .sb { background:var(--bluebg); color:var(--blue); } .sbrand { background:#fde7d6; color:var(--brand-dark); }
+  .who { display:inline-block; font-size:10.5px; font-weight:700; border-radius:999px; padding:1px 7px; margin-left:3px; vertical-align:1px; }
+  .who.ai { background:#fde7d6; color:var(--brand-dark); } .who.script { background:#e3f3e5; color:#2e7d32; } .who.human { background:#e6eefc; color:#3b5bdb; }
+  .foot { color:var(--muted); font-size:12px; margin-top:40px; }
+  /* hero */
+  .hero { display:grid; grid-template-columns:120px 1fr; gap:18px; align-items:center; margin:16px 0 8px; }
+  .hero .face { width:120px; height:120px; border-radius:50%; overflow:hidden; background:#fde7d6; border:3px solid #fff; box-shadow:var(--shadow); }
+  .hero .face svg { width:120px; height:120px; display:block; }
+  .bubble { position:relative; background:#fff; border:1px solid var(--line); border-radius:20px; padding:16px 20px; box-shadow:var(--shadow); }
+  .bubble::before { content:""; position:absolute; left:-10px; top:44px; width:18px; height:18px; background:#fff; border-left:1px solid var(--line);
+                    border-bottom:1px solid var(--line); transform:rotate(45deg); }
+  .bubble p { margin:0 0 6px; }
+  .toc { display:flex; flex-wrap:wrap; gap:8px; margin:18px 0 6px; }
+  .toc a { text-decoration:none; background:#fff; border:1px solid var(--line); border-radius:999px; padding:6px 14px; font-weight:600; font-size:13.5px; }
+  .toc a:hover { border-color:var(--brand); color:var(--brand-dark); }
+  /* chain infographic */
+  .chain { display:flex; align-items:stretch; gap:0; flex-wrap:wrap; margin:10px 0; }
+  .chain .n { flex:1 1 120px; background:#fff; border:1px solid var(--line); border-radius:14px; padding:10px 12px; min-width:118px; position:relative; }
+  .chain .n b { display:block; font-size:14px; } .chain .n span { font-size:12.5px; color:var(--muted); display:block; }
+  .chain .arr { flex:0 0 22px; display:flex; align-items:center; justify-content:center; color:var(--brand); font-weight:800; font-size:18px; }
+  /* tree */
+  .tree { text-align:center; }
+  .tree .root { display:inline-block; background:var(--brand); color:#fff; border-radius:14px; padding:10px 18px; font-weight:700; max-width:560px; }
+  .tree .branches { display:grid; grid-template-columns:2fr 1fr; gap:14px; margin-top:22px; position:relative; }
+  .tree .branch { border:2px dashed #f4b688; border-radius:18px; padding:28px 10px 10px; position:relative; }
+  .tree .branch > .lbl { position:absolute; top:-13px; left:50%; transform:translateX(-50%); background:var(--tint); padding:0 10px; font-weight:700; color:var(--brand-dark); white-space:nowrap; }
+  .tree .fws { display:grid; gap:10px; }
+  .tree .fit .fws { grid-template-columns:repeat(4,1fr); } .tree .chg .fws { grid-template-columns:1fr 1fr; }
+  .fwnode { background:#fff; border:1px solid var(--line); border-radius:14px; padding:10px; text-align:left; box-shadow:var(--shadow); }
+  .fwnode .t { font-size:11px; color:var(--brand-dark); font-weight:700; text-transform:uppercase; letter-spacing:.04em; }
+  .fwnode .c { font-weight:700; font-size:13.5px; margin:2px 0 6px; line-height:1.3; }
+  .fwnode .chip { display:block; font-size:12px; border-radius:8px; padding:3px 6px; margin:3px 0; background:var(--soft); line-height:1.3; }
+  .fwnode .chip.claimed { background:#fde7d6; } .fwnode .chip i { font-style:normal; color:var(--muted); font-size:10.5px; font-family:ui-monospace, Menlo, monospace; }
+  .demand { font-size:12px; color:var(--muted); margin:6px 0 0; }
+  /* anchors */
+  .anc { display:grid; grid-template-columns:repeat(3,1fr); gap:4px; }
+  .anc div { border-radius:8px; padding:4px 7px; font-size:12.5px; line-height:1.3; }
+  .anc .h { background:var(--s2bg); } .anc .m { background:var(--s1bg); } .anc .l { background:var(--s0bg); }
+  .anc div b { display:block; font-size:10.5px; letter-spacing:.03em; text-transform:uppercase; opacity:.75; }
+  /* flowchart */
+  .flowv { display:flex; flex-direction:column; align-items:center; gap:0; }
+  .flowv .st { width:min(640px, 100%); background:#fff; border:1px solid var(--line); border-radius:14px; padding:10px 14px; box-shadow:var(--shadow); }
+  .flowv .st b { font-size:14.5px; } .flowv .st .d { font-size:13px; color:var(--muted); }
+  .flowv .dn { color:var(--brand); font-size:18px; line-height:22px; height:22px; }
+  .flowv .st.dec { border:2px solid var(--brand); background:var(--tint); }
+  .dtree { display:grid; gap:8px; }
+  .dq { display:grid; grid-template-columns:1.3fr 1fr 1fr; gap:8px; align-items:stretch; }
+  .dq > div { border-radius:12px; padding:8px 10px; font-size:13.5px; }
+  .dq .ask { background:#fff; border:2px solid var(--brand); font-weight:600; }
+  .dq .yes { background:var(--s2bg); } .dq .no { background:var(--soft); border:1px solid var(--line); }
+  .dq .yes b, .dq .no b { display:block; font-size:11px; text-transform:uppercase; letter-spacing:.04em; opacity:.7; }
+  /* ladder */
+  .ladder { display:flex; align-items:flex-end; gap:8px; margin:10px 0; }
+  .ladder div { flex:1; border-radius:12px 12px 4px 4px; padding:10px; font-size:13px; color:#fff; }
+  .ladder b { display:block; font-size:15px; }
+  /* stages */
+  .stages { display:grid; grid-template-columns:repeat(8,1fr); gap:6px; }
+  .stages .sg { border-radius:10px; padding:8px; font-size:12.5px; background:#fff; border:1px solid var(--line); min-height:96px; }
+  .stages .sg b { display:block; } .stages .sg.none { background:var(--nabg); color:var(--na); border-style:dashed; }
+  .phases { display:grid; grid-template-columns:4fr 3fr 1fr; gap:6px; margin-top:6px; }
+  .phases div { text-align:center; font-size:12px; font-weight:700; border-radius:8px; padding:4px; background:#fde7d6; color:var(--brand-dark); }
+  /* matrix */
+  .mx td, .mx th { text-align:center; } .mx td:first-child, .mx th:first-child { text-align:left; }
+  .dot { display:inline-block; width:14px; height:14px; border-radius:50%; background:var(--brand); }
+  .opt h3 { display:flex; gap:8px; align-items:baseline; flex-wrap:wrap; }
+  .pc { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:8px; }
+  .pc div { border-radius:12px; padding:8px 12px; font-size:13.5px; } .pc .p { background:var(--s2bg); } .pc .c { background:var(--s0bg); }
+  .pc h4 { margin:0 0 2px; font-size:12px; text-transform:uppercase; letter-spacing:.04em; }
+  .ai { border:1px dashed #f4b688; background:#fffaf5; border-radius:12px; padding:8px 12px; margin-top:8px; font-size:14px; }
+  .quote { font-style:italic; color:#333; }
+  details { background:#fff; border:1px solid var(--line); border-radius:14px; margin:8px 0; box-shadow:var(--shadow); }
+  details summary { cursor:pointer; padding:12px 16px; font-weight:700; list-style:none; position:relative; padding-right:40px; }
+  details summary::-webkit-details-marker { display:none; }
+  details summary::after { content:"+"; position:absolute; right:16px; top:9px; font-size:20px; color:var(--brand); }
+  details[open] summary::after { content:"−"; }
+  details .ans { padding:0 16px 14px; color:#333; }
+  .trace { display:flex; flex-wrap:wrap; gap:0; align-items:stretch; }
+  .trace .n { background:#fff; border:1px solid var(--line); border-radius:12px; padding:8px 10px; font-size:13px; flex:1 1 140px; }
+  .trace .n small { display:block; color:var(--muted); font-size:11px; text-transform:uppercase; letter-spacing:.04em; }
+  .trace .arr { flex:0 0 20px; display:flex; align-items:center; justify-content:center; color:var(--brand); font-weight:800; }
+  .ok { color:var(--s2); font-weight:700; } .bad { color:var(--s0); font-weight:700; }
+  svg.nl text { font:12px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  @media (max-width:860px){ .tree .branches, .tree .fit .fws, .tree .chg .fws, .three { grid-template-columns:1fr 1fr; } .stages { grid-template-columns:repeat(4,1fr); } }
+  @media (max-width:640px){ .two, .three, .pc, .tree .branches, .tree .fit .fws, .tree .chg .fws, .dq { grid-template-columns:1fr; } .wrap { gap:14px; padding:12px 16px; }
+    main { padding:16px 16px 48px; } .hero { grid-template-columns:1fr; } .hero .face { margin:0 auto; } .bubble::before { display:none; }
+    .stages { grid-template-columns:repeat(2,1fr); } .phases { display:none; } .pill, .code { white-space:normal; } main { overflow-wrap:anywhere; }
+    .ladder { flex-direction:column; align-items:stretch; } .ladder div { height:auto !important; border-radius:10px; } .chain .arr, .trace .arr { transform:rotate(90deg); flex-basis:100%; height:18px; } h1 { font-size:27px; } }
+</style>
+</head>
+<body>
+
+
+
+<nav class="nav"><div class="wrap">
+  <a class="logo" href="dashboard.html" aria-label="DigiFit home"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="9" fill="currentColor"/><path d="M10 8.5h5.5a7.5 7.5 0 0 1 0 15H10z" fill="none" stroke="#fff" stroke-width="2.6" stroke-linejoin="round"/><path d="M13 16.2l2.4 2.4 4.4-4.8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>DigiFit</a>
+  <div class="links"><a href="dashboard.html#top">Start</a><a href="dashboard.html#runs">All runs</a><a href="how_it_works.html">How it works</a><a class="on" href="explainer.html">Why it works</a></div>
+</div></nav>
+<main>
+  <div class="hero">
+    <div class="face"><svg class="prof" viewBox="68 38 84 92" width="120" height="120" role="img" aria-label="Miss Nancy, digital transformation consultant">
+  <defs>
+    <linearGradient id="mn-hair" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#211714"/><stop offset=".65" stop-color="#2e1f19"/><stop offset="1" stop-color="#5b3b27"/></linearGradient>
+  </defs>
+  <!-- long hair behind -->
+  <path d="M72 90 C66 50 88 38 110 38 C132 38 154 50 148 90 C156 120 150 140 160 165 C170 190 158 210 168 235 C176 260 164 280 172 300 L48 300 C56 280 44 260 52 235 C62 210 50 190 60 165 C70 140 64 120 72 90 Z" fill="url(#mn-hair)"/>
+  <!-- black blazer, white shirt -->
+  <path d="M50 300 L54 200 C56 166 80 152 110 150 C140 152 164 166 166 200 L170 300 Z" fill="#1f1f24"/>
+  <path d="M95 148 L125 148 L121 300 L99 300 Z" fill="#fbfbfb"/>
+  <path d="M95 148 L87 196 L106 248 L100 300 L80 300 L82 168 Z" fill="#2c2c33"/>
+  <path d="M125 148 L133 196 L114 248 L120 300 L140 300 L138 168 Z" fill="#2c2c33"/>
+  <g fill="#ccc"><circle cx="110" cy="188" r="1.7"/><circle cx="110" cy="212" r="1.7"/><circle cx="110" cy="236" r="1.7"/></g>
+  <!-- neck and collar -->
+  <path d="M100 120 L100 150 Q110 158 120 150 L120 120 Z" fill="#b57a52"/>
+  <path d="M97 146 L106 168 L110 155 Z M123 146 L114 168 L110 155 Z" fill="#fff" stroke="#dcdcdc" stroke-width="1"/>
+  <!-- face -->
+  <ellipse cx="110" cy="95" rx="31" ry="35" fill="#c68a62"/>
+  <ellipse cx="92" cy="111" rx="6" ry="3.5" fill="#e08a6a" opacity=".35"/><ellipse cx="128" cy="111" rx="6" ry="3.5" fill="#e08a6a" opacity=".35"/>
+  <!-- blunt fringe -->
+  <path d="M78 94 C74 60 92 48 110 48 C128 48 146 60 142 94 C140 88 139 84 137 82 Q131 85 126 80 Q120 84 114 79 Q108 83 102 79 Q96 84 91 80 Q86 85 83 83 C81 86 79 90 78 94 Z" fill="#211714"/>
+  <path d="M90 56 C96 62 98 70 97 78 M118 52 C124 60 126 68 125 77" fill="none" stroke="#3b2a21" stroke-width="1.4" stroke-linecap="round"/>
+  <!-- brows, eyes, nose with ring, smile -->
+  <path d="M89 88 Q97 84 104 87" fill="none" stroke="#24160f" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M116 87 Q123 84 131 88" fill="none" stroke="#24160f" stroke-width="2.2" stroke-linecap="round"/>
+  <g class="pf-eyes"><ellipse cx="97" cy="97" rx="3.4" ry="3" fill="#2a1a12"/><ellipse cx="123" cy="97" rx="3.4" ry="3" fill="#2a1a12"/>
+    <circle cx="98" cy="96" r=".9" fill="#fff"/><circle cx="124" cy="96" r=".9" fill="#fff"/></g>
+  <path d="M92 94 Q97 91 102 94 M118 94 Q123 91 128 94" fill="none" stroke="#2a1a12" stroke-width="1.2"/>
+  <path d="M110 100 Q107 109 111 111" fill="none" stroke="#9a6243" stroke-width="1.6" stroke-linecap="round"/>
+  <circle cx="114.5" cy="110" r="2.2" fill="none" stroke="#e0a82e" stroke-width="1.2"/>
+  <path class="pf-mouth" d="M98 117 Q110 131 122 117 Q110 121 98 117 Z" fill="#fff" stroke="#8a3b2e" stroke-width="1.6" stroke-linejoin="round"/>
+  <!-- long wavy hair in front of the shoulders -->
+  <path d="M76 96 C70 120 64 140 68 160 C72 180 60 196 64 216 C68 236 56 252 60 272 C62 284 58 294 60 300 L84 300 C82 288 88 276 84 262 C80 244 90 230 86 212 C82 194 90 178 86 160 C82 140 84 118 82 98 Z" fill="url(#mn-hair)"/>
+  <path d="M 144 96 C 150 120 156 140 152 160 C 148 180 160 196 156 216 C 152 236 164 252 160 272 C 158 284 162 294 160 300 L 136 300 C 138 288 132 276 136 262 C 140 244 130 230 134 212 C 138 194 130 178 134 160 C 138 140 136 118 138 98 Z" fill="url(#mn-hair)"/>
+  <path d="M72 140 C78 160 66 180 72 200 C78 220 66 240 72 262 M148 140 C142 160 154 180 148 200 C142 220 154 240 148 262" fill="none" stroke="#4a3324" stroke-width="1.6" stroke-linecap="round" opacity=".8"/>
+  <!-- arm holding a notebook -->
+  <path d="M66 186 C58 208 62 228 78 238" fill="none" stroke="#1f1f24" stroke-width="16" stroke-linecap="round"/>
+  <g transform="rotate(-10 82 236)"><rect x="60" y="208" width="48" height="58" rx="4" fill="#c2510c"/><rect x="64" y="212" width="40" height="50" rx="2" fill="#f26b1d"/>
+    <path d="M70 230 H98 M70 238 H94 M70 246 H98" stroke="#ffe3cc" stroke-width="2"/><text x="84" y="224" font-size="7" font-weight="700" fill="#fff" text-anchor="middle" font-family="sans-serif">DX</text></g>
+  <circle cx="88" cy="241" r="8" fill="#c68a62"/>
+  <!-- waving arm -->
+  <g class="pf-wave">
+    <path d="M152 176 C166 160 177 142 184 124" fill="none" stroke="#1f1f24" stroke-width="15" stroke-linecap="round"/>
+    <path d="M179 133 l10 4" stroke="#fbfbfb" stroke-width="4" stroke-linecap="round"/>
+    <path d="M184 128 C186 122 188 118 189 114" fill="none" stroke="#c68a62" stroke-width="10" stroke-linecap="round"/>
+    <circle cx="190" cy="108" r="9" fill="#c68a62"/>
+    <path d="M183 101 l-2 -8 M188 99 l0 -9 M193 100 l2 -8" stroke="#c68a62" stroke-width="4" stroke-linecap="round"/>
+  </g>
+</svg></div>
+    <div class="bubble">
+      <h1>Why DigiFit works</h1>
+      <p class="lead" style="margin:0">Every result in a DigiFit report can be defended in four steps: <b>what we measured</b>, <b>why a reading means what it means</b>,
+      <b>how the readings add up to a diagnosis</b>, and <b>why the options follow from it</b>. This page walks through each, with the exact formulas the scripts use
+      and a real report worked end to end.</p>
+    </div>
+  </div>
+  <div class="toc">
+    <a href="#measures">1. The measures</a><a href="#rationale">2. Why each reading means what it does</a><a href="#outcome">3. From quotes to a verdict</a>
+    <a href="#options">4. The options</a><a href="#example">5. Worked example: Trent Limited</a><a href="#dataset">6. The dataset</a><a href="#qa">7. Questions and answers</a>
+  </div>
+
+  <div class="card">
+    <h3>The whole method on one line</h3>
+    <div class="chain">
+      <div class="n"><b>Quote</b><span>exact words from a company document, with its page</span></div><div class="arr">→</div>
+      <div class="n"><b>Evidence card</b><span>quote + question + level (high / mid / low) + evidence type</span></div><div class="arr">→</div>
+      <div class="n"><b>Indicator score</b><span>0, 1, 2 or not enough evidence, with a confidence</span></div><div class="arr">→</div>
+      <div class="n"><b>Framework result</b><span>e.g. strategy type, structure class, readiness</span></div><div class="arr">→</div>
+      <div class="n"><b>Rule</b><span>fired, not fired or not evaluable, with severity</span></div><div class="arr">→</div>
+      <div class="n"><b>Verdict</b><span>Fit … Misfit</span></div><div class="arr">→</div>
+      <div class="n"><b>Options</b><span>2–4 per problem, chosen by fixed conditions</span></div>
+    </div>
+    <p class="q" style="margin:6px 0 0">The AI only does the first step (finding and copying quotes) and writes short explanations at the end. A person approves every document and every quote.
+    <b>Everything from "indicator score" onward is a script reading fixed rules from <span class="code">config/rules.yaml</span>.</b></p>
+  </div>
+
+  <!-- ======================================================================= 1 -->
+  <h2 id="measures"><span class="num">1</span>The measures, mapped to the frameworks</h2>
+  <p class="sub">One big question is split into six frameworks. Each framework measures one construct, and each construct is read from a few small, observable indicators (26 in all).
+  Orange chips are <b>claimed</b> indicators (what the company says it will do); white chips are <b>enacted</b> indicators (what it actually does).</p>
+  <div class="card tree">
+    <div class="root">Can the way the company is organised deliver its digital strategy, and where does it fall short?</div>
+    <div class="branches">
+      <div class="branch fit"><span class="lbl">Fit: is the design right for the strategy?</span>
+        <div class="fws">
+        
+          <a class="fwnode" href="#fw-miles_snow" style="text-decoration:none"><div class="t">Miles and Snow</div><div class="c">Strategic posture</div>
+          <span class="chip claimed">Digital growth targets <i>IN-01</i></span><span class="chip claimed">New digital products <i>IN-02</i></span><span class="chip claimed">How leaders talk about digital <i>IN-03</i></span><span class="chip claimed">Named digital owner and budget <i>IN-04</i></span></a>
+        
+          <a class="fwnode" href="#fw-thompson" style="text-decoration:none"><div class="t">Thompson</div><div class="c">Coordination fit</div>
+          <span class="chip enacted">Teams involved in big digital projects <i>IN-05</i></span><span class="chip enacted">Cross-team squads <i>IN-06</i></span><span class="chip enacted">Digital council or coordinators <i>IN-07</i></span><span class="chip enacted">Shared goals across departments <i>IN-08</i></span></a>
+        
+          <a class="fwnode" href="#fw-structure" style="text-decoration:none"><div class="t">Mechanistic vs organic</div><div class="c">Structural flexibility</div>
+          <span class="chip enacted">Who the digital head reports to <i>IN-09</i></span><span class="chip enacted">How much decision power is delegated <i>IN-10</i></span><span class="chip enacted">How rule-bound the company is <i>IN-11</i></span><span class="chip enacted">Layers between digital teams and the CEO <i>IN-12</i></span><span class="chip enacted">Product and agile jobs being hired <i>IN-13</i></span></a>
+        
+          <a class="fwnode" href="#fw-ambidexterity" style="text-decoration:none"><div class="t">Ambidexterity</div><div class="c">Digital housing</div>
+          <span class="chip enacted">Separate digital or innovation unit <i>IN-14</i></span><span class="chip enacted">Dedicated digital budget <i>IN-15</i></span><span class="chip enacted">Links between the digital unit and the main business <i>IN-16</i></span><span class="chip enacted">Top managers&#39; pay tied to digital goals <i>IN-22</i> <i>(also used)</i></span></a>
+        
+        </div>
+        <p class="demand">Strategy type sets the demand; teamwork, structure and the home for digital are judged against it.</p>
+      </div>
+      <div class="branch chg"><span class="lbl">Change: can the company get there?</span>
+        <div class="fws">
+        
+          <a class="fwnode" href="#fw-kotter" style="text-decoration:none"><div class="t">Kotter</div><div class="c">Change execution</div>
+          <span class="chip enacted">Urgency in the Chair&#39;s or CEO&#39;s letter <i>IN-17</i></span><span class="chip enacted">A leadership group driving the change <i>IN-18</i></span><span class="chip enacted">A digital vision with targets and dates <i>IN-19</i></span><span class="chip enacted">Digital talked about on every earnings call <i>IN-20</i></span><span class="chip enacted">Digital results reported <i>IN-21</i></span><span class="chip enacted">Top managers&#39; pay tied to digital goals <i>IN-22</i></span></a>
+        
+          <a class="fwnode" href="#fw-lewin" style="text-decoration:none"><div class="t">Lewin</div><div class="c">Change readiness</div>
+          <span class="chip enacted">Forces pushing for change <i>IN-23</i></span><span class="chip enacted">Workforce resistance <i>IN-24</i></span><span class="chip enacted">Skills gap (staff leaving, little training) <i>IN-25</i></span><span class="chip enacted">Old IT systems holding things back <i>IN-26</i></span></a>
+        
+        </div>
+        <p class="demand">Kotter: how far along the change is. Lewin: whether the forces for change outweigh the forces against.</p>
+      </div>
+    </div>
+  </div>
+
+  <h3 style="margin-top:22px">All 26 indicators: what is measured, the three levels, and where it is read</h3>
+  <p class="q">Each quote is given one of three levels. The level becomes the score: high = 2, mid = 1, low = 0.
+  The levels below are word for word from <span class="code">config/indicator_library.csv</span>, the same yardstick the extraction prompts and the consultant use.</p>
+  
+  <div class="card">
+    <h3>Strategy type (Miles and Snow)</h3>
+    <div class="q">Strategic posture: how hard the company is pushing into new digital ground</div>
+    <div class="tbl"><table>
+      <tr><th style="width:24%">Indicator</th><th style="width:40%">Levels (score 2 / 1 / 0)</th><th>Main sources</th><th style="width:10%">Type</th></tr>
+      
+      <tr><td><b>Digital growth targets</b> <span class="code">IN-01</span><div class="q" style="font-size:12.5px;margin:2px 0 0">Digital revenue or growth targets</div></td>
+        <td><div class="anc"><div class="h"><b>high · 2</b>Numeric target</div><div class="m"><b>mid · 1</b>Stated without number</div><div class="l"><b>low · 0</b>Absent</div></div></td>
+        <td>annual report, investor presentation</td>
+        <td><span class="pill sbrand">claimed</span></td></tr>
+      
+      <tr><td><b>New digital products</b> <span class="code">IN-02</span><div class="q" style="font-size:12.5px;margin:2px 0 0">New digital products or platforms</div></td>
+        <td><div class="anc"><div class="h"><b>high · 2</b>Two or more in two years</div><div class="m"><b>mid · 1</b>One</div><div class="l"><b>low · 0</b>None</div></div></td>
+        <td>investor presentation, press releases, news from trusted publishers</td>
+        <td><span class="pill sbrand">claimed</span></td></tr>
+      
+      <tr><td><b>How leaders talk about digital</b> <span class="code">IN-03</span><div class="q" style="font-size:12.5px;margin:2px 0 0">How digital is framed</div></td>
+        <td><div class="anc"><div class="h"><b>high · 2</b>Mainly growth</div><div class="m"><b>mid · 1</b>Mixed</div><div class="l"><b>low · 0</b>Mainly cost saving</div></div></td>
+        <td>annual report, earnings-call transcripts</td>
+        <td><span class="pill sbrand">claimed</span></td></tr>
+      
+      <tr><td><b>Named digital owner and budget</b> <span class="code">IN-04</span><div class="q" style="font-size:12.5px;margin:2px 0 0">Named digital owner and budget</div></td>
+        <td><div class="anc"><div class="h"><b>high · 2</b>Both</div><div class="m"><b>mid · 1</b>One</div><div class="l"><b>low · 0</b>Neither</div></div></td>
+        <td>annual report, leadership web page, news from trusted publishers</td>
+        <td><span class="pill sbrand">claimed</span></td></tr>
+      
+    </table></div>
+  </div>
+  
+  <div class="card">
+    <h3>Teamwork (Thompson)</h3>
+    <div class="q">Coordination fit: does the way teams work together match how tightly the digital work ties them together?</div>
+    <div class="tbl"><table>
+      <tr><th style="width:24%">Indicator</th><th style="width:40%">Levels (score 2 / 1 / 0)</th><th>Main sources</th><th style="width:10%">Type</th></tr>
+      
+      <tr><td><b>Teams involved in big digital projects</b> <span class="code">IN-05</span><div class="q" style="font-size:12.5px;margin:2px 0 0">Functions per flagship initiative</div></td>
+        <td><div class="anc"><div class="h"><b>high · 2</b>4+, two-way flow</div><div class="m"><b>mid · 1</b>Two or three</div><div class="l"><b>low · 0</b>One</div></div></td>
+        <td>investor presentation, earnings-call transcripts</td>
+        <td><span class="pill sb">enacted</span></td></tr>
+      
+      <tr><td><b>Cross-team squads</b> <span class="code">IN-06</span><div class="q" style="font-size:12.5px;margin:2px 0 0">Cross-functional teams or squads</div></td>
+        <td><div class="anc"><div class="h"><b>high · 2</b>Named and staffed</div><div class="m"><b>mid · 1</b>Mentioned</div><div class="l"><b>low · 0</b>None</div></div></td>
+        <td>earnings-call transcripts, job postings</td>
+        <td><span class="pill sb">enacted</span></td></tr>
+      
+      <tr><td><b>Digital council or coordinators</b> <span class="code">IN-07</span><div class="q" style="font-size:12.5px;margin:2px 0 0">Integrator roles or digital council</div></td>
+        <td><div class="anc"><div class="h"><b>high · 2</b>Formal</div><div class="m"><b>mid · 1</b>Ad hoc</div><div class="l"><b>low · 0</b>None</div></div></td>
+        <td>annual report, leadership web page</td>
+        <td><span class="pill sb">enacted</span></td></tr>
+      
+      <tr><td><b>Shared goals across departments</b> <span class="code">IN-08</span><div class="q" style="font-size:12.5px;margin:2px 0 0">Shared KPIs across functions</div></td>
+        <td><div class="anc"><div class="h"><b>high · 2</b>Disclosed</div><div class="m"><b>mid · 1</b>Mentioned</div><div class="l"><b>low · 0</b>None</div></div></td>
+        <td>annual report</td>
+        <td><span class="pill sb">enacted</span></td></tr>
+      
+    </table></div>
+  </div>
+  
+  <div class="card">
+    <h3>Structure (mechanistic vs organic)</h3>
+    <div class="q">Structural flexibility: is the organisation rigid (mechanistic) or flexible (organic)?</div>
+    <div class="tbl"><table>
+      <tr><th style="width:24%">Indicator</th><th style="width:40%">Levels (score 2 / 1 / 0)</th><th>Main sources</th><th style="width:10%">Type</th></tr>
+      
+      <tr><td><b>Who the digital head reports to</b> <span class="code">IN-09</span><div class="q" style="font-size:12.5px;margin:2px 0 0">Digital head&#39;s reporting line</div></td>
+        <td><div class="anc"><div class="h"><b>high · 2</b>CEO and exec committee</div><div class="m"><b>mid · 1</b>Other CXO</div><div class="l"><b>low · 0</b>2+ levels below CEO</div></div></td>
+        <td>annual report, leadership web page</td>
+        <td><span class="pill sb">enacted</span></td></tr>
+      
+      <tr><td><b>How much decision power is delegated</b> <span class="code">IN-10</span><div class="q" style="font-size:12.5px;margin:2px 0 0">Delegation of authority</div></td>
+        <td><div class="anc"><div class="h"><b>high · 2</b>Delegated to units</div><div class="m"><b>mid · 1</b>Mixed</div><div class="l"><b>low · 0</b>Board/CEO approval</div></div></td>
+        <td>corporate governance report</td>
+        <td><span class="pill sb">enacted</span></td></tr>
+      
+      <tr><td><b>How rule-bound the company is</b> <span class="code">IN-11</span><div class="q" style="font-size:12.5px;margin:2px 0 0">Formalisation language</div></td>
+        <td><div class="anc"><div class="h"><b>high · 2</b>Agile/product terms</div><div class="m"><b>mid · 1</b>Mixed</div><div class="l"><b>low · 0</b>Policy/procedure terms</div></div></td>
+        <td>corporate governance report, job postings</td>
+        <td><span class="pill sb">enacted</span></td></tr>
+      
+      <tr><td><b>Layers between digital teams and the CEO</b> <span class="code">IN-12</span><div class="q" style="font-size:12.5px;margin:2px 0 0">Layers between digital teams and CEO</div></td>
+        <td><div class="anc"><div class="h"><b>high · 2</b>One</div><div class="m"><b>mid · 1</b>Two</div><div class="l"><b>low · 0</b>Three or more</div></div></td>
+        <td>leadership web page, job postings</td>
+        <td><span class="pill sb">enacted</span></td></tr>
+      
+      <tr><td><b>Product and agile jobs being hired</b> <span class="code">IN-13</span><div class="q" style="font-size:12.5px;margin:2px 0 0">Product/agile roles in postings</div></td>
+        <td><div class="anc"><div class="h"><b>high · 2</b>Common</div><div class="m"><b>mid · 1</b>Some</div><div class="l"><b>low · 0</b>Rare (sample of 20-30)</div></div></td>
+        <td>job postings</td>
+        <td><span class="pill sb">enacted</span></td></tr>
+      
+    </table></div>
+  </div>
+  
+  <div class="card">
+    <h3>Home for digital (ambidexterity)</h3>
+    <div class="q">Digital housing: where new digital work lives next to the old business</div>
+    <div class="tbl"><table>
+      <tr><th style="width:24%">Indicator</th><th style="width:40%">Levels (score 2 / 1 / 0)</th><th>Main sources</th><th style="width:10%">Type</th></tr>
+      
+      <tr><td><b>Separate digital or innovation unit</b> <span class="code">IN-14</span><div class="q" style="font-size:12.5px;margin:2px 0 0">Separate digital unit or subsidiary</div></td>
+        <td><div class="anc"><div class="h"><b>high · 2</b>Exists with own leader</div><div class="m"><b>mid · 1</b>Exists</div><div class="l"><b>low · 0</b>None</div></div></td>
+        <td>annual report, press releases, news from trusted publishers</td>
+        <td><span class="pill sb">enacted</span></td></tr>
+      
+      <tr><td><b>Dedicated digital budget</b> <span class="code">IN-15</span><div class="q" style="font-size:12.5px;margin:2px 0 0">Dedicated digital budget</div></td>
+        <td><div class="anc"><div class="h"><b>high · 2</b>Disclosed amount</div><div class="m"><b>mid · 1</b>Mentioned</div><div class="l"><b>low · 0</b>None</div></div></td>
+        <td>annual report, earnings-call transcripts</td>
+        <td><span class="pill sb">enacted</span></td></tr>
+      
+      <tr><td><b>Links between the digital unit and the main business</b> <span class="code">IN-16</span><div class="q" style="font-size:12.5px;margin:2px 0 0">Links between digital unit and core</div></td>
+        <td><div class="anc"><div class="h"><b>high · 2</b>Formal</div><div class="m"><b>mid · 1</b>Informal</div><div class="l"><b>low · 0</b>None</div></div></td>
+        <td>investor presentation, earnings-call transcripts</td>
+        <td><span class="pill sb">enacted</span></td></tr>
+      
+      <tr><td><b>Top managers&#39; pay tied to digital goals</b> <span class="code">IN-22</span><div class="q" style="font-size:12.5px;margin:2px 0 0">Digital KPIs in KMP remuneration · borrowed from the Kotter list</div></td>
+        <td><div class="anc"><div class="h"><b>high · 2</b>Disclosed</div><div class="m"><b>mid · 1</b>Mentioned</div><div class="l"><b>low · 0</b>None</div></div></td>
+        <td>annual report, remuneration policy</td>
+        <td><span class="pill sb">enacted</span></td></tr>
+      
+    </table></div>
+  </div>
+  
+  <div class="card">
+    <h3>Progress of the change (Kotter)</h3>
+    <div class="q">Change execution: how far the company has got in carrying out the transformation</div>
+    <div class="tbl"><table>
+      <tr><th style="width:24%">Indicator</th><th style="width:40%">Levels (score 2 / 1 / 0)</th><th>Main sources</th><th style="width:10%">Type</th></tr>
+      
+      <tr><td><b>Urgency in the Chair&#39;s or CEO&#39;s letter</b> <span class="code">IN-17</span><div class="q" style="font-size:12.5px;margin:2px 0 0">Urgency in chair/CEO letter</div></td>
+        <td><div class="anc"><div class="h"><b>high · 2</b>Explicit imperative</div><div class="m"><b>mid · 1</b>Mention</div><div class="l"><b>low · 0</b>None</div></div></td>
+        <td>annual report</td>
+        <td><span class="pill sb">enacted</span></td></tr>
+      
+      <tr><td><b>A leadership group driving the change</b> <span class="code">IN-18</span><div class="q" style="font-size:12.5px;margin:2px 0 0">Guiding coalition</div></td>
+        <td><div class="anc"><div class="h"><b>high · 2</b>Digital leader on exec committee and board tech committee</div><div class="m"><b>mid · 1</b>One</div><div class="l"><b>low · 0</b>Neither</div></div></td>
+        <td>corporate governance report</td>
+        <td><span class="pill sb">enacted</span></td></tr>
+      
+      <tr><td><b>A digital vision with targets and dates</b> <span class="code">IN-19</span><div class="q" style="font-size:12.5px;margin:2px 0 0">Vision with measurable targets</div></td>
+        <td><div class="anc"><div class="h"><b>high · 2</b>Targets and dates</div><div class="m"><b>mid · 1</b>Targets</div><div class="l"><b>low · 0</b>Slogan only</div></div></td>
+        <td>investor presentation</td>
+        <td><span class="pill sb">enacted</span></td></tr>
+      
+      <tr><td><b>Digital talked about on every earnings call</b> <span class="code">IN-20</span><div class="q" style="font-size:12.5px;margin:2px 0 0">Consistency across four earnings calls</div></td>
+        <td><div class="anc"><div class="h"><b>high · 2</b>Every call</div><div class="m"><b>mid · 1</b>Some</div><div class="l"><b>low · 0</b>Rare</div></div></td>
+        <td>earnings-call transcripts</td>
+        <td><span class="pill sb">enacted</span></td></tr>
+      
+      <tr><td><b>Digital results reported</b> <span class="code">IN-21</span><div class="q" style="font-size:12.5px;margin:2px 0 0">Reported digital metrics</div></td>
+        <td><div class="anc"><div class="h"><b>high · 2</b>Quantified and repeated</div><div class="m"><b>mid · 1</b>Once</div><div class="l"><b>low · 0</b>None</div></div></td>
+        <td>investor presentation</td>
+        <td><span class="pill sb">enacted</span></td></tr>
+      
+      <tr><td><b>Top managers&#39; pay tied to digital goals</b> <span class="code">IN-22</span><div class="q" style="font-size:12.5px;margin:2px 0 0">Digital KPIs in KMP remuneration</div></td>
+        <td><div class="anc"><div class="h"><b>high · 2</b>Disclosed</div><div class="m"><b>mid · 1</b>Mentioned</div><div class="l"><b>low · 0</b>None</div></div></td>
+        <td>annual report, remuneration policy</td>
+        <td><span class="pill sb">enacted</span></td></tr>
+      
+    </table></div>
+  </div>
+  
+  <div class="card">
+    <h3>Forces for and against (Lewin)</h3>
+    <div class="q">Change readiness: are the forces pushing for change stronger than the forces holding it back?</div>
+    <div class="tbl"><table>
+      <tr><th style="width:24%">Indicator</th><th style="width:40%">Levels (score 2 / 1 / 0)</th><th>Main sources</th><th style="width:10%">Type</th></tr>
+      
+      <tr><td><b>Forces pushing for change</b> <span class="code">IN-23</span><div class="q" style="font-size:12.5px;margin:2px 0 0">Driving forces cited</div></td>
+        <td><div class="anc"><div class="h"><b>high · 2</b>Several, specific</div><div class="m"><b>mid · 1</b>One</div><div class="l"><b>low · 0</b>None</div></div></td>
+        <td>annual report, industry reports, news from trusted publishers</td>
+        <td><span class="pill sb">enacted</span></td></tr>
+      
+      <tr><td><b>Workforce resistance</b> <span class="code">IN-24</span><div class="q" style="font-size:12.5px;margin:2px 0 0">Workforce restraints</div></td>
+        <td><div class="anc"><div class="h"><b>high · 2</b>VRS, layoffs or union disputes</div><div class="m"><b>mid · 1</b>Some</div><div class="l"><b>low · 0</b>None</div></div></td>
+        <td>news from trusted publishers, annual report</td>
+        <td><span class="pill sb">enacted</span></td></tr>
+      
+      <tr><td><b>Skills gap (staff leaving, little training)</b> <span class="code">IN-25</span><div class="q" style="font-size:12.5px;margin:2px 0 0">Skill restraints</div></td>
+        <td><div class="anc"><div class="h"><b>high · 2</b>High attrition, low training</div><div class="m"><b>mid · 1</b>Mixed</div><div class="l"><b>low · 0</b>Low attrition, high training</div></div></td>
+        <td>sustainability report (BRSR)</td>
+        <td><span class="pill sb">enacted</span></td></tr>
+      
+      <tr><td><b>Old IT systems holding things back</b> <span class="code">IN-26</span><div class="q" style="font-size:12.5px;margin:2px 0 0">Legacy systems as a constraint</div></td>
+        <td><div class="anc"><div class="h"><b>high · 2</b>Named as a constraint</div><div class="m"><b>mid · 1</b>Mentioned</div><div class="l"><b>low · 0</b>Not mentioned</div></div></td>
+        <td>earnings-call transcripts, annual report, news from trusted publishers</td>
+        <td><span class="pill sb">enacted</span></td></tr>
+      
+    </table></div>
+  </div>
+  
+
+  <!-- ======================================================================= 2 -->
+  <h2 id="rationale"><span class="num">2</span>Why each reading means what it does</h2>
+  <p class="sub">For every framework: the theory, the hypothesis we test, and for every indicator the reasoning that links a high, mid or low reading to the construct,
+  and the exact job the score does in the calculation.</p>
+  
+  <div class="card" id="fw-miles_snow">
+    <div class="code">Miles and Snow (1978), strategy types</div>
+    <h3>What kind of digital strategy is the company following?</h3>
+    <div class="two" style="margin:8px 0">
+      <div><h4 style="margin-top:0">The theory in one paragraph</h4><div>Firms tend to fall into four strategy types. Prospectors look for new products and markets first. Defenders protect a narrow, efficient core. Analyzers do both: they defend the core and follow into new areas once others have shown they work. Reactors have no consistent strategy.</div></div>
+      <div><h4 style="margin-top:0">Our hypothesis</h4><div class="how" style="margin-top:0">What a company says it will achieve in digital (targets, launches, how leaders frame digital) shows which type it is aiming for. Each type needs a different organisation design, so the type sets the bar every other framework is judged against.</div><div class="q">This is the &#39;demand&#39; side. It tells us what the organisation design must be able to deliver.</div></div>
+    </div>
+    <div class="tbl"><table>
+      <tr><th style="width:22%">Indicator</th><th>Why the reading means what it does</th><th style="width:28%">Its job in the calculation</th></tr>
+      
+      <tr><td><b>Digital growth targets</b> <span class="code">IN-01</span><div class="q" style="font-size:12.5px;margin:4px 0 0">2 = a goal with a number (e.g. &#39;30% of sales online by 2028&#39;); 1 = a goal with no number; 0 = no goal</div></td>
+        <td>A numeric target is a public commitment that can be checked later, so it signals a real push into digital growth (Prospector direction). A target without a number is softer intent. No target at all, together with no named owner or budget, suggests no coherent digital strategy (Reactor).<div class="q" style="font-size:12.5px;margin:6px 0 0"><b>The extraction prompt asks for:</b> Digital revenue share, digital customer or digital sales targets. Numeric target (e.g. &#39;30% of revenue from online by FY28&#39;) = high; target stated without a number = mid.</div></td>
+        <td>Adds 0–2 to the posture sum. Also half of the Reactor test.<div style="margin-top:4px"><span class="pill sbrand" style="margin:1px 2px 1px 0">R1 · Structure too rigid for the strategy</span><span class="pill sbrand" style="margin:1px 2px 1px 0">R3 · No proper home for digital</span><span class="pill sbrand" style="margin:1px 2px 1px 0">R6 · Spending on technology without changing how the company works</span><span class="pill sbrand" style="margin:1px 2px 1px 0">R7 · Saying more than doing</span></div></td></tr>
+      
+      <tr><td><b>New digital products</b> <span class="code">IN-02</span><div class="q" style="font-size:12.5px;margin:4px 0 0">2 = two or more in two years; 1 = one; 0 = none</div></td>
+        <td>Prospectors are defined by launching new products and entering new markets often. Two or more digital launches in two years shows that habit; one launch is occasional; none fits a Defender.<div class="q" style="font-size:12.5px;margin:6px 0 0"><b>The extraction prompt asks for:</b> Digital products, apps, platforms or channels launched in the last two years. Count distinct launches named in the text.</div></td>
+        <td>Adds 0–2 to the posture sum. Also one of the &#39;spend&#39; signals in the technology-only rule.<div style="margin-top:4px"><span class="pill sbrand" style="margin:1px 2px 1px 0">R1 · Structure too rigid for the strategy</span><span class="pill sbrand" style="margin:1px 2px 1px 0">R3 · No proper home for digital</span><span class="pill sbrand" style="margin:1px 2px 1px 0">R6 · Spending on technology without changing how the company works</span><span class="pill sbrand" style="margin:1px 2px 1px 0">R7 · Saying more than doing</span></div></td></tr>
+      
+      <tr><td><b>How leaders talk about digital</b> <span class="code">IN-03</span><div class="q" style="font-size:12.5px;margin:4px 0 0">2 = mainly growth; 1 = a mix of both; 0 = mainly cost saving</div></td>
+        <td>Leaders who talk about digital as a way to grow (new customers, new revenue) are exploring, which is the Prospector logic. Leaders who talk about it mainly as cost saving are using digital to defend an efficient core, which is the Defender logic. A mix of both is typical of an Analyzer.<div class="q" style="font-size:12.5px;margin:6px 0 0"><b>The extraction prompt asks for:</b> How leaders frame digital: growth, new customers, new revenue (high) vs efficiency, cost, automation, productivity (low); both = mid. Use the chair&#39;s/MD&#39;s letter and earnings-call remarks.</div></td>
+        <td>Adds 0–2 to the posture sum.<div style="margin-top:4px"><span class="pill sbrand" style="margin:1px 2px 1px 0">R1 · Structure too rigid for the strategy</span><span class="pill sbrand" style="margin:1px 2px 1px 0">R3 · No proper home for digital</span><span class="pill sbrand" style="margin:1px 2px 1px 0">R6 · Spending on technology without changing how the company works</span><span class="pill sbrand" style="margin:1px 2px 1px 0">R7 · Saying more than doing</span></div></td></tr>
+      
+      <tr><td><b>Named digital owner and budget</b> <span class="code">IN-04</span><div class="q" style="font-size:12.5px;margin:4px 0 0">2 = both; 1 = one of the two; 0 = neither</div></td>
+        <td>A named owner and a budget show that the strategy is backed by accountability and resources. Neither, together with no targets, means the digital talk has nothing behind it: the Reactor case, where design cannot be judged because there is no clear strategy.<div class="q" style="font-size:12.5px;margin:6px 0 0"><b>The extraction prompt asks for:</b> A named person who owns digital (CDO, CTO, Head of Digital) and a digital budget. Both named = high; one = mid.</div></td>
+        <td>Not in the posture sum. Used only in the Reactor test, together with digital growth targets.<div style="margin-top:4px"><span class="pill sbrand" style="margin:1px 2px 1px 0">R1 · Structure too rigid for the strategy</span><span class="pill sbrand" style="margin:1px 2px 1px 0">R3 · No proper home for digital</span><span class="pill sbrand" style="margin:1px 2px 1px 0">R6 · Spending on technology without changing how the company works</span></div></td></tr>
+      
+    </table></div>
+  </div>
+  
+  <div class="card" id="fw-thompson">
+    <div class="code">Thompson (1967), interdependence and coordination</div>
+    <h3>Do teams work together as closely as the digital work needs?</h3>
+    <div class="two" style="margin:8px 0">
+      <div><h4 style="margin-top:0">The theory in one paragraph</h4><div>Work can tie units together in three ways. Pooled: each unit works alone and shares resources, so rules are enough. Sequential: one unit&#39;s output is the next unit&#39;s input, so plans and schedules are needed. Reciprocal: units keep passing work back and forth, so they need mutual adjustment: joint teams, liaison roles, shared goals.</div></div>
+      <div><h4 style="margin-top:0">Our hypothesis</h4><div class="how" style="margin-top:0">Big digital initiatives (an omnichannel app, a loyalty platform) usually involve many functions working both ways, so they need reciprocal coordination. If the company only has looser coordination tools, the work will stall at the hand-offs.</div><div class="q">This compares how much teamwork is NEEDED with how much ACTUALLY exists.</div></div>
+    </div>
+    <div class="tbl"><table>
+      <tr><th style="width:22%">Indicator</th><th>Why the reading means what it does</th><th style="width:28%">Its job in the calculation</th></tr>
+      
+      <tr><td><b>Teams involved in big digital projects</b> <span class="code">IN-05</span><div class="q" style="font-size:12.5px;margin:4px 0 0">2 = four or more, working both ways; 1 = two or three; 0 = one</div></td>
+        <td>The more functions a flagship initiative involves, and the more work flows both ways between them, the more reciprocal the interdependence. Four or more functions in a two-way flow needs mutual adjustment; two or three can run on plans; one function needs only rules.<div class="q" style="font-size:12.5px;margin:6px 0 0"><b>The extraction prompt asks for:</b> For 2–3 flagship digital initiatives, how many functions are involved and whether work flows both ways (e.g. stores, supply chain, tech and marketing co-running omnichannel).</div></td>
+        <td>Sets the REQUIRED level of coordination: high → 3 (reciprocal), mid → 2 (sequential), low → 1 (pooled).<div style="margin-top:4px"><span class="pill sbrand" style="margin:1px 2px 1px 0">R2 · Not enough teamwork for the digital work</span></div></td></tr>
+      
+      <tr><td><b>Cross-team squads</b> <span class="code">IN-06</span><div class="q" style="font-size:12.5px;margin:4px 0 0">2 = named and staffed; 1 = mentioned; 0 = none</div></td>
+        <td>Named, staffed cross-functional squads are the clearest mechanism for mutual adjustment: people from different functions decide together, every day. A mention without staffing is weaker; none means no such mechanism.<div class="q" style="font-size:12.5px;margin:6px 0 0"><b>The extraction prompt asks for:</b> Named cross-functional teams, squads, pods or tribes, and whether they are staffed (headcount, leaders).</div></td>
+        <td>One of three signals of the ACTUAL level of coordination.<div style="margin-top:4px"><span class="pill sbrand" style="margin:1px 2px 1px 0">R2 · Not enough teamwork for the digital work</span><span class="pill sbrand" style="margin:1px 2px 1px 0">R6 · Spending on technology without changing how the company works</span><span class="pill sbrand" style="margin:1px 2px 1px 0">R7 · Saying more than doing</span></div></td></tr>
+      
+      <tr><td><b>Digital council or coordinators</b> <span class="code">IN-07</span><div class="q" style="font-size:12.5px;margin:4px 0 0">2 = formal (set up, with a mandate); 1 = informal; 0 = none</div></td>
+        <td>Integrator roles and councils (Lawrence and Lorsch&#39;s integrators) are how organisations join up units that must work reciprocally. A formal role or council with a mandate is a real mechanism; ad hoc meetings are partial; none means hand-offs are left to chance.<div class="q" style="font-size:12.5px;margin:6px 0 0"><b>The extraction prompt asks for:</b> Integrator roles or a digital/technology council or steering committee. Formal (constituted, with mandate) = high; ad hoc working groups = mid.</div></td>
+        <td>One of three signals of the ACTUAL level of coordination.<div style="margin-top:4px"><span class="pill sbrand" style="margin:1px 2px 1px 0">R2 · Not enough teamwork for the digital work</span><span class="pill sbrand" style="margin:1px 2px 1px 0">R6 · Spending on technology without changing how the company works</span><span class="pill sbrand" style="margin:1px 2px 1px 0">R7 · Saying more than doing</span></div></td></tr>
+      
+      <tr><td><b>Shared goals across departments</b> <span class="code">IN-08</span><div class="q" style="font-size:12.5px;margin:4px 0 0">2 = disclosed with figures; 1 = mentioned; 0 = none</div></td>
+        <td>When several functions share one KPI (for example one customer score for stores and online), they have a reason to adjust to each other. Disclosed shared KPIs show it is built into management; a mention is weaker; none means each function optimises alone.<div class="q" style="font-size:12.5px;margin:6px 0 0"><b>The extraction prompt asks for:</b> KPIs shared by several functions (e.g. omnichannel NPS owned by stores and online). Disclosed with figures = high.</div></td>
+        <td>One of three signals of the ACTUAL level of coordination.<div style="margin-top:4px"><span class="pill sbrand" style="margin:1px 2px 1px 0">R2 · Not enough teamwork for the digital work</span><span class="pill sbrand" style="margin:1px 2px 1px 0">R7 · Saying more than doing</span></div></td></tr>
+      
+    </table></div>
+  </div>
+  
+  <div class="card" id="fw-structure">
+    <div class="code">Burns and Stalker (1961), mechanistic and organic structures</div>
+    <h3>Is the company&#39;s structure flexible (organic) or rigid (mechanistic)?</h3>
+    <div class="two" style="margin:8px 0">
+      <div><h4 style="margin-top:0">The theory in one paragraph</h4><div>Mechanistic organisations have central decisions, many written rules, tall hierarchies and fixed job roles. They work well in stable markets. Organic organisations push decisions down, rely on shared understanding, have fewer layers and flexible roles. They work better when markets change fast.</div></div>
+      <div><h4 style="margin-top:0">Our hypothesis</h4><div class="how" style="margin-top:0">Digital work is fast and uncertain, so a Prospector needs an organic structure and an Analyzer a mixed one. A rigid structure under an aggressive digital strategy is a misfit.</div><div class="q">This checks whether the structure suits the strategy type found by Miles and Snow.</div></div>
+    </div>
+    <div class="tbl"><table>
+      <tr><th style="width:22%">Indicator</th><th>Why the reading means what it does</th><th style="width:28%">Its job in the calculation</th></tr>
+      
+      <tr><td><b>Who the digital head reports to</b> <span class="code">IN-09</span><div class="q" style="font-size:12.5px;margin:4px 0 0">2 = reports to the CEO and sits on the top team; 1 = reports to another chief; 0 = two or more levels below the CEO</div></td>
+        <td>In an organic structure, expertise sits close to the decision makers. A digital head who reports to the CEO and sits on the top team has a direct voice; one who reports through another chief or sits two levels down has to pass through more hierarchy.<div class="q" style="font-size:12.5px;margin:6px 0 0"><b>The extraction prompt asks for:</b> Who the digital/technology head reports to: CEO and on the executive committee = high; another CXO = mid; two or more levels below CEO = low.</div></td>
+        <td>Structure dimension &#39;digital proximity&#39;. high → 1 (organic), mid → 2, low → 3 (mechanistic).<div style="margin-top:4px"><span class="pill sbrand" style="margin:1px 2px 1px 0">R6 · Spending on technology without changing how the company works</span></div></td></tr>
+      
+      <tr><td><b>How much decision power is delegated</b> <span class="code">IN-10</span><div class="q" style="font-size:12.5px;margin:4px 0 0">2 = mostly delegated; 1 = some; 0 = kept at the top</div></td>
+        <td>Burns and Stalker&#39;s first marker: in organic firms decisions are pushed down to the people closest to the problem; in mechanistic firms the board or CEO approves. Delegation to units = organic; board/CEO approval = mechanistic.<div class="q" style="font-size:12.5px;margin:6px 0 0"><b>The extraction prompt asks for:</b> Delegation of authority: decisions delegated to business units (high) vs reserved to board/CEO approval (low). Look for delegation-of-powers language in the governance report.</div></td>
+        <td>Structure dimension &#39;centralisation&#39;. Also an input to the structural-misfit rule.<div style="margin-top:4px"><span class="pill sbrand" style="margin:1px 2px 1px 0">R1 · Structure too rigid for the strategy</span><span class="pill sbrand" style="margin:1px 2px 1px 0">R6 · Spending on technology without changing how the company works</span></div></td></tr>
+      
+      <tr><td><b>How rule-bound the company is</b> <span class="code">IN-11</span><div class="q" style="font-size:12.5px;margin:4px 0 0">2 = flexible; 1 = mixed; 0 = heavily rule-bound</div></td>
+        <td>The company&#39;s own language shows how work is governed. Agile and product words (sprints, squads, product owners) point to flexible, organic ways of working. Policy, procedure and sign-off language points to a rule-bound, mechanistic organisation.<div class="q" style="font-size:12.5px;margin:6px 0 0"><b>The extraction prompt asks for:</b> Formalisation language: agile/product terms (product owner, sprints, squads) = high; policy/procedure/SOP/compliance terms dominate = low.</div></td>
+        <td>Structure dimension &#39;formalisation&#39;. Also an input to the structural-misfit rule.<div style="margin-top:4px"><span class="pill sbrand" style="margin:1px 2px 1px 0">R1 · Structure too rigid for the strategy</span><span class="pill sbrand" style="margin:1px 2px 1px 0">R6 · Spending on technology without changing how the company works</span></div></td></tr>
+      
+      <tr><td><b>Layers between digital teams and the CEO</b> <span class="code">IN-12</span><div class="q" style="font-size:12.5px;margin:4px 0 0">2 = few; 1 = some; 0 = many</div></td>
+        <td>Each layer between the digital teams and the CEO slows decisions and filters information. One layer is a flat, organic set-up; three or more is a tall, mechanistic one.<div class="q" style="font-size:12.5px;margin:6px 0 0"><b>The extraction prompt asks for:</b> Number of reporting layers between digital teams and the CEO, from leadership disclosures or job titles.</div></td>
+        <td>Structure dimension &#39;hierarchy&#39;.<div style="margin-top:4px"><span class="pill sbrand" style="margin:1px 2px 1px 0">R6 · Spending on technology without changing how the company works</span></div></td></tr>
+      
+      <tr><td><b>Product and agile jobs being hired</b> <span class="code">IN-13</span><div class="q" style="font-size:12.5px;margin:4px 0 0">2 = common; 1 = some; 0 = rare</div></td>
+        <td>Hiring product managers, scrum masters and data scientists shows the company is building flexible, cross-functional roles. If such titles are rare in its postings, roles are still traditional and fixed.<div class="q" style="font-size:12.5px;margin:6px 0 0"><b>The extraction prompt asks for:</b> In a sample of 20–30 job postings, how common product manager, product owner, scrum, agile or design roles are.</div></td>
+        <td>Structure dimension &#39;role flexibility&#39;. Scored from the job-postings sample by a script when a sample is approved.<div style="margin-top:4px"><span class="pill sbrand" style="margin:1px 2px 1px 0">R6 · Spending on technology without changing how the company works</span></div></td></tr>
+      
+    </table></div>
+  </div>
+  
+  <div class="card" id="fw-ambidexterity">
+    <div class="code">Organisational ambidexterity (O&#39;Reilly and Tushman; Gibson and Birkinshaw)</div>
+    <h3>How is new digital work housed next to the old business?</h3>
+    <div class="two" style="margin:8px 0">
+      <div><h4 style="margin-top:0">The theory in one paragraph</h4><div>A company must exploit its current business and explore new ones at the same time. Structural ambidexterity puts exploration in a separate unit with its own leader and money, linked to the core at the top. Contextual ambidexterity asks the same people to balance both, guided by incentives and culture. Integrated designs put digital inside the core with strong formal links.</div></div>
+      <div><h4 style="margin-top:0">Our hypothesis</h4><div class="how" style="margin-top:0">An Analyzer, which both defends and explores, needs a proper home for digital: a separate unit or strong formal links. If digital rests only on incentives (contextual) or has no home at all, exploration gets starved by the core.</div><div class="q">This checks whether digital has a home that fits the strategy type.</div></div>
+    </div>
+    <div class="tbl"><table>
+      <tr><th style="width:22%">Indicator</th><th>Why the reading means what it does</th><th style="width:28%">Its job in the calculation</th></tr>
+      
+      <tr><td><b>Separate digital or innovation unit</b> <span class="code">IN-14</span><div class="q" style="font-size:12.5px;margin:4px 0 0">2 = exists with its own leader; 1 = exists; 0 = none</div></td>
+        <td>A separate digital unit with its own leader is the classic structural answer: exploration is protected from the core&#39;s routines. A unit without a dedicated leader is weaker; no unit means digital lives inside the core.<div class="q" style="font-size:12.5px;margin:6px 0 0"><b>The extraction prompt asks for:</b> A separate digital unit, business or subsidiary; whether it has its own named leader.</div></td>
+        <td>Main input to &#39;Structural&#39; ambidexterity (needs high) and to &#39;Integrated&#39; (needs mid or low).<div style="margin-top:4px"><span class="pill sbrand" style="margin:1px 2px 1px 0">R3 · No proper home for digital</span></div></td></tr>
+      
+      <tr><td><b>Dedicated digital budget</b> <span class="code">IN-15</span><div class="q" style="font-size:12.5px;margin:4px 0 0">2 = an amount is disclosed; 1 = mentioned without an amount; 0 = none</div></td>
+        <td>A separate unit without its own money is not really separate. A disclosed digital budget shows exploration is funded; a mention without an amount is weaker; none means digital competes for the core&#39;s budget.<div class="q" style="font-size:12.5px;margin:6px 0 0"><b>The extraction prompt asks for:</b> A dedicated digital or technology budget/capex. A disclosed amount = high; mentioned without amount = mid.</div></td>
+        <td>Second input to &#39;Structural&#39; ambidexterity (needs at least mid). Also a &#39;spend&#39; signal in the technology-only rule.<div style="margin-top:4px"><span class="pill sbrand" style="margin:1px 2px 1px 0">R3 · No proper home for digital</span><span class="pill sbrand" style="margin:1px 2px 1px 0">R6 · Spending on technology without changing how the company works</span></div></td></tr>
+      
+      <tr><td><b>Links between the digital unit and the main business</b> <span class="code">IN-16</span><div class="q" style="font-size:12.5px;margin:4px 0 0">2 = formal links; 1 = informal; 0 = none</div></td>
+        <td>Ambidexterity works when exploration and exploitation are linked at the top (shared leaders, shared platforms). Formal links let digital use core assets; informal links depend on goodwill; none leaves digital isolated.<div class="q" style="font-size:12.5px;margin:6px 0 0"><b>The extraction prompt asks for:</b> Links between the digital unit and the core business: formal (shared governance, joint KPIs, integration mechanism) vs informal.</div></td>
+        <td>Second input to &#39;Integrated&#39; ambidexterity (needs high).<div style="margin-top:4px"><span class="pill sbrand" style="margin:1px 2px 1px 0">R3 · No proper home for digital</span></div></td></tr>
+      
+      <tr><td><b>Top managers&#39; pay tied to digital goals</b> <span class="code">IN-22</span><div class="q" style="font-size:12.5px;margin:4px 0 0">2 = disclosed; 1 = mentioned; 0 = none</div></td>
+        <td>Change sticks when it is built into how people are rewarded. Digital KPIs in the pay of key managerial personnel anchor the change; a mention is weaker; none means pay still rewards the old business.<div class="q" style="font-size:12.5px;margin:6px 0 0"><b>The extraction prompt asks for:</b> Digital KPIs in key managerial personnel (KMP) remuneration or performance pay.</div></td>
+        <td>Kotter step 8, anchoring (making-it-stick phase). Also the stand-in for &#39;Contextual&#39; ambidexterity, and an &#39;action&#39; signal in the say-do rule.<div style="margin-top:4px"><span class="pill sbrand" style="margin:1px 2px 1px 0">R3 · No proper home for digital</span><span class="pill sbrand" style="margin:1px 2px 1px 0">R4 · Change has stalled</span><span class="pill sbrand" style="margin:1px 2px 1px 0">R7 · Saying more than doing</span></div></td></tr>
+      
+    </table></div>
+  </div>
+  
+  <div class="card" id="fw-kotter">
+    <div class="code">Kotter (1995), eight steps of leading change, grouped with Lewin&#39;s unfreeze, change, refreeze</div>
+    <h3>How far has the company got in carrying out the change?</h3>
+    <div class="two" style="margin:8px 0">
+      <div><h4 style="margin-top:0">The theory in one paragraph</h4><div>Change succeeds when leaders go through eight steps in order: create urgency, build a guiding group, form a vision, communicate it, empower people, win early, consolidate, and anchor the change in the culture. Skipping steps makes change fail.</div></div>
+      <div><h4 style="margin-top:0">Our hypothesis</h4><div class="how" style="margin-top:0">If the early steps (urgency, coalition, vision) are strong but the later steps (wins, consolidation, anchoring in pay) are missing, the transformation has stalled: lots of talk, no lock-in.</div><div class="q">This separates a company that has started the change from one that is completing it.</div></div>
+    </div>
+    <div class="tbl"><table>
+      <tr><th style="width:22%">Indicator</th><th>Why the reading means what it does</th><th style="width:28%">Its job in the calculation</th></tr>
+      
+      <tr><td><b>Urgency in the Chair&#39;s or CEO&#39;s letter</b> <span class="code">IN-17</span><div class="q" style="font-size:12.5px;margin:4px 0 0">2 = a clear call to act; 1 = digital is mentioned; 0 = not mentioned</div></td>
+        <td>Kotter&#39;s first step is a sense of urgency. A Chair&#39;s or CEO&#39;s letter that says the company must change for digital, and soon, creates it; a mere mention does not; silence suggests the top does not see the need.<div class="q" style="font-size:12.5px;margin:6px 0 0"><b>The extraction prompt asks for:</b> Urgency in the chair&#39;s or CEO&#39;s letter: an explicit imperative to change for digital = high; a mention = mid.</div></td>
+        <td>Kotter step 1, urgency (getting-ready phase).<div style="margin-top:4px"><span class="pill sbrand" style="margin:1px 2px 1px 0">R4 · Change has stalled</span></div></td></tr>
+      
+      <tr><td><b>A leadership group driving the change</b> <span class="code">IN-18</span><div class="q" style="font-size:12.5px;margin:4px 0 0">2 = formal group; 1 = mentioned; 0 = none</div></td>
+        <td>Change needs a powerful group to lead it. A digital leader on the executive committee plus a board technology committee is a coalition with real power; one of the two is partial; neither means no one with authority owns the change.<div class="q" style="font-size:12.5px;margin:6px 0 0"><b>The extraction prompt asks for:</b> Guiding coalition: digital leader on the executive committee and a board technology/digital committee. Both = high; one = mid.</div></td>
+        <td>Kotter step 2, guiding coalition (getting-ready phase).<div style="margin-top:4px"><span class="pill sbrand" style="margin:1px 2px 1px 0">R4 · Change has stalled</span></div></td></tr>
+      
+      <tr><td><b>A digital vision with targets and dates</b> <span class="code">IN-19</span><div class="q" style="font-size:12.5px;margin:4px 0 0">2 = targets and dates; 1 = targets only; 0 = a slogan only</div></td>
+        <td>A vision steers people only if it can be checked. Targets with dates are a real vision; targets without dates are partial; a slogan gives no direction.<div class="q" style="font-size:12.5px;margin:6px 0 0"><b>The extraction prompt asks for:</b> Digital vision with measurable targets and dates (high), targets without dates (mid), slogan only (low).</div></td>
+        <td>Kotter step 3, vision (getting-ready phase).<div style="margin-top:4px"><span class="pill sbrand" style="margin:1px 2px 1px 0">R4 · Change has stalled</span></div></td></tr>
+      
+      <tr><td><b>Digital talked about on every earnings call</b> <span class="code">IN-20</span><div class="q" style="font-size:12.5px;margin:4px 0 0">2 = every call; 1 = some calls; 0 = rarely</div></td>
+        <td>Kotter says leaders under-communicate the vision by a factor of ten. Raising digital on every quarterly earnings call shows steady communication; some calls is patchy; rarely means it is not a leadership theme.<div class="q" style="font-size:12.5px;margin:6px 0 0"><b>The extraction prompt asks for:</b> Whether digital is discussed on each of the last four earnings calls. One card per call that discusses digital; the anchor reflects the pattern across calls.</div></td>
+        <td>Kotter step 4, communicating the vision (getting-ready phase).</td></tr>
+      
+      <tr><td><b>Digital results reported</b> <span class="code">IN-21</span><div class="q" style="font-size:12.5px;margin:4px 0 0">2 = numbers, repeated across periods; 1 = once; 0 = none</div></td>
+        <td>Short-term wins keep change going. Publishing digital numbers and repeating them over time shows real, visible wins that the company is willing to be measured on; once is a start; none means there are no wins to show.<div class="q" style="font-size:12.5px;margin:6px 0 0"><b>The extraction prompt asks for:</b> Digital metrics reported (online revenue, app users, digital share). Quantified and repeated across periods = high; once = mid.</div></td>
+        <td>Kotter step 6, short-term wins (changing phase). Also an &#39;action&#39; signal in the say-do rule.<div style="margin-top:4px"><span class="pill sbrand" style="margin:1px 2px 1px 0">R4 · Change has stalled</span><span class="pill sbrand" style="margin:1px 2px 1px 0">R7 · Saying more than doing</span></div></td></tr>
+      
+      <tr><td><b>Top managers&#39; pay tied to digital goals</b> <span class="code">IN-22</span><div class="q" style="font-size:12.5px;margin:4px 0 0">2 = disclosed; 1 = mentioned; 0 = none</div></td>
+        <td>Change sticks when it is built into how people are rewarded. Digital KPIs in the pay of key managerial personnel anchor the change; a mention is weaker; none means pay still rewards the old business.<div class="q" style="font-size:12.5px;margin:6px 0 0"><b>The extraction prompt asks for:</b> Digital KPIs in key managerial personnel (KMP) remuneration or performance pay.</div></td>
+        <td>Kotter step 8, anchoring (making-it-stick phase). Also the stand-in for &#39;Contextual&#39; ambidexterity, and an &#39;action&#39; signal in the say-do rule.<div style="margin-top:4px"><span class="pill sbrand" style="margin:1px 2px 1px 0">R3 · No proper home for digital</span><span class="pill sbrand" style="margin:1px 2px 1px 0">R4 · Change has stalled</span><span class="pill sbrand" style="margin:1px 2px 1px 0">R7 · Saying more than doing</span></div></td></tr>
+      
+    </table></div>
+  </div>
+  
+  <div class="card" id="fw-lewin">
+    <div class="code">Lewin (1951), force-field analysis</div>
+    <h3>Are the forces for change stronger than the forces against it?</h3>
+    <div class="two" style="margin:8px 0">
+      <div><h4 style="margin-top:0">The theory in one paragraph</h4><div>Any situation is held in balance by driving forces (pushing for change) and restraining forces (resisting it). Change happens when drivers outweigh restraints, and it is often easier to remove a restraint than to push harder.</div></div>
+      <div><h4 style="margin-top:0">Our hypothesis</h4><div class="how" style="margin-top:0">If restraints (workforce resistance, a skills gap, old IT) outweigh drivers (competition, customers, regulation), the company is not ready to change, whatever its strategy says.</div><div class="q">This tells us whether the ground is ready, and which restraint to remove first.</div></div>
+    </div>
+    <div class="tbl"><table>
+      <tr><th style="width:22%">Indicator</th><th>Why the reading means what it does</th><th style="width:28%">Its job in the calculation</th></tr>
+      
+      <tr><td><b>Forces pushing for change</b> <span class="code">IN-23</span><div class="q" style="font-size:12.5px;margin:4px 0 0">2 = several specific forces; 1 = one; 0 = none</div></td>
+        <td>Specific outside pressures (a named competitor, a shift in customer behaviour, a regulation) push the company to change. Several specific forces is a strong push; one is weaker; none means no visible pressure.<div class="q" style="font-size:12.5px;margin:6px 0 0"><b>The extraction prompt asks for:</b> Forces driving change cited by the company or industry reports: competition, customer shift, regulation, sponsorship. Several specific forces = high.</div></td>
+        <td>The driving side of the force field. Each accepted quote becomes a force with a strength of 1–3.<div style="margin-top:4px"><span class="pill sbrand" style="margin:1px 2px 1px 0">R5 · Forces against change are winning</span></div></td></tr>
+      
+      <tr><td><b>Workforce resistance</b> <span class="code">IN-24</span><div class="q" style="font-size:12.5px;margin:4px 0 0">2 = yes (layoffs, VRS or disputes); 1 = some signs; 0 = none</div></td>
+        <td>Layoffs, voluntary retirement schemes and union disputes signal a workforce likely to resist change. Note the direction: a HIGH reading here means a STRONG brake.<div class="q" style="font-size:12.5px;margin:6px 0 0"><b>The extraction prompt asks for:</b> Workforce restraints: VRS, layoffs, union disputes, strikes.</div></td>
+        <td>A restraining force. Each accepted quote becomes a force with a strength of 1–3.<div style="margin-top:4px"><span class="pill sbrand" style="margin:1px 2px 1px 0">R5 · Forces against change are winning</span></div></td></tr>
+      
+      <tr><td><b>Skills gap (staff leaving, little training)</b> <span class="code">IN-25</span><div class="q" style="font-size:12.5px;margin:4px 0 0">2 = many leave and little training (a strong brake); 1 = mixed; 0 = few leave and lots of training</div></td>
+        <td>High staff turnover and little training mean the company may not have or keep the skills digital work needs. High = strong brake; low (low attrition, lots of training) = weak brake.<div class="q" style="font-size:12.5px;margin:6px 0 0"><b>The extraction prompt asks for:</b> Skill restraints from BRSR: employee turnover/attrition rates and training coverage. High attrition and low training = high (strong restraint).</div></td>
+        <td>A restraining force. Each accepted quote becomes a force with a strength of 1–3.<div style="margin-top:4px"><span class="pill sbrand" style="margin:1px 2px 1px 0">R5 · Forces against change are winning</span></div></td></tr>
+      
+      <tr><td><b>Old IT systems holding things back</b> <span class="code">IN-26</span><div class="q" style="font-size:12.5px;margin:4px 0 0">2 = named as a problem; 1 = mentioned; 0 = not mentioned</div></td>
+        <td>Old core IT systems slow every digital change. A company that names legacy systems as a constraint is admitting a real brake; a mention is weaker; not mentioned gives no evidence of this brake.<div class="q" style="font-size:12.5px;margin:6px 0 0"><b>The extraction prompt asks for:</b> Legacy systems named as a constraint on digital (old ERP, core systems, migrations).</div></td>
+        <td>A restraining force. Each accepted quote becomes a force with a strength of 1–3.<div style="margin-top:4px"><span class="pill sbrand" style="margin:1px 2px 1px 0">R5 · Forces against change are winning</span></div></td></tr>
+      
+    </table></div>
+  </div>
+  
+
+  <!-- ======================================================================= 3 -->
+  <h2 id="outcome"><span class="num">3</span>From quotes to a verdict: the basis for the diagnosis</h2>
+  <p class="sub">Every step below is a script. The formulas are copied from the code (<span class="code">scripts/common.py</span>, <span class="code">scripts/score_*.py</span>,
+  <span class="code">scripts/diagnose.py</span>) and every number is read from <span class="code">config/rules.yaml</span> when this page is built.</p>
+
+  <div class="card">
+    <h3>3.1 The full flow</h3>
+    <div class="flowv">
+      <div class="st"><b>Find and approve documents</b><span class="who ai">AI</span><span class="who human">You · Checkpoint 1</span><div class="d">Official filings first. Each document gets a reliability tier from its type.</div></div><div class="dn">▼</div>
+      <div class="st"><b>Copy a quote into an evidence card</b><span class="who ai">AI</span><div class="d">One quote, one indicator, a proposed level (high / mid / low) and an evidence type (fact, company claim, outside view, inference).</div></div><div class="dn">▼</div>
+      <div class="st dec"><b>Is the quote really on that page?</b><span class="who script">Script</span><div class="d">Exact match, or fuzzy ≥ 95 that keeps every number, negation and long word. No → card rejected, never used.</div></div><div class="dn">▼</div>
+      <div class="st"><b>Accept, reject or re-level the card</b><span class="who human">You · Checkpoint 2</span><div class="d">Only accepted, verified cards go further.</div></div><div class="dn">▼</div>
+      <div class="st"><b>Indicator score + confidence</b><span class="who script">Script</span><div class="d">The shared score rule (3.2) and the confidence ladder (3.3).</div></div><div class="dn">▼</div>
+      <div class="st"><b>Six framework results</b><span class="who script">Script</span><div class="d">Strategy type, teamwork, structure, home for digital, progress of change, readiness (3.4).</div></div><div class="dn">▼</div>
+      <div class="st dec"><b>Eight rules check for problems</b><span class="who script">Script</span><div class="d">Each rule: fired, not fired, or not evaluable if an input has no evidence (3.5).</div></div><div class="dn">▼</div>
+      <div class="st"><b>Severity and overall verdict</b><span class="who script">Script</span><div class="d">Severity from sector and evidence strength; verdict from the count of fired problems (3.6).</div></div><div class="dn">▼</div>
+      <div class="st"><b>Options and the trace</b><span class="who script">Script</span><span class="who ai">AI explains</span><div class="d">Options chosen by fixed conditions; every finding traced back to a page.</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>3.2 How one indicator is scored (the shared score rule)</h3>
+    <p class="q">From <span class="code">common.score_indicator</span>. The same rule for all 26 indicators, except that the job-postings indicator Product and agile jobs being hired <span class="code">(IN-13)</span> is counted from the postings sample when one is approved.</p>
+    <div class="dtree">
+      <div class="dq"><div class="ask">Are there accepted, verified cards for this indicator that are not inferences?</div>
+        <div class="no"><b>No</b>Score = <b>not enough evidence</b> (INSUFFICIENT). Never 0. Inference cards never score on their own.</div><div class="yes"><b>Yes</b>Go on.</div></div>
+      <div class="dq"><div class="ask">Do all those cards give the same level?</div>
+        <div class="yes"><b>Yes</b>Score = that level (high 2, mid 1, low 0). No conflict.</div>
+        <div class="no"><b>No → conflict</b>Take only cards from the most reliable tier present. If they still disagree, take the <b>lower</b> level. Conflict = true; the "evidence points both ways" rule (R8) flags it.</div></div>
+      <div class="dq"><div class="ask">Confidence</div>
+        <div class="yes"><b>Computed on</b>only the cards that agree with the level used (ladder in 3.3).</div>
+        <div class="no"><b>If conflict</b>High → Medium, Medium → Low (never below Low).</div></div>
+    </div>
+    <h4>Job-postings sample for Product and agile jobs being hired <span class="code">(IN-13)</span></h4>
+    <div class="formula">share = postings whose TITLE matches a product/agile role ÷ all postings in approved packs
+if postings &lt; <b>15</b>      → not enough evidence ("sample too small")
+share ≥ <b>30%</b> → high (Common) · share ≥ <b>10%</b> → mid (Some) · else → low (Rare)
+confidence fixed at <b>Low</b></div>
+  </div>
+
+  <div class="card">
+    <h3>3.3 How sure are we? The confidence ladder</h3>
+    <p class="q">From <span class="code">common.confidence</span>. It never changes a score, only how far you can lean on it.</p>
+    <div class="ladder">
+      <div style="height:70px;background:#9e9e9e"><b>Not enough evidence</b>no accepted card, or inferences only</div>
+      <div style="height:100px;background:#d08a3a"><b>Low</b>anything weaker than Medium, e.g. one company claim</div>
+      <div style="height:130px;background:#c2510c"><b>Medium</b>at least one FACT, or 2+ company claims giving the same level</div>
+      <div style="height:160px;background:#2e7d32"><b>High</b>at least one FACT, and cards from 2+ different documents of 2+ different types</div>
+    </div>
+    <div class="two">
+      <div class="how"><b>A framework is as sure as its weakest input.</b> <span class="code">framework_conf</span> takes the lowest confidence among the indicators it used.</div>
+      <div class="how"><b>Document tiers</b> (from the document type): <b>Tier 1</b>: annual report, sustainability report (BRSR), corporate governance report, remuneration policy; <b>Tier 2</b>: earnings-call transcripts, investor presentation, leadership web page, press releases; <b>Tier 3</b>: analyst reports, industry reports, job postings, news from trusted publishers, teaching cases; <b>Tier 4</b>: employee reviews.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>3.4 The six framework formulas</h3>
+    <p class="q">"Score" below means the indicator score 0, 1 or 2. Missing scores stay missing: a framework never fills a gap with 0.</p>
+
+    <h4 id="f-ms">Strategy type (Miles and Snow) <span class="code">score_miles_snow.py</span></h4>
+    <div class="formula">Reactor test : if <b>IN-01 = 0 AND IN-04 = 0</b> → <b>Reactor</b> (strategy incoherence; design not analysed)
+posture sum  : <b>IN-01 + IN-02 + IN-03</b>   (0 to 6)
+bands        : 5–6 → <b>Prospector</b> · 3–4 → <b>Analyzer</b> · 0–2 → <b>Defender</b>
+any of IN-01, IN-02, IN-03 missing → not enough evidence</div>
+    <div class="q" style="font-size:12.5px">where IN-01 = Digital growth targets; IN-02 = New digital products; IN-03 = How leaders talk about digital; IN-04 = Named digital owner and budget</div>
+    
+    <svg class="nl" viewBox="0 0 660 86" width="100%" role="img" aria-label="Posture sum from 0 to 6 with bands">
+      
+      <rect x="480.0" y="22" width="150.0" height="26" rx="6" fill="#e3f3e5"/>
+      <text x="555.0" y="39" text-anchor="middle" fill="#333" font-weight="700">Prospector</text>
+      <rect x="280.0" y="22" width="200.0" height="26" rx="6" fill="#fdf0dc"/>
+      <text x="380.0" y="39" text-anchor="middle" fill="#333" font-weight="700">Analyzer</text>
+      <rect x="30" y="22" width="250.0" height="26" rx="6" fill="#efefef"/>
+      <text x="155.0" y="39" text-anchor="middle" fill="#333" font-weight="700">Defender</text>
+      <line x1="30" y1="48" x2="30" y2="55" stroke="#999"/><text x="30" y="68" text-anchor="middle" fill="#666">0</text><line x1="130" y1="48" x2="130" y2="55" stroke="#999"/><text x="130" y="68" text-anchor="middle" fill="#666">1</text><line x1="230" y1="48" x2="230" y2="55" stroke="#999"/><text x="230" y="68" text-anchor="middle" fill="#666">2</text><line x1="330" y1="48" x2="330" y2="55" stroke="#999"/><text x="330" y="68" text-anchor="middle" fill="#666">3</text><line x1="430" y1="48" x2="430" y2="55" stroke="#999"/><text x="430" y="68" text-anchor="middle" fill="#666">4</text><line x1="530" y1="48" x2="530" y2="55" stroke="#999"/><text x="530" y="68" text-anchor="middle" fill="#666">5</text><line x1="630" y1="48" x2="630" y2="55" stroke="#999"/><text x="630" y="68" text-anchor="middle" fill="#666">6</text>
+      <path d="M330 20 l-7 -12 h14 z" fill="#f26b1d"/><text x="330" y="84" text-anchor="middle" fill="#c2510c" font-weight="700">Trent Limited: 3</text>
+    </svg>
+
+    <h4 id="f-th">Teamwork (Thompson) <span class="code">score_thompson.py</span></h4>
+    <div class="formula">required = map(IN-05) : 2 → <b>3</b>, 1 → <b>2</b>, 0 → <b>1</b>
+actual   = <b>3</b> if any of IN-06, IN-07, IN-08 = 2
+           else (if any is missing → not enough evidence, lower bound shown)
+           else <b>2</b> if any = 1, else <b>1</b>
+levels   : 1 = pooled / rules · 2 = sequential / plans · 3 = reciprocal / mutual adjustment</div>
+    <div class="q" style="font-size:12.5px">where IN-05 = Teams involved in big digital projects; IN-06 = Cross-team squads; IN-07 = Digital council or coordinators; IN-08 = Shared goals across departments</div>
+
+    <h4 id="f-st">Structure (mechanistic vs organic) <span class="code">score_structure.py</span></h4>
+    <div class="formula">each dimension = rigid scale of its indicator score : 2 → <b>1</b>, 1 → <b>2</b>, 0 → <b>3</b>   (1 organic … 3 mechanistic)
+dimensions : centralisation = IN-10, formalisation = IN-11, hierarchy = IN-12, role_flexibility = IN-13, digital_proximity = IN-09
+need ≥ <b>3</b> scored dimensions, else not enough evidence
+average    = sum of scored dimensions ÷ their count   (rounded to 1 decimal, half up)
+class      : average ≤ <b>1.6</b> → organic · ≥ <b>2.4</b> → mechanistic · else mixed
+target     : Prospector → 1, Analyzer → 2, Defender → none ; the dimension furthest from the target is named</div>
+    <div class="q" style="font-size:12.5px">where IN-09 = Who the digital head reports to; IN-10 = How much decision power is delegated; IN-11 = How rule-bound the company is; IN-12 = Layers between digital teams and the CEO; IN-13 = Product and agile jobs being hired</div>
+    
+    <svg class="nl" viewBox="0 0 660 86" width="100%" role="img" aria-label="Structure average from 1 to 3 with bands">
+      
+      <rect x="30" y="22" width="180.00000000000003" height="26" rx="6" fill="#e3f3e5"/><text x="120.00000000000001" y="39" text-anchor="middle" font-weight="700" fill="#333">organic</text>
+      <rect x="210.00000000000003" y="22" width="239.99999999999997" height="26" fill="#fdf0dc"/><text x="330.0" y="39" text-anchor="middle" font-weight="700" fill="#333">mixed</text>
+      <rect x="450.0" y="22" width="180.0" height="26" rx="6" fill="#fde4e1"/><text x="540.0" y="39" text-anchor="middle" font-weight="700" fill="#333">mechanistic</text>
+      <line x1="30" y1="48" x2="30" y2="55" stroke="#999"/><text x="30" y="68" text-anchor="middle" fill="#666">1</text><line x1="210.00000000000003" y1="48" x2="210.00000000000003" y2="55" stroke="#999"/><text x="210.00000000000003" y="68" text-anchor="middle" fill="#666">1.6</text><line x1="330" y1="48" x2="330" y2="55" stroke="#999"/><text x="330" y="68" text-anchor="middle" fill="#666">2</text><line x1="450.0" y1="48" x2="450.0" y2="55" stroke="#999"/><text x="450.0" y="68" text-anchor="middle" fill="#666">2.4</text><line x1="630" y1="48" x2="630" y2="55" stroke="#999"/><text x="630" y="68" text-anchor="middle" fill="#666">3</text>
+      <text x="330" y="84" text-anchor="middle" fill="#888">Trent Limited: not enough evidence (fewer than 3 dimensions scored)</text>
+    </svg>
+    <div class="cap">An average of exactly 1.6 counts as organic and exactly 2.4 as mechanistic.</div>
+
+    <h4 id="f-amb">Home for digital (ambidexterity) <span class="code">score_ambidexterity.py</span></h4>
+    <div class="dtree">
+      <div class="dq"><div class="ask">Separate digital or innovation unit <span class="code">(IN-14)</span> = 2 AND Dedicated digital budget <span class="code">(IN-15)</span> ≥ 1 ?</div><div class="yes"><b>Yes</b><b style="font-size:14px;text-transform:none;opacity:1">Structural</b>separate unit with its own leader, and money</div><div class="no"><b>No</b>next question</div></div>
+      <div class="dq"><div class="ask">Separate digital or innovation unit <span class="code">(IN-14)</span> ≤ 1 AND Links between the digital unit and the main business <span class="code">(IN-16)</span> = 2 ?</div><div class="yes"><b>Yes</b><b style="font-size:14px;text-transform:none;opacity:1">Integrated</b>digital inside the core with formal links</div><div class="no"><b>No</b>next question</div></div>
+      <div class="dq"><div class="ask">Top managers&#39; pay tied to digital goals <span class="code">(IN-22)</span> ≥ 1 ?</div><div class="yes"><b>Yes</b><b style="font-size:14px;text-transform:none;opacity:1">Contextual</b>people balance both, steered by pay</div><div class="no"><b>No</b><b style="font-size:14px;text-transform:none;opacity:1">None</b>no home for digital</div></div>
+    </div>
+    <p class="q" style="margin-top:6px">Three-valued logic: if a missing score could change the answer at any step, the result is "not enough evidence". If both Separate digital or innovation unit <span class="code">(IN-14)</span> and Links between the digital unit and the main business <span class="code">(IN-16)</span> are missing, it is "not enough evidence" straight away.</p>
+
+    <h4 id="f-ko">Progress of the change (Kotter) <span class="code">score_kotter.py</span></h4>
+    <div class="stages">
+      <div class="sg"><span class="code">S1</span><b>Urgency</b>Urgency in the Chair&#39;s or CEO&#39;s letter <span class="code">IN-17</span></div><div class="sg"><span class="code">S2</span><b>Leadership group</b>A leadership group driving the change <span class="code">IN-18</span></div><div class="sg"><span class="code">S3</span><b>Vision</b>A digital vision with targets and dates <span class="code">IN-19</span></div><div class="sg"><span class="code">S4</span><b>Talking about it</b>Digital talked about on every earnings call <span class="code">IN-20</span></div><div class="sg none"><span class="code">S5</span><b>Empowering people</b>no indicator: always not enough evidence</div><div class="sg"><span class="code">S6</span><b>Early wins</b>Digital results reported <span class="code">IN-21</span></div><div class="sg none"><span class="code">S7</span><b>Keeping going</b>no indicator: always not enough evidence</div><div class="sg"><span class="code">S8</span><b>Making it stick</b>Top managers&#39; pay tied to digital goals <span class="code">IN-22</span></div>
+    </div>
+    <div class="phases"><div>Getting ready (unfreeze): S1, S2, S3, S4</div><div>Changing: S5, S6, S7</div><div>Sticking: S8</div></div>
+    <div class="formula">phase average = mean of its SCORED steps (missing steps left out; all missing → not enough evidence)
+current phase = the LATEST phase whose average ≥ <b>1.0</b>   (none → "no phase with average ≥ 1")
+also kept for rule R4: avg(S1, S2, S3) and avg(S6, S7, S8)</div>
+
+    <h4 id="f-lw">Forces for and against (Lewin) <span class="code">score_lewin.py</span></h4>
+    <div class="formula">each accepted, non-inference card on IN-23, IN-24, IN-25, IN-26 is one force:
+  strength = <b>3</b> if level high AND Tier 1 document AND the quote contains a number
+             <b>2</b> if level high or mid
+             <b>1</b> otherwise (a low-level card still counts as a weak force)
+drivers    = sum of strengths on IN-23
+restraints = sum of strengths on IN-24, IN-25, IN-26
+net        = drivers − restraints
+readiness  : net ≥ <b>+2</b> → High · net ≤ <b>-2</b> → Low · else Moderate
+largest restraint = highest strength, then most reliable tier, then lowest card number
+no accepted card on the driver side, or on every restraint → not enough evidence</div>
+    <div class="q" style="font-size:12.5px">where IN-23 = Forces pushing for change; IN-24 = Workforce resistance; IN-25 = Skills gap (staff leaving, little training); IN-26 = Old IT systems holding things back</div>
+    <div class="note">The force field uses each card's strength, not the indicator score. The indicator scores of IN-23, IN-24, IN-25, IN-26 only decide whether there is evidence on each side and how confident the result is.</div>
+    
+    <svg class="nl" viewBox="0 0 660 86" width="100%" role="img" aria-label="Lewin net from -8 to +8 with bands">
+      
+      <rect x="30" y="22" width="225.0" height="26" rx="6" fill="#fde4e1"/><text x="142.5" y="39" text-anchor="middle" font-weight="700" fill="#333">Low readiness</text>
+      <rect x="255.0" y="22" width="150.0" height="26" fill="#fdf0dc"/><text x="330" y="39" text-anchor="middle" font-weight="700" fill="#333">Moderate</text>
+      <rect x="405.0" y="22" width="225.0" height="26" rx="6" fill="#e3f3e5"/><text x="517.5" y="39" text-anchor="middle" font-weight="700" fill="#333">High readiness</text>
+      <line x1="30.0" y1="48" x2="30.0" y2="55" stroke="#999"/><text x="30.0" y="68" text-anchor="middle" fill="#666">-8</text><line x1="105.0" y1="48" x2="105.0" y2="55" stroke="#999"/><text x="105.0" y="68" text-anchor="middle" fill="#666">-6</text><line x1="180.0" y1="48" x2="180.0" y2="55" stroke="#999"/><text x="180.0" y="68" text-anchor="middle" fill="#666">-4</text><line x1="255.0" y1="48" x2="255.0" y2="55" stroke="#999"/><text x="255.0" y="68" text-anchor="middle" fill="#666">-2</text><line x1="330.0" y1="48" x2="330.0" y2="55" stroke="#999"/><text x="330.0" y="68" text-anchor="middle" fill="#666">0</text><line x1="405.0" y1="48" x2="405.0" y2="55" stroke="#999"/><text x="405.0" y="68" text-anchor="middle" fill="#666">+2</text><line x1="480.0" y1="48" x2="480.0" y2="55" stroke="#999"/><text x="480.0" y="68" text-anchor="middle" fill="#666">+4</text><line x1="555.0" y1="48" x2="555.0" y2="55" stroke="#999"/><text x="555.0" y="68" text-anchor="middle" fill="#666">+6</text><line x1="630.0" y1="48" x2="630.0" y2="55" stroke="#999"/><text x="630.0" y="68" text-anchor="middle" fill="#666">+8</text>
+      <path d="M255.0 20 l-7 -12 h14 z" fill="#f26b1d"/><text x="255.0" y="84" text-anchor="middle" fill="#c2510c" font-weight="700">Trent Limited: -2</text>
+    </svg>
+    <div class="cap">A net of exactly -2 counts as Low and exactly +2 as High.</div>
+  </div>
+
+  <div class="card">
+    <h3>3.5 The eight rules that look for problems</h3>
+    <p class="q">From <span class="code">diagnose.py</span>. A rule is <b>fired</b> when its condition is true, <b>not fired</b> when it is false, and <b>not evaluable</b> when any input
+    has no evidence. A Reactor strategy makes every rule not evaluable.</p>
+    <div class="tbl"><table>
+      <tr><th style="width:24%">Rule</th><th>Exact condition</th><th style="width:22%">Indicators behind it</th><th style="width:13%">Counts in verdict?</th></tr>
+      <tr><td><b>Structure too rigid for the strategy</b> <span class="code">R1</span><div class="q" style="font-size:12.5px;margin:2px 0 0">Verdict label: Structural misfit</div></td>
+        <td><span class="mono" style="display:block;margin:0">posture = Prospector AND centralisation = 3 AND formalisation = 3 (on the 1–3 rigid scale)</span><div class="q" style="font-size:12.5px;margin:4px 0 0">Fires when the strategy is Prospector (aggressive digital) but decisions are kept at the top and the company is heavily rule-bound.</div></td>
+        <td style="font-size:12.5px">Digital growth targets <span class="code">IN-01</span>; New digital products <span class="code">IN-02</span>; How leaders talk about digital <span class="code">IN-03</span>; Named digital owner and budget <span class="code">IN-04</span>; How much decision power is delegated <span class="code">IN-10</span>; How rule-bound the company is <span class="code">IN-11</span></td>
+        <td><span class="pill sbrand">yes</span></td></tr><tr><td><b>Not enough teamwork for the digital work</b> <span class="code">R2</span><div class="q" style="font-size:12.5px;margin:2px 0 0">Verdict label: Coordination misfit</div></td>
+        <td><span class="mono" style="display:block;margin:0">required coordination = 3 AND actual coordination ≤ 2</span><div class="q" style="font-size:12.5px;margin:4px 0 0">Fires when the digital projects need close teamwork across departments but the company only has looser ways of working together.</div></td>
+        <td style="font-size:12.5px">Teams involved in big digital projects <span class="code">IN-05</span>; Cross-team squads <span class="code">IN-06</span>; Digital council or coordinators <span class="code">IN-07</span>; Shared goals across departments <span class="code">IN-08</span></td>
+        <td><span class="pill sbrand">yes</span></td></tr><tr><td><b>No proper home for digital</b> <span class="code">R3</span><div class="q" style="font-size:12.5px;margin:2px 0 0">Verdict label: Ambidexterity gap</div></td>
+        <td><span class="mono" style="display:block;margin:0">posture = Analyzer AND home for digital ∈ {Contextual, None}</span><div class="q" style="font-size:12.5px;margin:4px 0 0">Fires when the strategy is Analyzer but digital has no separate unit and no formal links to the main business.</div></td>
+        <td style="font-size:12.5px">Digital growth targets <span class="code">IN-01</span>; New digital products <span class="code">IN-02</span>; How leaders talk about digital <span class="code">IN-03</span>; Named digital owner and budget <span class="code">IN-04</span>; Separate digital or innovation unit <span class="code">IN-14</span>; Dedicated digital budget <span class="code">IN-15</span>; Links between the digital unit and the main business <span class="code">IN-16</span>; Top managers&#39; pay tied to digital goals <span class="code">IN-22</span></td>
+        <td><span class="pill sbrand">yes</span></td></tr><tr><td><b>Change has stalled</b> <span class="code">R4</span><div class="q" style="font-size:12.5px;margin:2px 0 0">Verdict label: Execution stall</div></td>
+        <td><span class="mono" style="display:block;margin:0">average of steps S1–S3 ≥ 1.5 AND average of steps S6–S8 &lt; 0.5</span><div class="q" style="font-size:12.5px;margin:4px 0 0">Fires when the company did the early steps (urgency, leadership, vision) but shows almost nothing in the later steps (early wins, keeping going, making it stick).</div></td>
+        <td style="font-size:12.5px">Urgency in the Chair&#39;s or CEO&#39;s letter <span class="code">IN-17</span>; A leadership group driving the change <span class="code">IN-18</span>; A digital vision with targets and dates <span class="code">IN-19</span>; Digital results reported <span class="code">IN-21</span>; Top managers&#39; pay tied to digital goals <span class="code">IN-22</span></td>
+        <td><span class="pill sbrand">yes</span></td></tr><tr><td><b>Forces against change are winning</b> <span class="code">R5</span><div class="q" style="font-size:12.5px;margin:2px 0 0">Verdict label: Low readiness</div></td>
+        <td><span class="mono" style="display:block;margin:0">Lewin net (drivers − restraints) ≤ -2</span><div class="q" style="font-size:12.5px;margin:4px 0 0">Fires when the holding-back forces outweigh the pushing forces by 2 or more.</div></td>
+        <td style="font-size:12.5px">Forces pushing for change <span class="code">IN-23</span>; Workforce resistance <span class="code">IN-24</span>; Skills gap (staff leaving, little training) <span class="code">IN-25</span>; Old IT systems holding things back <span class="code">IN-26</span></td>
+        <td><span class="pill sbrand">yes</span></td></tr><tr><td><b>Spending on technology without changing how the company works</b> <span class="code">R6</span><div class="q" style="font-size:12.5px;margin:2px 0 0">Verdict label: Technology-only transformation</div></td>
+        <td><span class="mono" style="display:block;margin:0">posture ∈ {Prospector, Analyzer} AND (IN-15 = 2 OR IN-02 = 2) AND structure ∈ {mixed, mechanistic} AND IN-06 ≤ 1 AND IN-07 ≤ 1</span><div class="q" style="font-size:12.5px;margin:4px 0 0">Fires when the company spends on digital or launches digital products but its structure stays rigid and it has no cross-team squads or council.</div></td>
+        <td style="font-size:12.5px">Digital growth targets <span class="code">IN-01</span>; New digital products <span class="code">IN-02</span>; How leaders talk about digital <span class="code">IN-03</span>; Named digital owner and budget <span class="code">IN-04</span>; Cross-team squads <span class="code">IN-06</span>; Digital council or coordinators <span class="code">IN-07</span>; Who the digital head reports to <span class="code">IN-09</span>; How much decision power is delegated <span class="code">IN-10</span>; How rule-bound the company is <span class="code">IN-11</span>; Layers between digital teams and the CEO <span class="code">IN-12</span>; Product and agile jobs being hired <span class="code">IN-13</span>; Dedicated digital budget <span class="code">IN-15</span></td>
+        <td><span class="pill sbrand">yes</span></td></tr><tr><td><b>Saying more than doing</b> <span class="code">R7</span><div class="q" style="font-size:12.5px;margin:2px 0 0">Verdict label: Say-do gap</div></td>
+        <td><span class="mono" style="display:block;margin:0">posture sum ≥ 4 AND mean of the scored ones of (IN-06, IN-07, IN-08, IN-21, IN-22) &lt; 1.0</span><div class="q" style="font-size:12.5px;margin:4px 0 0">Fires when the stated digital ambition is high but there is little sign of action (squads, councils, shared goals, reported results, pay tied to digital).</div></td>
+        <td style="font-size:12.5px">Digital growth targets <span class="code">IN-01</span>; New digital products <span class="code">IN-02</span>; How leaders talk about digital <span class="code">IN-03</span>; Cross-team squads <span class="code">IN-06</span>; Digital council or coordinators <span class="code">IN-07</span>; Shared goals across departments <span class="code">IN-08</span>; Digital results reported <span class="code">IN-21</span>; Top managers&#39; pay tied to digital goals <span class="code">IN-22</span></td>
+        <td><span class="pill sbrand">yes</span></td></tr><tr><td><b>Evidence points both ways</b> <span class="code">R8</span><div class="q" style="font-size:12.5px;margin:2px 0 0">Verdict label: Tension, not resolved</div></td>
+        <td><span class="mono" style="display:block;margin:0">any indicator whose quotes disagree (conflict = true)</span><div class="q" style="font-size:12.5px;margin:4px 0 0">Fires when quotes on the same question disagree. It is not a misfit: it is flagged for the consultant to look at and is not counted in the overall verdict.</div></td>
+        <td style="font-size:12.5px">any indicator</td>
+        <td><span class="pill sna">no, to the consultant</span></td></tr>
+    </table></div>
+  </div>
+
+  <div class="card">
+    <h3>3.6 Severity and the overall verdict</h3>
+    <div class="two">
+      <div>
+        <h4 style="margin-top:0">Severity of each fired rule</h4>
+        <div class="formula">start   = <b>Medium</b>   (scale Low &lt; Medium &lt; High)
++ sector turbulence : high <b>+1</b>, medium +0, low +0
++ size 0/0/0 · ownership 0/0/0/0 (recorded, no effect by default)
+clamp to Low…High
+cap  : weakest input confidence Low → at most <b>Medium</b></div>
+        <p class="q">High-turbulence sectors: banking, fintech, financial services, telecom, it services, media, retail, ecommerce. Low: utilities, cement, metals, mining, oil gas, power. Any other sector is medium.</p>
+      </div>
+      <div>
+        <h4 style="margin-top:0">Overall verdict (checked top to bottom)</h4>
+        <div class="dtree">
+          <div class="dq" style="grid-template-columns:1.4fr 1fr"><div class="ask">Strategy type is Reactor?</div><div class="yes" style="background:var(--s0bg)"><b>Yes</b>Strategy incoherence</div></div>
+          <div class="dq" style="grid-template-columns:1.4fr 1fr"><div class="ask">No misfit rule (R1, R2, R3, R4, R5, R6, R7) fired?</div><div class="yes"><b>Yes</b>Fit</div></div>
+          <div class="dq" style="grid-template-columns:1.4fr 1fr"><div class="ask">2+ fired with High severity?</div><div class="yes" style="background:var(--s0bg)"><b>Yes</b>Misfit</div></div>
+          <div class="dq" style="grid-template-columns:1.4fr 1fr"><div class="ask">3+ fired, or exactly one High?</div><div class="yes" style="background:var(--s1bg)"><b>Yes</b>Partial misfit</div></div>
+          <div class="dq" style="grid-template-columns:1.4fr 1fr"><div class="ask">Otherwise (at most 2, all Low or Medium)</div><div class="yes" style="background:var(--s2bg)"><b>Then</b>Broad fit</div></div>
+        </div>
+        <p class="q" style="margin-top:8px">Rule R8 (evidence points both ways) and rules that are not evaluable never count. The report lists the not-evaluable rules next to the verdict.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================= 4 -->
+  <h2 id="options"><span class="num">4</span>The options, and why they follow from the diagnosis</h2>
+  <p class="sub">Options are not invented per company. Each problem (rule) has a fixed list of candidate design options in <span class="code">config/options_library.csv</span>,
+  and each option has a "fits when" condition in <span class="code">config/rules.yaml</span>. A script (<span class="code">select_options.py</span>) picks them.</p>
+  <div class="two">
+    <div class="card">
+      <h3>How options are picked</h3>
+      <div class="flowv">
+        <div class="st"><b>For each misfit rule that fired</b><div class="d">R8 and not-evaluable rules get no options.</div></div><div class="dn">▼</div>
+        <div class="st"><b>Take its candidate options</b><div class="d">the library rows whose "triggered by" list names the rule</div></div><div class="dn">▼</div>
+        <div class="st dec"><b>Test each "fits when" condition</b><div class="d">a small expression over posture, structure, ownership, sector and the number of misfits, checked by a safe parser (no free code)</div></div><div class="dn">▼</div>
+        <div class="st"><b>2 or more fit → keep the first 4</b><div class="d">Fewer than 2 fit → show every candidate, marking the others "fit not confirmed".</div></div><div class="dn">▼</div>
+        <div class="st"><b>Attach the evidence</b><div class="d">the accepted cards behind the rule's inputs (for low readiness, plus the largest restraint)</div></div><div class="dn">▼</div>
+        <div class="st"><b>AI writes 2–3 plain sentences</b><span class="who ai">AI</span><div class="d">Refused if it cites a card not behind the rule, or is not 1–4 sentences. Logged and marked AI-written.</div></div>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Which problem leads to which option</h3>
+      <div class="tbl"><table class="mx">
+        <tr><th>Option</th><th title="Structure too rigid for the strategy">R1</th><th title="Not enough teamwork for the digital work">R2</th><th title="No proper home for digital">R3</th><th title="Change has stalled">R4</th><th title="Forces against change are winning">R5</th><th title="Spending on technology without changing how the company works">R6</th><th title="Saying more than doing">R7</th></tr>
+        <tr><td style="font-size:13px"><b>Separate digital unit or subsidiary</b> <span class="code">OP-01</span></td>
+          <td><span class="dot" title="Structure too rigid for the strategy"></span></td><td></td><td><span class="dot" title="No proper home for digital"></span></td><td></td><td></td><td></td><td></td></tr><tr><td style="font-size:13px"><b>Digital embedded in business units</b> <span class="code">OP-02</span></td>
+          <td><span class="dot" title="Structure too rigid for the strategy"></span></td><td></td><td><span class="dot" title="No proper home for digital"></span></td><td></td><td></td><td></td><td></td></tr><tr><td style="font-size:13px"><b>Contextual ambidexterity through incentives</b> <span class="code">OP-03</span></td>
+          <td><span class="dot" title="Structure too rigid for the strategy"></span></td><td></td><td><span class="dot" title="No proper home for digital"></span></td><td></td><td></td><td></td><td></td></tr><tr><td style="font-size:13px"><b>Cross-functional squads</b> <span class="code">OP-04</span></td>
+          <td></td><td><span class="dot" title="Not enough teamwork for the digital work"></span></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td style="font-size:13px"><b>Full-time integrator role</b> <span class="code">OP-05</span></td>
+          <td></td><td><span class="dot" title="Not enough teamwork for the digital work"></span></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td style="font-size:13px"><b>Digital council</b> <span class="code">OP-06</span></td>
+          <td></td><td><span class="dot" title="Not enough teamwork for the digital work"></span></td><td></td><td></td><td></td><td><span class="dot" title="Spending on technology without changing how the company works"></span></td><td></td></tr><tr><td style="font-size:13px"><b>Close the missing Kotter stages</b> <span class="code">OP-07</span></td>
+          <td></td><td></td><td></td><td><span class="dot" title="Change has stalled"></span></td><td></td><td><span class="dot" title="Spending on technology without changing how the company works"></span></td><td><span class="dot" title="Saying more than doing"></span></td></tr><tr><td style="font-size:13px"><b>Reduce the largest restraining force</b> <span class="code">OP-08</span></td>
+          <td></td><td></td><td></td><td></td><td><span class="dot" title="Forces against change are winning"></span></td><td></td><td></td></tr>
+      </table></div>
+      <p class="q" style="font-size:12.5px;margin-top:8px">R1 = Structure too rigid for the strategy; R2 = Not enough teamwork for the digital work; R3 = No proper home for digital; R4 = Change has stalled; R5 = Forces against change are winning; R6 = Spending on technology without changing how the company works; R7 = Saying more than doing.</p>
+    </div>
+  </div>
+  
+  <div class="card opt" id="OP-01">
+    <h3>Separate digital unit or subsidiary <span class="code">OP-01</span><span class="pill sbrand">R1 · Structure too rigid for the strategy</span><span class="pill sbrand">R3 · No proper home for digital</span></h3>
+    <div class="q"><b>Fits when:</b> Prospector ambition in a mechanistic core · <span class="code">posture == &#39;Prospector&#39; and structure == &#39;mechanistic&#39;</span><br><b>In plain words:</b> An aggressive digital strategy sits on top of a rigid core that would smother new work.</div>
+    <div class="pc">
+      <div class="p"><h4>Pros</h4><b>Speed, protected exploration</b> <span class="code">(library)</span><ul><li>Speed: the unit can hire, pay and decide on its own terms</li><li>Protects new ideas from the core&#39;s targets and approval chains</li><li>Clear owner and budget, so results are easy to track</li></ul></div>
+      <div class="c"><h4>Cons</h4><b>Hard to reintegrate; PSU may need government approval</b> <span class="code">(library)</span><ul><li>Hard to bring the unit&#39;s ways of working back into the core later</li><li>Can create &#39;two classes&#39; of employees and friction with the core</li><li>Duplicates some cost; a public-sector firm may need government approval</li></ul></div>
+    </div>
+    <div class="q" style="margin-top:8px"><b>Assumes:</b> The core design is too mechanistic to host exploration; leadership can fund and staff a separate unit</div>
+  </div>
+  
+  <div class="card opt" id="OP-02">
+    <h3>Digital embedded in business units <span class="code">OP-02</span><span class="pill sbrand">R1 · Structure too rigid for the strategy</span><span class="pill sbrand">R3 · No proper home for digital</span></h3>
+    <div class="q"><b>Fits when:</b> Analyzer with decent horizontal links · <span class="code">posture == &#39;Analyzer&#39; and structure in [&#39;organic&#39;, &#39;mixed&#39;]</span><br><b>In plain words:</b> An Analyzer whose structure is already organic or mixed, so units can absorb digital work.</div>
+    <div class="pc">
+      <div class="p"><h4>Pros</h4><b>Ownership and scale</b> <span class="code">(library)</span><ul><li>Business units own digital targets, so digital reaches scale fast</li><li>Uses existing customers, stores and supply chains</li><li>No new boundary to manage</li></ul></div>
+      <div class="c"><h4>Cons</h4><b>Core can starve digital</b> <span class="code">(library)</span><ul><li>The core can starve digital of money and people when quarterly numbers are tight</li><li>Units may build different tools and duplicate work</li><li>Needs units that already cooperate across functions</li></ul></div>
+    </div>
+    <div class="q" style="margin-top:8px"><b>Assumes:</b> Business units already cooperate across functions; unit heads will own digital targets</div>
+  </div>
+  
+  <div class="card opt" id="OP-03">
+    <h3>Contextual ambidexterity through incentives <span class="code">OP-03</span><span class="pill sbrand">R1 · Structure too rigid for the strategy</span><span class="pill sbrand">R3 · No proper home for digital</span></h3>
+    <div class="q"><b>Fits when:</b> Leaders can reset incentives · <span class="code">ownership != &#39;psu&#39;</span><br><b>In plain words:</b> Leaders can reset incentives and the ownership type does not block it (the rule excludes public-sector firms).</div>
+    <div class="pc">
+      <div class="p"><h4>Pros</h4><b>Little disruption</b> <span class="code">(library)</span><ul><li>Little disruption: no new unit or reporting line</li><li>Uses pay and KPIs, which leaders already control</li><li>Every manager learns to balance old and new</li></ul></div>
+      <div class="c"><h4>Cons</h4><b>Slow</b> <span class="code">(library)</span><ul><li>Slow to show results</li><li>Depends on managers handling two goals at once</li><li>Weak if the pay system is rigid or controlled from outside the company</li></ul></div>
+    </div>
+    <div class="q" style="margin-top:8px"><b>Assumes:</b> Leaders control pay and KPIs; ownership does not block incentive redesign</div>
+  </div>
+  
+  <div class="card opt" id="OP-04">
+    <h3>Cross-functional squads <span class="code">OP-04</span><span class="pill sbrand">R2 · Not enough teamwork for the digital work</span></h3>
+    <div class="q"><b>Fits when:</b> Reciprocal initiative, low coordination · <span class="code">True</span><br><b>In plain words:</b> The flagship initiative needs four or more functions working both ways, but coordination is loose.</div>
+    <div class="pc">
+      <div class="p"><h4>Pros</h4><b>Faster joint decisions</b> <span class="code">(library)</span><ul><li>Joint decisions happen inside the team, so hand-offs shrink</li><li>Matches the two-way work that reciprocal initiatives need</li><li>Builds cross-functional skills</li></ul></div>
+      <div class="c"><h4>Cons</h4><b>Dual reporting confusion</b> <span class="code">(library)</span><ul><li>Dual reporting (to the squad and to the function) can confuse people</li><li>Needs staff released from their home functions</li><li>Can stay a pilot if not scaled</li></ul></div>
+    </div>
+    <div class="q" style="margin-top:8px"><b>Assumes:</b> The flagship initiative needs two-way work between four or more functions</div>
+  </div>
+  
+  <div class="card opt" id="OP-05">
+    <h3>Full-time integrator role <span class="code">OP-05</span><span class="pill sbrand">R2 · Not enough teamwork for the digital work</span></h3>
+    <div class="q"><b>Fits when:</b> Coordination misfit only · <span class="code">misfit_count == 1</span><br><b>In plain words:</b> Coordination is the only misfit found.</div>
+    <div class="pc">
+      <div class="p"><h4>Pros</h4><b>Cheap and quick</b> <span class="code">(library)</span><ul><li>Cheap and quick to set up</li><li>One named person joins up the functions</li><li>Easy to reverse if it does not work</li></ul></div>
+      <div class="c"><h4>Cons</h4><b>Another approval layer</b> <span class="code">(library)</span><ul><li>Adds another approval step</li><li>Only works if the person has real authority across functions</li><li>Fixes one gap, not a broad set of problems</li></ul></div>
+    </div>
+    <div class="q" style="margin-top:8px"><b>Assumes:</b> The coordination gap is the main misfit; one person can be given cross-functional authority</div>
+  </div>
+  
+  <div class="card opt" id="OP-06">
+    <h3>Digital council <span class="code">OP-06</span><span class="pill sbrand">R2 · Not enough teamwork for the digital work</span><span class="pill sbrand">R6 · Spending on technology without changing how the company works</span></h3>
+    <div class="q"><b>Fits when:</b> Coordination or tech-only transformation · <span class="code">True</span><br><b>In plain words:</b> There is a coordination gap, or the company spends on technology without changing how it works.</div>
+    <div class="pc">
+      <div class="p"><h4>Pros</h4><b>Visible cross-functional forum</b> <span class="code">(library)</span><ul><li>A visible forum where senior leaders settle cross-functional issues</li><li>Signals that digital is a top-team topic</li><li>Low cost</li></ul></div>
+      <div class="c"><h4>Cons</h4><b>Talk without authority</b> <span class="code">(library)</span><ul><li>Can become talk without decisions</li><li>Depends on senior attendance</li><li>Needs real decision rights to change anything</li></ul></div>
+    </div>
+    <div class="q" style="margin-top:8px"><b>Assumes:</b> Senior leaders will attend and the council gets decision rights</div>
+  </div>
+  
+  <div class="card opt" id="OP-07">
+    <h3>Close the missing Kotter stages <span class="code">OP-07</span><span class="pill sbrand">R4 · Change has stalled</span><span class="pill sbrand">R6 · Spending on technology without changing how the company works</span><span class="pill sbrand">R7 · Saying more than doing</span></h3>
+    <div class="q"><b>Fits when:</b> Execution stall / say-do gap · <span class="code">True</span><br><b>In plain words:</b> The change has stalled, the company says more than it does, or it spends on technology without changing how it works.</div>
+    <div class="pc">
+      <div class="p"><h4>Pros</h4><b>Builds on work under way</b> <span class="code">(library)</span><ul><li>Builds on steps already under way</li><li>Targets exactly the missing stages (early wins, consolidation, pay)</li><li>Turns stated ambition into visible proof</li></ul></div>
+      <div class="c"><h4>Cons</h4><b>Needs sustained sponsorship</b> <span class="code">(library)</span><ul><li>Needs a sponsor who stays for years</li><li>Slow to show in public documents</li><li>Does not fix structure or coordination gaps by itself</li></ul></div>
+    </div>
+    <div class="q" style="margin-top:8px"><b>Assumes:</b> Early Kotter stages are in place; the sponsor stays for the later stages</div>
+  </div>
+  
+  <div class="card opt" id="OP-08">
+    <h3>Reduce the largest restraining force <span class="code">OP-08</span><span class="pill sbrand">R5 · Forces against change are winning</span></h3>
+    <div class="q"><b>Fits when:</b> Low readiness · <span class="code">True</span><br><b>In plain words:</b> Forces against change outweigh forces for it by 2 or more.</div>
+    <div class="pc">
+      <div class="p"><h4>Pros</h4><b>Removes resistance at source</b> <span class="code">(library)</span><ul><li>Removes resistance at its source instead of pushing harder</li><li>Focuses effort on the single largest restraint, chosen by a script</li><li>Often cheaper than adding new drivers</li></ul></div>
+      <div class="c"><h4>Cons</h4><b>May need negotiation</b> <span class="code">(library)</span><ul><li>May need negotiation with unions or staff</li><li>Some restraints (market-wide attrition) are only partly in management&#39;s control</li><li>One restraint removed may reveal the next</li></ul></div>
+    </div>
+    <div class="q" style="margin-top:8px"><b>Assumes:</b> The largest restraint can be acted on by management (e.g. training for attrition)</div>
+  </div>
+  
+
+  <!-- ======================================================================= 5 -->
+  <h2 id="example"><span class="num">5</span>Worked example: Trent Limited</h2>
+  
+  <p class="sub">A real, finished report, shown step by step with the data it stored. Sector: retail (high turbulence) · size: large · ownership: private.
+  Full report: <a href="runs/RUN-trent-20261204-1/dashboard.html">open the Trent Limited dashboard</a>.</p>
+  
+  <div class="note">
+    <b class="ok">Reproduced.</b> When this page was built, every formula was re-run on the report's accepted quotes: all 26 indicator scores, 6 framework results, 8 rules,
+    the verdict and the options came out exactly as stored (42 checks, 0 differences).
+    
+  </div>
+
+  <div class="card">
+    <h3>Step 1 · The documents</h3>
+    <div class="tbl"><table>
+      <tr><th>Document</th><th>Type</th><th>Tier</th><th>Status</th></tr>
+      <tr><td>Trent Integrated Annual Report FY2025-26 <span class="code">SRC-001</span></td><td>annual report</td><td>1</td>
+        <td><span class="pill s2">used</span></td></tr><tr><td>Trent Investor Presentation Q2 FY27 <span class="code">SRC-002</span></td><td>investor presentation</td><td>2</td>
+        <td><span class="pill s2">used</span></td></tr><tr><td>Not found: corporate governance report <span class="code">SRC-003</span></td><td>corporate governance report</td><td>1</td>
+        <td><span class="pill sna">missing</span></td></tr><tr><td>Not found: sustainability report (BRSR) <span class="code">SRC-004</span></td><td>sustainability report (BRSR)</td><td>1</td>
+        <td><span class="pill sna">missing</span></td></tr><tr><td>Not found: earnings-call transcripts <span class="code">SRC-005</span></td><td>earnings-call transcripts</td><td>2</td>
+        <td><span class="pill sna">missing</span></td></tr>
+    </table></div>
+    
+    <p class="q" style="margin-top:6px">3 required document(s) could not be used. Every indicator that depends on them is "not enough evidence", which is why some rules below are not evaluable.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 2 · The evidence cards (26 accepted and verified)</h3>
+    <div class="tbl"><table>
+      <tr><th style="width:8%">Card</th><th style="width:18%">Question</th><th style="width:15%">Where</th><th>Quote</th><th style="width:9%">Level</th><th style="width:10%">Type</th></tr>
+      <tr><td class="code">EV-001</td><td><b>Digital growth targets</b> <span class="code">IN-01</span></td><td>annual report <span class="code">SRC-001</span>, p. 117<div class="code">Tier 1</div></td>
+        <td class="quote">"We look forward to growing this channel significantly in the years ahead to allow Westside access to a very large and diverse audience."</td><td><span class="pill s1">mid</span></td><td style="font-size:12.5px">company claim</td></tr><tr><td class="code">EV-002</td><td><b>New digital products</b> <span class="code">IN-02</span></td><td>annual report <span class="code">SRC-001</span>, p. 77<div class="code">Tier 1</div></td>
+        <td class="quote">"A centralised insights platform was developed to bring enterprise-wide data into actionable intelligence for more agile decision-making."</td><td><span class="pill s1">mid</span></td><td style="font-size:12.5px">company claim</td></tr><tr><td class="code">EV-003</td><td><b>New digital products</b> <span class="code">IN-02</span></td><td>annual report <span class="code">SRC-001</span>, p. 117<div class="code">Tier 1</div></td>
+        <td class="quote">"We have also expanded Westside.com in select international locations."</td><td><span class="pill s1">mid</span></td><td style="font-size:12.5px">company claim</td></tr><tr><td class="code">EV-004</td><td><b>How leaders talk about digital</b> <span class="code">IN-03</span></td><td>annual report <span class="code">SRC-001</span>, p. 8<div class="code">Tier 1</div></td>
+        <td class="quote">"We continued to strengthen our digital ecosystem by investing in the adoption of artificial intelligence (AI), data analytics, and automation to enhance product design, merchandise planning, improve supply chain efficiency, and elevate in-store and omni-channel customer experiences."</td><td><span class="pill s1">mid</span></td><td style="font-size:12.5px">company claim</td></tr><tr><td class="code">EV-005</td><td><b>How leaders talk about digital</b> <span class="code">IN-03</span></td><td>annual report <span class="code">SRC-001</span>, p. 77<div class="code">Tier 1</div></td>
+        <td class="quote">"Its AI journey remains focused on measurable business outcomes across revenue growth, operational efficiency, customer experience and workforce productivity."</td><td><span class="pill s1">mid</span></td><td style="font-size:12.5px">company claim</td></tr><tr><td class="code">EV-006</td><td><b>Named digital owner and budget</b> <span class="code">IN-04</span></td><td>annual report <span class="code">SRC-001</span>, p. 68<div class="code">Tier 1</div></td>
+        <td class="quote">"An Information Security Management System (ISMS), led by the Chief Technology Officer, supports proactive risk management, regulatory compliance, and periodic reviews."</td><td><span class="pill s1">mid</span></td><td style="font-size:12.5px">company claim</td></tr><tr><td class="code">EV-007</td><td><b>Teams involved in big digital projects</b> <span class="code">IN-05</span></td><td>annual report <span class="code">SRC-001</span>, p. 77<div class="code">Tier 1</div></td>
+        <td class="quote">"Insights from trendspotting, demand sensing, buying, merchandising, supply chain, and customer engagement feed into one another, helping the business make faster, sharper, and more informed decisions."</td><td><span class="pill s2">high</span></td><td style="font-size:12.5px">company claim</td></tr><tr><td class="code">EV-008</td><td><b>Cross-team squads</b> <span class="code">IN-06</span></td><td>annual report <span class="code">SRC-001</span>, p. 77<div class="code">Tier 1</div></td>
+        <td class="quote">"It is now being embedded deeper into the business, with data science teams working alongside designers, buyers, merchandisers and supply chain teams."</td><td><span class="pill s1">mid</span></td><td style="font-size:12.5px">company claim</td></tr><tr><td class="code">EV-009</td><td><b>Digital council or coordinators</b> <span class="code">IN-07</span></td><td>annual report <span class="code">SRC-001</span>, p. 91<div class="code">Tier 1</div></td>
+        <td class="quote">"The Digital, Data and Analytics Centre of Excellence is focused on translating complex data into actionable business insights, strengthening the quality and speed of decision-making."</td><td><span class="pill s1">mid</span></td><td style="font-size:12.5px">company claim</td></tr><tr><td class="code">EV-010</td><td><b>How rule-bound the company is</b> <span class="code">IN-11</span></td><td>annual report <span class="code">SRC-001</span>, p. 68<div class="code">Tier 1</div></td>
+        <td class="quote">"The framework is supported by documented policies, procedures, and process guidelines across key functions."</td><td><span class="pill s0">low</span></td><td style="font-size:12.5px">company claim</td></tr><tr><td class="code">EV-011</td><td><b>How rule-bound the company is</b> <span class="code">IN-11</span></td><td>annual report <span class="code">SRC-001</span>, p. 77<div class="code">Tier 1</div></td>
+        <td class="quote">"Our focus is on building an operating model that remains agile, disciplined, and adaptable across cycles."</td><td><span class="pill s1">mid</span></td><td style="font-size:12.5px">company claim</td></tr><tr><td class="code">EV-012</td><td><b>Separate digital or innovation unit</b> <span class="code">IN-14</span></td><td>annual report <span class="code">SRC-001</span>, p. 77<div class="code">Tier 1</div></td>
+        <td class="quote">"This capability was initially built through a central Centre of Excellence to create foundational tools, standards and reusable models."</td><td><span class="pill s1">mid</span></td><td style="font-size:12.5px">company claim</td></tr><tr><td class="code">EV-013</td><td><b>Dedicated digital budget</b> <span class="code">IN-15</span></td><td>annual report <span class="code">SRC-001</span>, p. 77<div class="code">Tier 1</div></td>
+        <td class="quote">"Given the scale and the rapidly evolving consumer context, we are committing substantial investments in technology, automation, and the supply chain."</td><td><span class="pill s1">mid</span></td><td style="font-size:12.5px">company claim</td></tr><tr><td class="code">EV-014</td><td><b>Links between the digital unit and the main business</b> <span class="code">IN-16</span></td><td>annual report <span class="code">SRC-001</span>, p. 77<div class="code">Tier 1</div></td>
+        <td class="quote">"The Company’s approach is business-led and designed around reinforcing intelligence loops, not isolated point solutions."</td><td><span class="pill s1">mid</span></td><td style="font-size:12.5px">company claim</td></tr><tr><td class="code">EV-015</td><td><b>Urgency in the Chair&#39;s or CEO&#39;s letter</b> <span class="code">IN-17</span></td><td>annual report <span class="code">SRC-001</span>, p. 8<div class="code">Tier 1</div></td>
+        <td class="quote">"Technology and digital initiatives remained key enablers for Trent during the year."</td><td><span class="pill s1">mid</span></td><td style="font-size:12.5px">company claim</td></tr><tr><td class="code">EV-016</td><td><b>A leadership group driving the change</b> <span class="code">IN-18</span></td><td>annual report <span class="code">SRC-001</span>, p. 66<div class="code">Tier 1</div></td>
+        <td class="quote">"Board Committees form an integral part of this framework. They are delegated specific responsibilities by the Board. These Committees provide focused oversight and guidance across key areas such as audit, risk management, nomination and remuneration, stakeholder relations, governance, CSR, and sustainability,"</td><td><span class="pill s0">low</span></td><td style="font-size:12.5px">inference</td></tr><tr><td class="code">EV-017</td><td><b>Digital results reported</b> <span class="code">IN-21</span></td><td>investor presentation <span class="code">SRC-002</span>, p. 10<div class="code">Tier 2</div></td>
+        <td class="quote">"In H1FY27, online revenues grew by 20% and contributed to over 6% of Westside revenues."</td><td><span class="pill s2">high</span></td><td style="font-size:12.5px">company claim</td></tr><tr><td class="code">EV-018</td><td><b>Digital results reported</b> <span class="code">IN-21</span></td><td>annual report <span class="code">SRC-001</span>, p. 117<div class="code">Tier 1</div></td>
+        <td class="quote">"Our customers continue to increasingly leverage the convenience of digital access, with the online channel contributing to around 6% of Westside revenues in FY26."</td><td><span class="pill s1">mid</span></td><td style="font-size:12.5px">company claim</td></tr><tr><td class="code">EV-019</td><td><b>Top managers&#39; pay tied to digital goals</b> <span class="code">IN-22</span></td><td>annual report <span class="code">SRC-001</span>, p. 179<div class="code">Tier 1</div></td>
+        <td class="quote">"In accordance with the Trent Long Term Incentive Scheme 2024, the Company provides for lump sum payments to eligible employees, conditional upon achievement of certain ﬁnancial performance parameters within the prescribed time frames."</td><td><span class="pill s0">low</span></td><td style="font-size:12.5px">inference</td></tr><tr><td class="code">EV-020</td><td><b>Forces pushing for change</b> <span class="code">IN-23</span></td><td>annual report <span class="code">SRC-001</span>, p. 114<div class="code">Tier 1</div></td>
+        <td class="quote">"India’s fashion and lifestyle sector is undergoing a transformative phase, propelled by digitalisation, evolving consumer preferences, and increased global access and exposure."</td><td><span class="pill s2">high</span></td><td style="font-size:12.5px">company claim</td></tr><tr><td class="code">EV-021</td><td><b>Forces pushing for change</b> <span class="code">IN-23</span></td><td>annual report <span class="code">SRC-001</span>, p. 74<div class="code">Tier 1</div></td>
+        <td class="quote">"As customers increasingly view e-commerce as a preferred and convenient channel, brands must deliver a seamless and frictionless purchasing journey through thoughtful digital integration."</td><td><span class="pill s1">mid</span></td><td style="font-size:12.5px">company claim</td></tr><tr><td class="code">EV-022</td><td><b>Forces pushing for change</b> <span class="code">IN-23</span></td><td>annual report <span class="code">SRC-001</span>, p. 74<div class="code">Tier 1</div></td>
+        <td class="quote">"At the same time, the ability to rapidly adopt and deploy evolving generative AI and machine learning solutions is becoming a critical determinant of strategic agility and operational effectiveness."</td><td><span class="pill s1">mid</span></td><td style="font-size:12.5px">company claim</td></tr><tr><td class="code">EV-023</td><td><b>Skills gap (staff leaving, little training)</b> <span class="code">IN-25</span></td><td>annual report <span class="code">SRC-001</span>, p. 142<div class="code">Tier 1</div></td>
+        <td class="quote">"Turnover rate for permanent employees and workers (in percentage) FY 2025-26 FY 2024-25 FY 2023-24 Male Female Total Male Female Total Male Female Total Permanent Employees 64.46 50.23 59.28"</td><td><span class="pill s2">high</span></td><td style="font-size:12.5px">fact</td></tr><tr><td class="code">EV-024</td><td><b>Skills gap (staff leaving, little training)</b> <span class="code">IN-25</span></td><td>annual report <span class="code">SRC-001</span>, p. 75<div class="code">Tier 1</div></td>
+        <td class="quote">"Rising attrition and escalating talent costs are making talent strategy a key business priority."</td><td><span class="pill s2">high</span></td><td style="font-size:12.5px">company claim</td></tr><tr><td class="code">EV-025</td><td><b>Skills gap (staff leaving, little training)</b> <span class="code">IN-25</span></td><td>annual report <span class="code">SRC-001</span>, p. 95<div class="code">Tier 1</div></td>
+        <td class="quote">"30,000+ Employees Trained 3,97,000+ Training Hours"</td><td><span class="pill s0">low</span></td><td style="font-size:12.5px">company claim</td></tr><tr><td class="code">EV-026</td><td><b>Old IT systems holding things back</b> <span class="code">IN-26</span></td><td>annual report <span class="code">SRC-001</span>, p. 111<div class="code">Tier 1</div></td>
+        <td class="quote">"As part of infrastructure modernization, the Company rolled out Software-Deﬁned Wide Area Network (SD-WAN) across all stores and DCs. SD-WAN has enabled more reliable, secure, and high-bandwidth connectivity while reducing reliance on traditional MPLS links."</td><td><span class="pill s1">mid</span></td><td style="font-size:12.5px">company claim</td></tr>
+    </table></div>
+  </div>
+
+  <div class="card">
+    <h3>Step 3 · The 26 indicator scores</h3>
+    <p class="q">Each row is the shared score rule (3.2) applied to the cards above. "Working" is the script's own text.</p>
+    <div class="tbl"><table>
+      <tr><th style="width:26%">Indicator</th><th style="width:13%">Score</th><th style="width:11%">Confidence</th><th>Working</th></tr>
+      <tr><td><b>Digital growth targets</b> <span class="code">IN-01</span></td><td><span class="pill s1">1 mid</span></td>
+        <td>Low</td><td style="font-size:13px">1 card(s) agree on &#39;mid&#39;</td></tr><tr><td><b>New digital products</b> <span class="code">IN-02</span></td><td><span class="pill s1">1 mid</span></td>
+        <td>Medium</td><td style="font-size:13px">2 card(s) agree on &#39;mid&#39;</td></tr><tr><td><b>How leaders talk about digital</b> <span class="code">IN-03</span></td><td><span class="pill s1">1 mid</span></td>
+        <td>Medium</td><td style="font-size:13px">2 card(s) agree on &#39;mid&#39;</td></tr><tr><td><b>Named digital owner and budget</b> <span class="code">IN-04</span></td><td><span class="pill s1">1 mid</span></td>
+        <td>Low</td><td style="font-size:13px">1 card(s) agree on &#39;mid&#39;</td></tr><tr><td><b>Teams involved in big digital projects</b> <span class="code">IN-05</span></td><td><span class="pill s2">2 high</span></td>
+        <td>Low</td><td style="font-size:13px">1 card(s) agree on &#39;high&#39;</td></tr><tr><td><b>Cross-team squads</b> <span class="code">IN-06</span></td><td><span class="pill s1">1 mid</span></td>
+        <td>Low</td><td style="font-size:13px">1 card(s) agree on &#39;mid&#39;</td></tr><tr><td><b>Digital council or coordinators</b> <span class="code">IN-07</span></td><td><span class="pill s1">1 mid</span></td>
+        <td>Low</td><td style="font-size:13px">1 card(s) agree on &#39;mid&#39;</td></tr><tr><td><b>Shared goals across departments</b> <span class="code">IN-08</span></td><td><span class="pill sna">not enough evidence</span></td>
+        <td>Insufficient</td><td style="font-size:13px">no accepted, verified evidence</td></tr><tr><td><b>Who the digital head reports to</b> <span class="code">IN-09</span></td><td><span class="pill sna">not enough evidence</span></td>
+        <td>Insufficient</td><td style="font-size:13px">no accepted, verified evidence</td></tr><tr><td><b>How much decision power is delegated</b> <span class="code">IN-10</span></td><td><span class="pill sna">not enough evidence</span></td>
+        <td>Insufficient</td><td style="font-size:13px">no accepted, verified evidence</td></tr><tr><td><b>How rule-bound the company is</b> <span class="code">IN-11</span></td><td><span class="pill s0">0 low</span></td>
+        <td>Low<div><span class="pill s1">conflict</span></div></td><td style="font-size:13px">conflict: EV-010=low (T1), EV-011=mid (T1) → Tier 1 anchor &#39;low&#39; used (Tier-1 cards also disagree; lower anchor used)</td></tr><tr><td><b>Layers between digital teams and the CEO</b> <span class="code">IN-12</span></td><td><span class="pill sna">not enough evidence</span></td>
+        <td>Insufficient</td><td style="font-size:13px">no accepted, verified evidence</td></tr><tr><td><b>Product and agile jobs being hired</b> <span class="code">IN-13</span></td><td><span class="pill sna">not enough evidence</span></td>
+        <td>Insufficient</td><td style="font-size:13px">no accepted, verified evidence</td></tr><tr><td><b>Separate digital or innovation unit</b> <span class="code">IN-14</span></td><td><span class="pill s1">1 mid</span></td>
+        <td>Low</td><td style="font-size:13px">1 card(s) agree on &#39;mid&#39;</td></tr><tr><td><b>Dedicated digital budget</b> <span class="code">IN-15</span></td><td><span class="pill s1">1 mid</span></td>
+        <td>Low</td><td style="font-size:13px">1 card(s) agree on &#39;mid&#39;</td></tr><tr><td><b>Links between the digital unit and the main business</b> <span class="code">IN-16</span></td><td><span class="pill s1">1 mid</span></td>
+        <td>Low</td><td style="font-size:13px">1 card(s) agree on &#39;mid&#39;</td></tr><tr><td><b>Urgency in the Chair&#39;s or CEO&#39;s letter</b> <span class="code">IN-17</span></td><td><span class="pill s1">1 mid</span></td>
+        <td>Low</td><td style="font-size:13px">1 card(s) agree on &#39;mid&#39;</td></tr><tr><td><b>A leadership group driving the change</b> <span class="code">IN-18</span></td><td><span class="pill sna">not enough evidence</span></td>
+        <td>Insufficient</td><td style="font-size:13px">INFERENCE card(s) only — never scored alone</td></tr><tr><td><b>A digital vision with targets and dates</b> <span class="code">IN-19</span></td><td><span class="pill sna">not enough evidence</span></td>
+        <td>Insufficient</td><td style="font-size:13px">no accepted, verified evidence</td></tr><tr><td><b>Digital talked about on every earnings call</b> <span class="code">IN-20</span></td><td><span class="pill sna">not enough evidence</span></td>
+        <td>Insufficient</td><td style="font-size:13px">no accepted, verified evidence</td></tr><tr><td><b>Digital results reported</b> <span class="code">IN-21</span></td><td><span class="pill s1">1 mid</span></td>
+        <td>Low<div><span class="pill s1">conflict</span></div></td><td style="font-size:13px">conflict: EV-017=high (T2), EV-018=mid (T1) → Tier 1 anchor &#39;mid&#39; used</td></tr><tr><td><b>Top managers&#39; pay tied to digital goals</b> <span class="code">IN-22</span></td><td><span class="pill sna">not enough evidence</span></td>
+        <td>Insufficient</td><td style="font-size:13px">INFERENCE card(s) only — never scored alone</td></tr><tr><td><b>Forces pushing for change</b> <span class="code">IN-23</span></td><td><span class="pill s1">1 mid</span></td>
+        <td>Low<div><span class="pill s1">conflict</span></div></td><td style="font-size:13px">conflict: EV-020=high (T1), EV-021=mid (T1), EV-022=mid (T1) → Tier 1 anchor &#39;mid&#39; used (Tier-1 cards also disagree; lower anchor used); confidence lowered one step for the conflict → Low</td></tr><tr><td><b>Workforce resistance</b> <span class="code">IN-24</span></td><td><span class="pill sna">not enough evidence</span></td>
+        <td>Insufficient</td><td style="font-size:13px">no accepted, verified evidence</td></tr><tr><td><b>Skills gap (staff leaving, little training)</b> <span class="code">IN-25</span></td><td><span class="pill s0">0 low</span></td>
+        <td>Low<div><span class="pill s1">conflict</span></div></td><td style="font-size:13px">conflict: EV-023=high (T1), EV-024=high (T1), EV-025=low (T1) → Tier 1 anchor &#39;low&#39; used (Tier-1 cards also disagree; lower anchor used)</td></tr><tr><td><b>Old IT systems holding things back</b> <span class="code">IN-26</span></td><td><span class="pill s1">1 mid</span></td>
+        <td>Low</td><td style="font-size:13px">1 card(s) agree on &#39;mid&#39;</td></tr>
+    </table></div>
+  </div>
+
+  <div class="card">
+    <h3>Step 4 · The six framework results</h3>
+    <div class="tbl"><table>
+      <tr><th style="width:22%">Framework</th><th style="width:16%">Result</th><th style="width:10%">Confidence</th><th>The calculation, exactly as stored</th></tr>
+      
+      <tr><td><b>Strategy type (Miles and Snow)</b></td><td><b>Analyzer</b></td><td>Low</td>
+        <td><div class="mono" style="margin:0">IN-01=1 + IN-02=1 + IN-03=1 = 3 → Analyzer (Reactor test: IN-01=1, IN-04=1 → not Reactor)</div><div class="q" style="font-size:12.5px">where IN-01 = Digital growth targets; IN-02 = New digital products; IN-03 = How leaders talk about digital; IN-04 = Named digital owner and budget</div></td></tr>
+      <tr><td><b>Teamwork (Thompson)</b></td><td><b>required 3, actual INSUFFICIENT</b></td><td>Low</td>
+        <td><div class="mono" style="margin:0">required: IN-05=2 → 3 (reciprocal / mutual adjustment); actual: IN-06=1, IN-07=1, IN-08=INSUFFICIENT → INSUFFICIENT (at least 2; IN-08 not evidenced — missing is not absent)</div><div class="q" style="font-size:12.5px">where IN-05 = Teams involved in big digital projects; IN-06 = Cross-team squads; IN-07 = Digital council or coordinators</div></td></tr>
+      <tr><td><b>Structure (mechanistic vs organic)</b></td><td><b>INSUFFICIENT</b></td><td>Insufficient</td>
+        <td><div class="mono" style="margin:0">centralisation(IN-10)=INSUFFICIENT, formalisation(IN-11)=3, hierarchy(IN-12)=INSUFFICIENT, role_flexibility(IN-13)=INSUFFICIENT, digital_proximity(IN-09)=INSUFFICIENT → 1 scored dimension(s) &lt; 3 → INSUFFICIENT</div><div class="q" style="font-size:12.5px">where IN-11 = How rule-bound the company is</div></td></tr>
+      <tr><td><b>Home for digital (ambidexterity)</b></td><td><b>INSUFFICIENT</b></td><td>Insufficient</td>
+        <td><div class="mono" style="margin:0">Structural (IN-14=2 and IN-15≥1): IN-14=1, IN-15=1 → false; Integrated (IN-14≤1 and IN-16=2): IN-16=1 → false; Contextual (IN-22≥1, default): IN-22=INSUFFICIENT → unknown → INSUFFICIENT</div><div class="q" style="font-size:12.5px">where IN-14 = Separate digital or innovation unit; IN-15 = Dedicated digital budget; IN-16 = Links between the digital unit and the main business</div></td></tr>
+      <tr><td><b>Progress of the change (Kotter)</b></td><td><b>change</b></td><td>Low</td>
+        <td><div class="mono" style="margin:0">unfreeze: S1=1, S2=INSUFFICIENT, S3=INSUFFICIENT, S4=INSUFFICIENT → avg 1.0; change: S5=INSUFFICIENT, S6=1, S7=INSUFFICIENT → avg 1.0; refreeze: S8=INSUFFICIENT → avg INSUFFICIENT → current phase = change</div><div class="q" style="font-size:12.5px">where IN-17 = Urgency in the Chair&#39;s or CEO&#39;s letter; IN-21 = Digital results reported</div><div class="q" style="font-size:12.5px">steps: S1 = Urgency; S2 = Leadership group; S3 = Vision; S4 = Talking about it; S5 = Empowering people; S6 = Early wins; S7 = Keeping going; S8 = Making it stick</div></td></tr>
+      <tr><td><b>Forces for and against (Lewin)</b></td><td><b>Low</b></td><td>Low</td>
+        <td><div class="mono" style="margin:0">drivers [EV-020(IN-23)=2 + EV-021(IN-23)=2 + EV-022(IN-23)=2] = 6; restraints [EV-023(IN-25)=3 + EV-024(IN-25)=2 + EV-025(IN-25)=1 + EV-026(IN-26)=2] = 8; drivers 6 − restraints 8 = -2 → Low</div><div class="q" style="font-size:12.5px">where IN-23 = Forces pushing for change; IN-24 = Workforce resistance; IN-25 = Skills gap (staff leaving, little training); IN-26 = Old IT systems holding things back</div></td></tr>
+    </table></div>
+    
+    <h4>The force field in detail</h4>
+    <div class="tbl"><table>
+      <tr><th>Card</th><th>Side</th><th>Question</th><th>Level</th><th>Tier</th><th>Number in quote?</th><th>Strength</th></tr>
+      <tr><td class="code">EV-020</td><td><span class="pill s2">for change</span></td>
+        <td><b>Forces pushing for change</b> <span class="code">IN-23</span></td><td><span class="pill s2">high</span></td><td>1</td><td>no</td><td><b>2</b></td></tr><tr><td class="code">EV-021</td><td><span class="pill s2">for change</span></td>
+        <td><b>Forces pushing for change</b> <span class="code">IN-23</span></td><td><span class="pill s1">mid</span></td><td>1</td><td>no</td><td><b>2</b></td></tr><tr><td class="code">EV-022</td><td><span class="pill s2">for change</span></td>
+        <td><b>Forces pushing for change</b> <span class="code">IN-23</span></td><td><span class="pill s1">mid</span></td><td>1</td><td>no</td><td><b>2</b></td></tr><tr><td class="code">EV-023</td><td><span class="pill s0">against</span></td>
+        <td><b>Skills gap (staff leaving, little training)</b> <span class="code">IN-25</span></td><td><span class="pill s2">high</span></td><td>1</td><td>yes</td><td><b>3</b></td></tr><tr><td class="code">EV-024</td><td><span class="pill s0">against</span></td>
+        <td><b>Skills gap (staff leaving, little training)</b> <span class="code">IN-25</span></td><td><span class="pill s2">high</span></td><td>1</td><td>no</td><td><b>2</b></td></tr><tr><td class="code">EV-025</td><td><span class="pill s0">against</span></td>
+        <td><b>Skills gap (staff leaving, little training)</b> <span class="code">IN-25</span></td><td><span class="pill s0">low</span></td><td>1</td><td>yes</td><td><b>1</b></td></tr><tr><td class="code">EV-026</td><td><span class="pill s0">against</span></td>
+        <td><b>Old IT systems holding things back</b> <span class="code">IN-26</span></td><td><span class="pill s1">mid</span></td><td>1</td><td>no</td><td><b>2</b></td></tr>
+      <tr><td colspan="6" style="text-align:right"><b>drivers − restraints = net</b></td><td><b>6 − 8 = -2</b></td></tr>
+    </table></div>
+    <p class="q" style="margin-top:6px">Largest restraint: card <span class="code">EV-023</span> on Skills gap (staff leaving, little training) <span class="code">(IN-25)</span>, strength 3: <span class="quote">"Turnover rate for permanent employees and workers (in percentage) FY 2025-26 FY 2024-25 FY 2023-24 Male Female Total Male Female Total Male Female Total Permanent Employees 64.46 50.23 59.28"</span></p>
+    
+  </div>
+
+  <div class="card">
+    <h3>Step 5 · The rules and the verdict</h3>
+    <div class="tbl"><table>
+      <tr><th style="width:24%">Rule</th><th style="width:13%">Status</th><th>Why (the script's own text)</th><th style="width:22%">Severity working</th></tr>
+      <tr><td><b>Structure too rigid for the strategy</b> <span class="code">R1</span></td>
+        <td><span class="pill sna">not evaluable</span></td>
+        <td style="font-size:13px">INSUFFICIENT input(s): centralisation (IN-10)</td><td style="font-size:12.5px"></td></tr><tr><td><b>Not enough teamwork for the digital work</b> <span class="code">R2</span></td>
+        <td><span class="pill sna">not evaluable</span></td>
+        <td style="font-size:13px">INSUFFICIENT input(s): actual coordination</td><td style="font-size:12.5px"></td></tr><tr><td><b>No proper home for digital</b> <span class="code">R3</span></td>
+        <td><span class="pill sna">not evaluable</span></td>
+        <td style="font-size:13px">INSUFFICIENT input(s): ambidexterity</td><td style="font-size:12.5px"></td></tr><tr><td><b>Change has stalled</b> <span class="code">R4</span></td>
+        <td><span class="pill s2">not fired</span></td>
+        <td style="font-size:13px">condition not met: avg(S1–S3)=1.0, avg(S6–S8)=1.0</td><td style="font-size:12.5px"></td></tr><tr><td><b>Forces against change are winning</b> <span class="code">R5</span></td>
+        <td><span class="pill s0">fired</span><div style="margin-top:3px"><span class="pill s1">Medium</span></div></td>
+        <td style="font-size:13px">condition met: Lewin net=-2</td><td style="font-size:12.5px">base Medium +1 high-turbulence sector (retail) → High ; weakest input confidence Low → capped at Medium</td></tr><tr><td><b>Spending on technology without changing how the company works</b> <span class="code">R6</span></td>
+        <td><span class="pill sna">not evaluable</span></td>
+        <td style="font-size:13px">INSUFFICIENT input(s): structure class</td><td style="font-size:12.5px"></td></tr><tr><td><b>Saying more than doing</b> <span class="code">R7</span></td>
+        <td><span class="pill s2">not fired</span></td>
+        <td style="font-size:13px">condition not met: posture_sum=3, mean of scored (IN-06, IN-07, IN-08, IN-21, IN-22)=1.0</td><td style="font-size:12.5px"></td></tr><tr><td><b>Evidence points both ways</b> <span class="code">R8</span></td>
+        <td><span class="pill s1">flagged</span></td>
+        <td style="font-size:13px">conflicting cards on IN-11, IN-21, IN-23, IN-25 → to the consultant</td><td style="font-size:12.5px">not counted in the verdict; goes to the consultant</td></tr>
+    </table></div>
+    <div class="q" style="font-size:12.5px">where IN-06 = Cross-team squads; IN-07 = Digital council or coordinators; IN-08 = Shared goals across departments; IN-10 = How much decision power is delegated; IN-11 = How rule-bound the company is; IN-21 = Digital results reported; IN-22 = Top managers&#39; pay tied to digital goals; IN-23 = Forces pushing for change; IN-25 = Skills gap (staff leaving, little training)</div>
+    <div class="how" style="margin-top:10px"><b>Overall verdict: Broad fit.</b> 1 Low/Medium misfit(s) (≤ 2), no High; fired: R5; not evaluable: R1, R2, R3, R6.
+      Strategy type Analyzer (Low confidence) · readiness Low (Low confidence).</div>
+    
+    
+    <h4>Tracing the finding back to a page</h4>
+    <div class="trace">
+      <div class="n"><small>Verdict</small><b>Broad fit</b></div><div class="arr">→</div>
+      <div class="n"><small>Rule</small><b>Forces against change are winning</b> <span class="code">R5</span>, Medium</div><div class="arr">→</div>
+      <div class="n"><small>Framework</small>Forces for and against: net -2</div><div class="arr">→</div>
+      <div class="n"><small>Indicator</small><b>Skills gap (staff leaving, little training)</b> <span class="code">IN-25</span></div><div class="arr">→</div>
+      <div class="n"><small>Card</small><span class="code">EV-023</span>, strength 3</div><div class="arr">→</div>
+      
+      <div class="n"><small>Page</small>annual report <span class="code">SRC-001</span>, p. 142</div>
+    </div>
+    
+  </div>
+
+  <div class="card">
+    <h3>Step 6 · The options</h3>
+    
+    
+      <p><b><b>Forces against change are winning</b> <span class="code">R5</span></b>, severity Medium. The script's note: <i>only 1 of 1 options fit (&lt; 2); all returned, non-fitting marked &#39;fit not confirmed&#39;</i>.
+      Variables tested: posture = Analyzer, structure = INSUFFICIENT, ownership = private, sector = retail, misfit count = 1.</p>
+      
+      <div class="card" style="box-shadow:none;margin:8px 0">
+        <h3>Reduce the largest restraining force <span class="code">OP-08</span> <span class="pill s2">fit confirmed</span></h3>
+        <div class="q">fits when <span class="code">True</span> → true · benefit: Removes resistance at source · risk: May need negotiation</div>
+        <div class="ai"><span class="who ai">AI-written</span> Restraining forces (8) outweigh driving forces (6), and the largest single restraint is permanent-employee turnover of 59.28% disclosed in the BRSR (EV-023), which the company itself names as a talent risk (EV-024). Acting first on attrition in store and digital roles, for example through retention plans and continued training (EV-025), targets the force that weighs most against change. This assumes management can influence attrition, and the driving forces (EV-020, EV-021, EV-022) suggest the pressure to change is already present.<div class="code" style="margin-top:4px">logged as AI-0036; card numbers (EV-…) are the evidence cards in step 2</div></div>
+      </div>
+      
+    
+  </div>
+  
+
+  <!-- ======================================================================= 6 -->
+  <h2 id="dataset"><span class="num">6</span>The dataset: every finished report side by side</h2>
+  <p class="sub">Indicator scores of every finished report (the made-up test company is left out). Colour = score; the small text is the confidence. "–" means not enough evidence.</p>
+  
+  
+  <div class="card tbl">
+    <table class="mx">
+      <tr><th>Indicator</th><th>Eternal Limited<div class="code">ecommerce</div></th><th>Swiggy<div class="code">ecommerce</div></th><th>Trent Limited<div class="code">retail</div></th></tr>
+      <tr><td><b>Documents used / missing</b></td><td>19 / 3</td><td>7 / 1</td><td>2 / 3</td></tr>
+      <tr><td><b>Accepted quotes</b></td><td>51</td><td>23</td><td>26</td></tr>
+      
+      <tr><td colspan="4" style="background:var(--soft);font-weight:700;font-size:12.5px">Strategy type (Miles and Snow)</td></tr>
+      <tr><td><b>Digital growth targets</b> <span class="code">IN-01</span></td>
+        <td><span class="pill s2">2</span><div class="code">Medium</div></td>
+        <td><span class="pill s2">2</span><div class="code">Low</div></td>
+        <td><span class="pill s1">1</span><div class="code">Low</div></td></tr><tr><td><b>New digital products</b> <span class="code">IN-02</span></td>
+        <td><span class="pill s1">1</span><div class="code">Low · conflict</div></td>
+        <td><span class="pill s2">2</span><div class="code">Low</div></td>
+        <td><span class="pill s1">1</span><div class="code">Medium</div></td></tr><tr><td><b>How leaders talk about digital</b> <span class="code">IN-03</span></td>
+        <td><span class="pill s1">1</span><div class="code">Low · conflict</div></td>
+        <td><span class="pill s1">1</span><div class="code">Low · conflict</div></td>
+        <td><span class="pill s1">1</span><div class="code">Medium</div></td></tr><tr><td><b>Named digital owner and budget</b> <span class="code">IN-04</span></td>
+        <td><span class="pill sna">–</span></td>
+        <td><span class="pill s1">1</span><div class="code">Medium</div></td>
+        <td><span class="pill s1">1</span><div class="code">Low</div></td></tr>
+      
+      <tr><td colspan="4" style="background:var(--soft);font-weight:700;font-size:12.5px">Teamwork (Thompson)</td></tr>
+      <tr><td><b>Teams involved in big digital projects</b> <span class="code">IN-05</span></td>
+        <td><span class="pill s1">1</span><div class="code">Medium</div></td>
+        <td><span class="pill s1">1</span><div class="code">Low</div></td>
+        <td><span class="pill s2">2</span><div class="code">Low</div></td></tr><tr><td><b>Cross-team squads</b> <span class="code">IN-06</span></td>
+        <td><span class="pill sna">–</span></td>
+        <td><span class="pill sna">–</span></td>
+        <td><span class="pill s1">1</span><div class="code">Low</div></td></tr><tr><td><b>Digital council or coordinators</b> <span class="code">IN-07</span></td>
+        <td><span class="pill sna">–</span></td>
+        <td><span class="pill sna">–</span></td>
+        <td><span class="pill s1">1</span><div class="code">Low</div></td></tr><tr><td><b>Shared goals across departments</b> <span class="code">IN-08</span></td>
+        <td><span class="pill sna">–</span></td>
+        <td><span class="pill sna">–</span></td>
+        <td><span class="pill sna">–</span></td></tr>
+      
+      <tr><td colspan="4" style="background:var(--soft);font-weight:700;font-size:12.5px">Structure (mechanistic vs organic)</td></tr>
+      <tr><td><b>Who the digital head reports to</b> <span class="code">IN-09</span></td>
+        <td><span class="pill s2">2</span><div class="code">Medium</div></td>
+        <td><span class="pill sna">–</span></td>
+        <td><span class="pill sna">–</span></td></tr><tr><td><b>How much decision power is delegated</b> <span class="code">IN-10</span></td>
+        <td><span class="pill s1">1</span><div class="code">Medium</div></td>
+        <td><span class="pill sna">–</span></td>
+        <td><span class="pill sna">–</span></td></tr><tr><td><b>How rule-bound the company is</b> <span class="code">IN-11</span></td>
+        <td><span class="pill s0">0</span><div class="code">Low</div></td>
+        <td><span class="pill sna">–</span></td>
+        <td><span class="pill s0">0</span><div class="code">Low · conflict</div></td></tr><tr><td><b>Layers between digital teams and the CEO</b> <span class="code">IN-12</span></td>
+        <td><span class="pill sna">–</span></td>
+        <td><span class="pill sna">–</span></td>
+        <td><span class="pill sna">–</span></td></tr><tr><td><b>Product and agile jobs being hired</b> <span class="code">IN-13</span></td>
+        <td><span class="pill sna">–</span></td>
+        <td><span class="pill sna">–</span></td>
+        <td><span class="pill sna">–</span></td></tr>
+      
+      <tr><td colspan="4" style="background:var(--soft);font-weight:700;font-size:12.5px">Home for digital (ambidexterity)</td></tr>
+      <tr><td><b>Separate digital or innovation unit</b> <span class="code">IN-14</span></td>
+        <td><span class="pill s1">1</span><div class="code">High</div></td>
+        <td><span class="pill s1">1</span><div class="code">Medium</div></td>
+        <td><span class="pill s1">1</span><div class="code">Low</div></td></tr><tr><td><b>Dedicated digital budget</b> <span class="code">IN-15</span></td>
+        <td><span class="pill s2">2</span><div class="code">Low · conflict</div></td>
+        <td><span class="pill s1">1</span><div class="code">Medium</div></td>
+        <td><span class="pill s1">1</span><div class="code">Low</div></td></tr><tr><td><b>Links between the digital unit and the main business</b> <span class="code">IN-16</span></td>
+        <td><span class="pill s1">1</span><div class="code">Low</div></td>
+        <td><span class="pill sna">–</span></td>
+        <td><span class="pill s1">1</span><div class="code">Low</div></td></tr>
+      
+      <tr><td colspan="4" style="background:var(--soft);font-weight:700;font-size:12.5px">Progress of the change (Kotter)</td></tr>
+      <tr><td><b>Urgency in the Chair&#39;s or CEO&#39;s letter</b> <span class="code">IN-17</span></td>
+        <td><span class="pill sna">–</span></td>
+        <td><span class="pill s1">1</span><div class="code">Low</div></td>
+        <td><span class="pill s1">1</span><div class="code">Low</div></td></tr><tr><td><b>A leadership group driving the change</b> <span class="code">IN-18</span></td>
+        <td><span class="pill s0">0</span><div class="code">Medium</div></td>
+        <td><span class="pill sna">–</span></td>
+        <td><span class="pill sna">–</span></td></tr><tr><td><b>A digital vision with targets and dates</b> <span class="code">IN-19</span></td>
+        <td><span class="pill s0">0</span><div class="code">Low · conflict</div></td>
+        <td><span class="pill s2">2</span><div class="code">Low</div></td>
+        <td><span class="pill sna">–</span></td></tr><tr><td><b>Digital talked about on every earnings call</b> <span class="code">IN-20</span></td>
+        <td><span class="pill s1">1</span><div class="code">Medium</div></td>
+        <td><span class="pill s2">2</span><div class="code">Medium</div></td>
+        <td><span class="pill sna">–</span></td></tr><tr><td><b>Digital results reported</b> <span class="code">IN-21</span></td>
+        <td><span class="pill s2">2</span><div class="code">Medium</div></td>
+        <td><span class="pill s2">2</span><div class="code">Medium</div></td>
+        <td><span class="pill s1">1</span><div class="code">Low · conflict</div></td></tr><tr><td><b>Top managers&#39; pay tied to digital goals</b> <span class="code">IN-22</span></td>
+        <td><span class="pill s0">0</span><div class="code">Low</div></td>
+        <td><span class="pill sna">–</span></td>
+        <td><span class="pill sna">–</span></td></tr>
+      
+      <tr><td colspan="4" style="background:var(--soft);font-weight:700;font-size:12.5px">Forces for and against (Lewin)</td></tr>
+      <tr><td><b>Forces pushing for change</b> <span class="code">IN-23</span></td>
+        <td><span class="pill s1">1</span><div class="code">Low · conflict</div></td>
+        <td><span class="pill s1">1</span><div class="code">Low · conflict</div></td>
+        <td><span class="pill s1">1</span><div class="code">Low · conflict</div></td></tr><tr><td><b>Workforce resistance</b> <span class="code">IN-24</span></td>
+        <td><span class="pill s1">1</span><div class="code">Low · conflict</div></td>
+        <td><span class="pill sna">–</span></td>
+        <td><span class="pill sna">–</span></td></tr><tr><td><b>Skills gap (staff leaving, little training)</b> <span class="code">IN-25</span></td>
+        <td><span class="pill s0">0</span><div class="code">Low · conflict</div></td>
+        <td><span class="pill s2">2</span><div class="code">Medium</div></td>
+        <td><span class="pill s0">0</span><div class="code">Low · conflict</div></td></tr><tr><td><b>Old IT systems holding things back</b> <span class="code">IN-26</span></td>
+        <td><span class="pill sna">–</span></td>
+        <td><span class="pill sna">–</span></td>
+        <td><span class="pill s1">1</span><div class="code">Low</div></td></tr>
+      
+      <tr><td colspan="4" style="background:var(--soft);font-weight:700;font-size:12.5px">Results</td></tr>
+      <tr><td><b>Strategy type</b></td><td>Analyzer</td><td>Prospector</td><td>Analyzer</td></tr>
+      <tr><td><b>Readiness</b></td><td>Moderate</td><td>High</td><td>Low</td></tr>
+      <tr><td><b>Problems found</b></td><td style="font-size:12.5px">R3 · No proper home for digital<br></td><td style="font-size:12.5px">none</td><td style="font-size:12.5px">R5 · Forces against change are winning<br></td></tr>
+      <tr><td><b>Not evaluable</b></td><td style="font-size:12.5px">R2, R6</td><td style="font-size:12.5px">R1, R2, R3, R6</td><td style="font-size:12.5px">R1, R2, R3, R6</td></tr>
+      <tr><td><b>Overall verdict</b></td><td><b>Broad fit</b></td><td><b>Fit</b></td><td><b>Broad fit</b></td></tr>
+    </table>
+    <p class="q" style="font-size:12.5px;margin-top:8px">Rules: R1 = Structure too rigid for the strategy; R2 = Not enough teamwork for the digital work; R3 = No proper home for digital; R4 = Change has stalled; R5 = Forces against change are winning; R6 = Spending on technology without changing how the company works; R7 = Saying more than doing; R8 = Evidence points both ways.</p>
+  </div>
+  
+
+  
+  <div class="card">
+    <h3>How the tool itself is tested (latest eval results)</h3>
+    <div class="tbl"><table>
+      <tr><th>Eval</th><th>Target</th><th>Latest result</th><th>Status</th></tr>
+      <tr><td><b>Quote fidelity</b></td><td>100% verified; 20/20 fakes rejected</td><td style="font-size:13px">125/125 accepted cards verified (100%); 20/20 fakes rejected</td>
+        <td><span class="pill s2">pass</span></td></tr><tr><td><b>Tagging</b></td><td>≥ 80% agreement, plus Cohen&#39;s kappa</td><td style="font-size:13px">PENDING — 0/10 sample cards coded by members (gold must be human-coded; see evals/gold/README.md)</td>
+        <td><span class="pill sna">pending</span></td></tr><tr><td><b>Scoring consistency</b></td><td>Scripts identical 100%; member disagreements listed</td><td style="font-size:13px">scripts identical on 4/4 runs; members: PENDING — 0/10 indicators coded</td>
+        <td><span class="pill s2">pass</span></td></tr><tr><td><b>Diagnosis</b></td><td>Exactly the expected rules fire</td><td style="font-size:13px">Company X (synthetic): fired [&#39;R2&#39;, &#39;R3&#39;] vs expected [&#39;R2&#39;, &#39;R3&#39;] (course case not added yet)</td>
+        <td><span class="pill s2">pass</span></td></tr><tr><td><b>Robustness</b></td><td>Confidence drops; R8 fires on contradictory; nothing above Low on buzzword; no invented verdicts</td><td style="font-size:13px">weak: mean confidence 1.038 vs 1.462; contradictory: R8 fired; buzzword: max confidence Low, 7 rules not evaluable; invented verdicts: 0</td>
+        <td><span class="pill s2">pass</span></td></tr><tr><td><b>Trace completeness</b></td><td>100%</td><td style="font-size:13px">7/7 fired rules fully traced (100%)</td>
+        <td><span class="pill s2">pass</span></td></tr><tr><td><b>Source validity</b></td><td>All required sources found or flagged MISSING</td><td style="font-size:13px">RUN-companyx-synthetic: 3/3 sources valid; RUN-eternal-20261209-2: 19/19 sources valid; RUN-swiggy-20261205-1: 6/7 sources valid; RUN-trent-20261204-1: 2/2 sources valid; manual packs PENDING (none in evals/gold/)</td>
+        <td><span class="pill s0">fail</span></td></tr>
+    </table></div>
+  </div>
+  
+
+  <!-- ======================================================================= 7 -->
+  <h2 id="qa"><span class="num">7</span>Questions and answers</h2>
+  <p class="sub">Questions an examiner or a client is likely to ask, with answers that point back to the formulas above.</p>
+  
+  <h3 style="margin-top:20px">The measures</h3>
+  <details><summary>Why these six frameworks and not others?</summary><div class="ans">Each one answers one link in a single chain. Miles and Snow says what the strategy demands. Thompson, mechanistic/organic structure and ambidexterity check whether coordination, structure and the home for digital meet that demand. Kotter and Lewin check whether the change is being carried out and whether the ground is ready. This is contingency logic: there is no best design, only a design that fits the strategy. Together they cover fit (is the design right?) and change (can the company get there?).</div></details><details><summary>Why score 0, 1 or 2 instead of a 1–5 or 1–7 scale?</summary><div class="ans">Public documents only support coarse distinctions. Each level is tied to something you can see in the text (a number, a named team, a disclosed amount), so two people reading the same quote should reach the same level. A finer scale would add precision the evidence cannot carry.</div></details><details><summary>What is the difference between &#39;claimed&#39; and &#39;enacted&#39; indicators?</summary><div class="ans">Claimed indicators (IN-01, IN-02, IN-03, IN-04) measure stated ambition: targets, launches, framing. Enacted indicators (the other 22) measure what the company actually does: teams, structures, budgets, pay. Keeping them apart is what lets the say-do rule compare words with action. One quote is never used for both sides.</div></details><details><summary>Why does a &#39;high&#39; reading mean &#39;more rigid&#39; for some indicators and &#39;less rigid&#39; for others?</summary><div class="ans">It does not. For every structure indicator, high (2) means the organic, flexible end, and the script turns it around onto a 1 (organic) to 3 (mechanistic) scale: 2 → 1, 1 → 2, 0 → 3. The only reversed meaning is on the restraining forces (workforce resistance, skills gap, old IT), where high means a strong brake, as the anchors say.</div></details><details><summary>Where did the anchors come from?</summary><div class="ans">From the group&#39;s report (indicator library, Appendix tables), stored in config/indicator_library.csv. Each extraction prompt repeats the same anchors, so the AI proposes a level against the same yardstick the consultant uses at Checkpoint 2.</div></details><details><summary>Some frameworks have stages or concepts with no indicator. Isn&#39;t that a gap?</summary><div class="ans">Yes, and it is stated openly. Kotter steps 5 (empowerment) and 7 (consolidation) have no indicator in the report, so they are always &#39;not enough evidence&#39; and the phase averages leave them out. Contextual ambidexterity has no indicator, so digital KPIs in managers&#39; pay stands in for it. Both are logged as open questions Q1 and Q3.</div></details>
+  
+  <h3 style="margin-top:20px">The evidence</h3>
+  <details><summary>How do you stop the AI from making up evidence?</summary><div class="ans">Three locks. (1) The AI only copies quotes; a script checks every quote word for word against the page it cites (exact match, or a fuzzy match of at least 95 that must also contain every number, every negation word and every word of four or more letters). The quote-fidelity eval also plants fake quotes (changed numbers, dropped negations, swapped words) to prove they are caught; its latest result is in section 6. (2) A human accepts or rejects every quote at Checkpoint 2. (3) The AI never gives a score, verdict or option; scripts do.</div></details><details><summary>Why is &#39;no evidence&#39; not scored as zero?</summary><div class="ans">Because the documents we read not mentioning something does not prove the company does not do it. A zero would push results toward &#39;misfit&#39; just because a source was missing. So no evidence = INSUFFICIENT, and any rule that needs that input is &#39;not evaluable&#39;, not &#39;not fired&#39;.</div></details><details><summary>What happens when two quotes disagree?</summary><div class="ans">The quote from the more reliable tier of document sets the level. If quotes inside that top tier still disagree, the lower level is used, confidence drops one step, and the &#39;evidence points both ways&#39; flag (rule R8) goes to the consultant. R8 is never counted in the verdict.</div></details><details><summary>Why is confidence so often Low?</summary><div class="ans">Two reasons. First, most indicators rest on one quote, and one company claim is Low on the ladder. Second, a framework takes the confidence of its WEAKEST input, so one single-quote indicator caps the whole framework. Claimed indicators can never reach High because High needs a FACT. This is deliberate caution, and the group lists other ways to combine confidence as open question Q-conf-1.</div></details><details><summary>Why use tiers of documents?</summary><div class="ans">Annual reports, governance reports and the sustainability report (BRSR) are legally required and audited or certified, so they win when sources disagree. The company&#39;s own decks and calls come next, then outside views (news, job postings), then employee reviews.</div></details>
+  
+  <h3 style="margin-top:20px">The diagnosis</h3>
+  <details><summary>What exactly makes the overall verdict?</summary><div class="ans">Only the misfit rules R1 to R7 that fired. Checked in this order: a Reactor posture gives &#39;Strategy incoherence&#39;; no fired misfit gives &#39;Fit&#39;; 2 or more High-severity misfits give &#39;Misfit&#39;; 3 or more misfits, or exactly one High, give &#39;Partial misfit&#39;; anything else (at most 2 Low or Medium misfits) gives &#39;Broad fit&#39;.</div></details><details><summary>A company got &#39;Fit&#39; while four rules were &#39;not evaluable&#39;. Is that really a fit?</summary><div class="ans">Read it as &#39;no misfit found in the evidence we have&#39;, not as proof of fit. The verdict counts only rules that fired; rules that could not be checked are listed next to the verdict in the report (&#39;not evaluable: ...&#39;) so the reader sees what was not tested. The fix for a thin result is more sources (for example the governance report and earnings calls), not a different rule.</div></details><details><summary>How is severity set?</summary><div class="ans">Every fired rule starts at Medium. A high-turbulence sector adds +1 step (retail and e-commerce are on the high list). Size and ownership are recorded but add 0 by default. If the weakest confidence behind the rule is Low, severity is held at Medium. So a High severity needs both a fast-moving sector and at least Medium evidence.</div></details><details><summary>Why can&#39;t the AI or the consultant override a rule?</summary><div class="ans">Because the whole point is that the same accepted quotes always give the same result. The consultant&#39;s power is at the checkpoints: approving documents and accepting, rejecting or re-levelling quotes. Every change there is logged in audit.jsonl and shows up in the trace.</div></details><details><summary>How do I know a finding is not an orphan claim?</summary><div class="ans">trace_check.py follows every fired rule back: verdict → rule → framework → indicator → accepted quote → page of a document. If any link is broken, the dashboard hides that verdict and says why.</div></details><details><summary>Are the thresholds (posture bands, 1.6 / 2.4, net ≤ −2) justified?</summary><div class="ans">The posture bands, coordination levels, rule conditions R1 to R5 and the verdict logic come from the group&#39;s report. Where the report gave no number (R6 and R7 thresholds, severity steps, the structure dimension map), the build used a stated default and logged it in docs/OPEN_QUESTIONS.md. All of them live in config/rules.yaml, so they can be changed in one place and every run re-scored.</div></details>
+  
+  <h3 style="margin-top:20px">The options</h3>
+  <details><summary>Who chooses the options?</summary><div class="ans">A script. Each fired rule has a list of candidate options in config/options_library.csv. Each option has a &#39;fits when&#39; condition in config/rules.yaml (for example posture == &#39;Prospector&#39; and structure == &#39;mechanistic&#39;). The script keeps the options whose condition is true, between 2 and 4 per rule. If fewer than 2 fit, it shows all candidates and marks the others &#39;fit not confirmed&#39;.</div></details><details><summary>What does the AI write about the options?</summary><div class="ans">Only a two- or three-sentence plain explanation of an option the script already chose. The script refuses an explanation that cites a quote not behind that rule, or that is not 1 to 4 sentences. Each explanation is marked AI-written and logged in ai_log.jsonl.</div></details><details><summary>Why is only one option shown for low readiness?</summary><div class="ans">The library has one option for rule R5 (reduce the largest restraining force), as it does for R4 and R7 (close the missing Kotter stages). The script returns it with a note that fewer than 2 options exist. The largest restraint is picked by a script: highest strength first, then the more reliable tier, then the quote number.</div></details><details><summary>Are the options recommendations?</summary><div class="ans">They are design choices that match the diagnosis, each with its benefit, risk and assumptions. Choosing between them needs things public documents do not show, such as informal power, culture and politics. The report lists these as checks for the consultant (interviews, walk-throughs).</div></details>
+  
+  <h3 style="margin-top:20px">Limits and validity</h3>
+  <details><summary>What can this method NOT see?</summary><div class="ans">Anything a company does not write down publicly. The report lists these, with the check a consultant should run: informal power and decision rights (interviews two levels below the ceo); actual decision time (walk through process and approval examples); team-level culture (interviews and internal surveys); middle-management behaviour (skip-level conversations); internal politics around digital (confidential interviews).</div></details><details><summary>Is it reproducible?</summary><div class="ans">The scripts are: the same accepted quotes always give the same scores, rules and verdict (the scoring-consistency eval runs them twice). This page re-runs the formulas on the worked example&#39;s stored quotes every time it is built and shows whether the result matches. The AI part is not perfectly reproducible (another session may tag a quote slightly differently), which is why every quote passes a human checkpoint.</div></details><details><summary>How was the tool tested?</summary><div class="ans">Seven evals (quote fidelity, tagging, scoring consistency, diagnosis, robustness, trace, sources) and a pytest suite with golden tests for every formula. The latest eval results, including any that fail or wait for human gold data, are shown on this page.</div></details><details><summary>What known weaknesses would you fix next?</summary><div class="ans">Open questions the group still has to decide: (1) Q25: for a restraint, &#39;use the lower level when Tier 1 quotes disagree&#39; can hide a strong FACT (Trent&#39;s 59.28% attrition figure was outweighed by a training claim in the skills-gap score; it still counts as the largest restraint in the force field). (2) Q-conf-1: weakest-link confidence makes almost every run Low. (3) Q40: the indicators assume an incumbent going digital and read loosely for digital-native firms.</div></details>
+  
+
+  <h2 style="font-size:20px">Words used on this page</h2>
+  <div class="card"><table>
+    <tr><td style="width:22%"><b>Not enough evidence</b> <span class="code">INSUFFICIENT</span></td><td>We found no usable evidence. This does NOT mean the company doesn&#39;t do it, only that the documents we read don&#39;t show it.</td></tr>
+    <tr><td><b>Level</b></td><td>The level a quote supports: high (scores 2), mid (scores 1) or low (scores 0).</td></tr>
+    <tr><td><b>Evidence types</b></td><td>Fact: a number or statement the company must disclose by law, e.g. audited accounts or the sustainability report.<br>Company claim: the company describing itself: plans, ambitions, targets.<br>Outside view: from news, analysts or reports not written by the company.<br>Inference: a conclusion drawn from the text rather than stated in it. Never scored on its own.</td></tr>
+    <tr><td><b>Tier</b></td><td>How reliable the document type is. Tier 1 = official filings (annual report, sustainability report); Tier 2 = company presentations and calls; Tier 3 = news and job sites.</td></tr>
+    <tr><td><b>Conflict</b></td><td>The quotes on this question disagree. The score uses the lower level from the most reliable source, confidence drops one step, and the &#39;evidence points both ways&#39; flag is raised.</td></tr>
+    <tr><td><b>Checkpoints</b></td><td>Checkpoint 1: the consultant approves or rejects each document before anything is read from it.<br>Checkpoint 2: the consultant accepts, rejects or changes every quote before it is scored.</td></tr>
+    <tr><td><b>Codes</b></td><td>IN-01 … IN-26 are the 26 indicators (small questions); R1 … R8 are the eight problem rules; OP-01 … OP-08 are the design options;
+      S1 … S8 are Kotter's eight steps; EV-… numbers are evidence cards; SRC-… numbers are documents. Each code on this page is shown next to its plain name.</td></tr>
+  </table></div>
+  <p class="foot">Built 2026-12-09T06:52:03+05:30 by scripts/build_explainer.py from config/rules.yaml, config/context_modifiers.yaml, config/indicator_library.csv, config/options_library.csv,
+  config/plain_english.yaml, config/explainer.yaml, the extraction prompts and the finished run folders. Display only: nothing on this page scores or decides anything.</p>
+</main>
+</body>
+</html>
