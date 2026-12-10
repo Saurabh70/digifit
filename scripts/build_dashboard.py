@@ -180,6 +180,11 @@ def main():
             build_explainer.build()
         except Exception as e:           # a display page must never block a report
             print(f"  note: explainer.html not refreshed ({e})")
+        try:                             # and the pitch deck, whose example and counts come from finished reports
+            import build_pitch
+            build_pitch.build()
+        except Exception as e:
+            print(f"  note: pitch.html not refreshed ({e})")
     hidden = [r["id"] for r in data["diagnosis"].get("rules", []) if r.get("hidden")]
     print(f"Wrote {out} ({out.stat().st_size / 1024:.0f} KB)")
     if hidden:

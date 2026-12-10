@@ -520,9 +520,10 @@
       <a href="#runs">Reports</a>
       <a href="how_it_works.html">How it works</a>
       <a href="explainer.html">Why it works</a>
+      <a href="pitch.html">Pitch</a>
     </div>
     
-    <div class="live small">Updated 06:52</div>
+    <div class="live small">Updated 15:47</div>
     
   </div>
 </nav>
@@ -975,7 +976,7 @@ if (typeof module !== "undefined") module.exports = { buildRequest, cleanDomain,
       : ["No finished reports yet. Start one from the search bar."],
     start: () => ["Type the company's name in the search bar at the top and press Start. If you know them, add the sector, size, ownership and website; if not, they are suggested for you to confirm. Then I'll find the documents and ask you before downloading anything.",
       { label: "Take me to the search bar", run: () => { close(); const c = document.getElementById("company"); if (c) { c.scrollIntoView({ block: "center" }); c.focus(); } } }],
-    pdf: () => ["Open a finished report and press \"Pack & print / save as PDF\". I pack it into an envelope, then your browser's print window opens; choose \"Save as PDF\". The envelope becomes the cover page."],
+    pdf: () => ["Open a finished report and press \"Print / save as PDF\". Your browser's print window opens straight away; choose \"Save as PDF\" to keep a copy. The client-pack envelope becomes the cover page."],
     privacy: () => ["This page sends nothing anywhere: it only shows what is already on your computer. Documents are downloaded only after you approve each one, and only from official company or exchange sites or trusted publishers. Paywalled or confidential material is never used."],
     insufficient2: () => A.insufficient(),
     hello: () => [run ? `Hello! ${run.company} is ${run.pct}% done. Ask me about it, or about DigiFit.` : "Hello! Nothing is running right now. Ask me anything about DigiFit, or about a finished report."],

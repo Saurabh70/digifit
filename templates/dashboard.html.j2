@@ -75,7 +75,7 @@ pre.mermaid{background:var(--panel);border:1px solid var(--line);border-radius:8
 .q{color:var(--muted);font-size:13px;margin:2px 0 6px}
 #tip{display:none;position:fixed;z-index:50;max-width:360px;background:var(--ink);color:var(--bg);padding:8px 10px;border-radius:8px;font-size:12.5px;line-height:1.45;white-space:pre-line;box-shadow:0 4px 16px rgba(0,0,0,.25);pointer-events:none}
 @media (max-width:700px){main{padding:12px 16px}nav{padding:0 8px}header{padding:12px 16px}.calc{font-size:11px}table{display:block;overflow-x:auto}}
-@media print{nav,.printbtn,.noprint,#modal{display:none!important}.tab{display:none!important}#tab-report{display:block!important}
+@media print{nav,.printbtn,.noprint,#modal,header a.meta{display:none!important}.tab{display:none!important}#tab-report{display:block!important}
 body{background:#fff;color:#000}.panel{break-inside:auto;border-color:#ccc}.kpi,.op,tr,.misfit{break-inside:avoid}h2,h3{break-after:avoid}.banner{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 /* The client pack: an envelope that is packed and sealed when the report opens, and the cover page when printed */
 #pack{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;flex-direction:column;gap:18px;
@@ -179,7 +179,7 @@ body{background:#fff;color:#000}.panel{break-inside:auto;border-color:#ccc}.kpi,
   </div>
 </div>
 {% if synthetic %}<div class="banner">SYNTHETIC — illustration only. {{ company|e }} is not a real company and no result here describes a real firm.</div>{% endif %}
-<header><span style="color:var(--accent);align-self:center;display:flex">{% include "logo.svg.j2" %}</span><h1 id="hdr"></h1><span class="meta" id="hdrmeta"></span>{% if home_link %}<a class="meta" style="margin-left:auto" href="{{ home_link|replace('dashboard.html', 'how_it_works.html') }}">How it works</a><a class="meta" href="{{ home_link|replace('dashboard.html', 'explainer.html') }}">Why it works</a><a class="meta" href="{{ home_link }}">← All runs</a>{% endif %}</header>
+<header><span style="color:var(--accent);align-self:center;display:flex">{% include "logo.svg.j2" %}</span><h1 id="hdr"></h1><span class="meta" id="hdrmeta"></span>{% if home_link %}<a class="meta" style="margin-left:auto" href="{{ home_link|replace('dashboard.html', 'how_it_works.html') }}">How it works</a><a class="meta" href="{{ home_link|replace('dashboard.html', 'explainer.html') }}">Why it works</a><a class="meta" href="{{ home_link|replace('dashboard.html', 'pitch.html') }}">Pitch</a><a class="meta" href="{{ home_link }}">← All runs</a>{% endif %}</header>
 <nav id="nav"></nav>
 <main>
   <section class="tab" id="tab-report"></section>
@@ -316,7 +316,7 @@ function renderReport(){
   const fired = (d.rules||[]).filter(r => r.status==='fired' && r.id!=='R8');
   const hidden = fired.filter(r => r.hidden);
   const tens = (d.rules||[]).find(r => r.id==='R8');
-  let h = `<button class="printbtn noprint packbtn" onclick="window.packAndPrint?packAndPrint():window.print()">✉ Pack &amp; print / save as PDF</button>
+  let h = `<button class="printbtn noprint packbtn" onclick="window.packAndPrint?packAndPrint():window.print()">🖨 Print / save as PDF</button>
   <h2>${esc(run.company)} — DigiFit diagnostic report</h2>${howBox('report')}
   <p class="muted">Sector ${esc(run.sector)} (${esc(d.context?.turbulence)} turbulence) · size ${esc(run.size)} · ownership ${esc(run.ownership)} · run ${esc(run.run_id)} · status ${esc(run.status)} · built ${esc(D.built_at)}</p>
   <div class="grid">
@@ -569,8 +569,9 @@ if (window.mermaid) {
   }
   pack.addEventListener("click", done);
   window.replayPack = () => play();
-  // the print button packs the envelope first, then opens the print dialog (the envelope becomes the cover page)
-  window.packAndPrint = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches ? window.print() : play(() => window.print());
+  // the print button opens the print dialog straight away, inside the click: browsers (Safari above all) block or
+  // question a print() that runs seconds after the click. The envelope still prints, as the cover page.
+  window.packAndPrint = () => { done(); window.print(); };
   const key = "digifit-pack-" + (run.run_id || "");
   let seen = false; try { seen = sessionStorage.getItem(key) === "1"; sessionStorage.setItem(key, "1"); } catch (e) {}
   if (!seen && !window.matchMedia("(prefers-reduced-motion: reduce)").matches && (location.hash || "#report") === "#report") play();

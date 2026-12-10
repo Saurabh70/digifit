@@ -1,0 +1,611 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DigiFit pitch</title>
+<link rel="icon" href="data:,">
+<style>
+  :root { --brand:#f26b1d; --brand-dark:#c2510c; --tint:#fff6ee; --ink:#1f2340; --muted:#6a6a80; --line:#f1dccb;
+          --shadow:0 10px 30px rgba(31,35,64,.10); --pass:#20b38a; --fail:#e8457b; --pend:#9a9ab0; }
+  * { box-sizing:border-box; }
+  html, body { height:100%; }
+  body { margin:0; font:15px/1.5 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", "Segoe UI", Roboto, sans-serif;
+         color:var(--ink); background:var(--tint); overflow:hidden; display:flex; flex-direction:column; }
+  a { color:inherit; }
+  .nav { background:#fff; border-bottom:1px solid var(--line); flex:none; }
+  .wrap { max-width:1180px; margin:0 auto; padding:12px 24px; display:flex; align-items:center; gap:28px; }
+  .logo { display:flex; align-items:center; gap:8px; color:var(--brand); font-weight:800; font-size:22px; letter-spacing:-.02em; text-decoration:none; }
+  .links { display:flex; gap:22px; font-weight:600; font-size:14px; flex-wrap:wrap; }
+  .links a { text-decoration:none; color:var(--muted); } .links a.on, .links a:hover { color:var(--ink); }
+
+  .stage { flex:1; position:relative; min-height:0; }
+  .deck { position:absolute; inset:0; }
+  .slide { position:absolute; inset:0; padding:26px 40px 90px 300px; overflow:auto; opacity:0; pointer-events:none;
+           transform:translateX(40px); transition:opacity .45s ease, transform .45s ease; }
+  .slide.on { opacity:1; pointer-events:auto; transform:none; }
+  .slide.left { transform:translateX(-40px); }
+  .kicker { display:inline-block; font-size:12px; font-weight:800; letter-spacing:.08em; color:#fff; background:var(--brand);
+            border-radius:999px; padding:3px 12px; margin-bottom:8px; }
+  h1 { font-size:40px; line-height:1.1; letter-spacing:-.03em; margin:0 0 8px; }
+  h1 .grad { background:linear-gradient(90deg,#6a3df0,#e8457b,#f26b1d); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .lead { font-size:17px; color:#444; max-width:760px; margin:0 0 16px; }
+  .card { background:#fff; border-radius:20px; box-shadow:var(--shadow); padding:16px 18px; }
+  .grid3 { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+
+  /* Nancy */
+  .nancy { position:absolute; left:18px; bottom:0; width:260px; z-index:4; }
+  .nancy svg.prof { width:200px; height:272px; display:block; margin-left:20px; cursor:pointer; }
+  .pf-wave { transform-origin:152px 176px; animation:wave 2.6s ease-in-out infinite; }
+  @keyframes wave { 0%,60%,100% { transform:rotate(0) } 70% { transform:rotate(-12deg) } 80% { transform:rotate(6deg) } 90% { transform:rotate(-8deg) } }
+  .talking .pf-mouth { animation:talk .28s ease-in-out infinite alternate; transform-origin:110px 120px; }
+  @keyframes talk { from { transform:scaleY(1) } to { transform:scaleY(.45) } }
+  .bubble { position:absolute; left:14px; bottom:284px; width:250px; background:#fff; border:2px solid var(--brand); border-radius:18px;
+            padding:12px 14px 10px; box-shadow:var(--shadow); font-size:13.5px; line-height:1.45; }
+  .bubble::after { content:""; position:absolute; left:88px; bottom:-11px; width:18px; height:18px; background:#fff;
+                   border-right:2px solid var(--brand); border-bottom:2px solid var(--brand); transform:rotate(45deg); }
+  .bubble .who { font-weight:800; color:var(--brand); font-size:12px; display:block; margin-bottom:2px; }
+  .bubble .more { margin-top:8px; display:flex; justify-content:space-between; align-items:center; font-size:11.5px; color:var(--muted); }
+  .bubble button { border:0; background:var(--brand); color:#fff; font-weight:700; border-radius:999px; padding:4px 11px; cursor:pointer; font-size:12px; }
+
+  /* controls */
+  .ctrl { position:absolute; bottom:18px; left:300px; right:40px; display:flex; align-items:center; gap:14px; z-index:3; }
+  .ctrl .arrow { width:44px; height:44px; border-radius:50%; border:0; background:#fff; box-shadow:var(--shadow); font-size:20px; cursor:pointer; }
+  .ctrl .arrow:disabled { opacity:.35; cursor:default; }
+  .dots { display:flex; gap:8px; }
+  .dots button { border:0; background:#fff; box-shadow:var(--shadow); border-radius:999px; padding:6px 13px; font-weight:700; font-size:12.5px;
+                 color:var(--muted); cursor:pointer; }
+  .dots button.on { background:var(--ink); color:#fff; }
+  .bar { flex:1; height:6px; background:#f1dccb; border-radius:999px; overflow:hidden; }
+  .bar i { display:block; height:100%; width:20%; background:linear-gradient(90deg,#6a3df0,#e8457b,#f26b1d); transition:width .45s; }
+  .hint { font-size:12px; color:var(--muted); }
+
+  /* slide 1 */
+  .stats { display:grid; grid-template-columns:repeat(5,1fr); gap:12px; margin:8px 0 16px; }
+  .stat { border-radius:18px; padding:14px 12px; color:#fff; text-align:center; cursor:pointer; transition:transform .2s; }
+  .stat:hover { transform:translateY(-3px); }
+  .stat b { display:block; font-size:34px; line-height:1; margin-bottom:4px; }
+  .stat span { font-size:12.5px; font-weight:600; }
+  .pp { display:grid; grid-template-columns:1fr 1fr 1fr; gap:14px; }
+  .pp .card h3 { margin:0 0 6px; font-size:16px; }
+  .pp .card p { margin:0; font-size:14px; color:#444; }
+  .companies { margin-top:14px; display:flex; gap:8px; flex-wrap:wrap; align-items:center; font-size:13px; color:var(--muted); }
+  .chip { background:#fff; border:1px solid var(--line); border-radius:999px; padding:3px 11px; font-weight:600; color:var(--ink); font-size:12.5px; }
+
+  /* slide 2 */
+  .legend { display:flex; gap:10px; margin:0 0 12px; flex-wrap:wrap; }
+  .tag { font-size:12px; font-weight:800; border-radius:999px; padding:3px 11px; }
+  .t-ai { background:#e7f6ff; color:#0b6fa4; } .t-script { background:#e3f8ef; color:#137a5d; } .t-human { background:#ffe6ee; color:#b8264f; } .t-agent { background:#efe9ff; color:#5b2fd6; }
+  .pipe { display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
+  .sk { border:0; border-radius:16px; padding:10px 12px; min-width:104px; text-align:left; cursor:pointer; font:inherit; color:#fff;
+        box-shadow:var(--shadow); transition:transform .2s, outline .2s; outline:3px solid transparent; }
+  .sk:hover, .sk.sel { transform:translateY(-3px); outline-color:var(--ink); }
+  .sk small { display:block; font-size:10.5px; font-weight:800; opacity:.85; letter-spacing:.05em; }
+  .sk b { font-size:13.5px; }
+  .sk.ai { background:#3aa7e0; } .sk.script { background:#20b38a; } .sk.agent { background:#6a3df0; }
+  .cp { border-radius:16px; padding:10px 12px; background:#fff; border:2px dashed #e8457b; color:#b8264f; font-weight:800; font-size:12.5px; cursor:pointer; }
+  .arrowr { color:#c9b8a8; font-size:18px; font-weight:800; }
+  .detail { margin-top:16px; min-height:96px; }
+  .detail h3 { margin:0 0 4px; }
+
+  /* slide 3: carousel */
+  .car { display:flex; gap:16px; overflow-x:auto; scroll-snap-type:x mandatory; padding:6px 4px 14px; scrollbar-width:thin; }
+  .fw { flex:0 0 min(440px, 80%); scroll-snap-align:start; background:#fff; border-radius:22px; box-shadow:var(--shadow);
+        border-top:8px solid var(--c); padding:16px 18px; }
+  .fw .th { font-size:12px; font-weight:800; color:var(--c); letter-spacing:.05em; text-transform:uppercase; }
+  .fw h3 { margin:2px 0 4px; font-size:20px; }
+  .fw .q { font-style:italic; color:var(--muted); margin:0 0 8px; }
+  .fw p { margin:0 0 10px; font-size:14px; }
+  .ins { display:flex; flex-direction:column; gap:5px; }
+  .in { display:flex; justify-content:space-between; gap:8px; font-size:13px; background:#faf6f1; border-radius:10px; padding:4px 9px; }
+  .sc { font-weight:800; border-radius:999px; min-width:24px; text-align:center; padding:0 7px; color:#fff; }
+  .sc2 { background:#20b38a; } .sc1 { background:#f2b200; } .sc0 { background:#e8457b; } .scq { background:#9a9ab0; }
+  .res { margin-top:10px; display:flex; justify-content:space-between; align-items:center; background:var(--c); color:#fff; border-radius:12px; padding:8px 12px; }
+  .res b { font-size:17px; }
+  .carnav { display:flex; gap:8px; align-items:center; margin-top:4px; }
+  .carnav button { border:0; background:#fff; box-shadow:var(--shadow); border-radius:999px; padding:6px 12px; cursor:pointer; font-weight:700; font-size:12.5px; }
+  .carnav button.on { background:var(--ink); color:#fff; }
+
+  /* slide 4 */
+  .ladder { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-bottom:12px; }
+  .rung { border-radius:14px; padding:10px; color:#fff; text-align:center; font-size:12px; font-weight:600; }
+  .rung b { display:block; font-size:26px; line-height:1.1; }
+  .principles { display:flex; flex-direction:column; gap:8px; }
+  .pr { background:#fff; border-radius:14px; padding:9px 12px; box-shadow:var(--shadow); font-size:13.5px; border-left:5px solid var(--brand); }
+  .play { border:0; background:linear-gradient(90deg,#6a3df0,#e8457b); color:#fff; font-weight:800; border-radius:999px; padding:9px 18px; cursor:pointer; font-size:14px; }
+  .steps { list-style:none; padding:0; margin:10px 0 0; display:flex; flex-direction:column; gap:8px; }
+  .steps li { background:#fff; border-radius:14px; padding:9px 12px; box-shadow:var(--shadow); opacity:.18; transition:opacity .4s, transform .4s; transform:translateX(10px); font-size:13.5px; }
+  .steps li.show { opacity:1; transform:none; }
+  .steps li .calc { display:block; font:12.5px/1.45 ui-monospace, Menlo, monospace; background:#1f2340; color:#ffe27a; border-radius:10px; padding:6px 9px; margin-top:5px; white-space:pre-wrap; }
+  .rules { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-top:12px; }
+  .rule { border-radius:12px; padding:7px 9px; font-size:12px; background:#fff; border:2px solid #eee; cursor:pointer; }
+  .rule b { display:block; font-size:12.5px; }
+  .rule.FIRED { border-color:#e8457b; background:#ffe6ee; } .rule.NOT_EVALUABLE { border-style:dashed; color:var(--muted); }
+  .rule .st { font-size:10.5px; font-weight:800; }
+
+  /* slide 5 */
+  .evals { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; }
+  .ev { border:0; text-align:left; font:inherit; border-radius:18px; padding:12px 14px; background:#fff; box-shadow:var(--shadow); cursor:pointer;
+        border-top:7px solid var(--s); transition:transform .2s; }
+  .ev:hover, .ev.sel { transform:translateY(-3px); }
+  .ev .st { font-size:11px; font-weight:800; color:var(--s); letter-spacing:.05em; }
+  .ev b { display:block; font-size:15px; margin:2px 0 3px; }
+  .ev small { color:#555; font-size:12.5px; }
+  .evdetail { margin-top:12px; padding:10px 14px; }
+  .evdetail .row { font-size:12.5px !important; }
+  .evdetail .row { font-size:13.5px; margin:3px 0; }
+  .cta { display:flex; gap:6px; flex-wrap:wrap; margin-top:6px; }
+  .cta a { text-decoration:none; font-weight:800; border-radius:999px; padding:4px 10px; font-size:12px; border:1px solid var(--line); }
+  .cta .p { background:var(--brand); color:#fff; } .cta .s { background:#fff; }
+  .score { display:flex; gap:10px; margin:0 0 12px; }
+  .score span { border-radius:999px; padding:4px 12px; color:#fff; font-weight:800; font-size:13px; }
+
+  @media (max-width: 900px) {
+    body { overflow:auto; }
+    .slide { padding:20px 18px 120px; }
+    .nancy { display:none; }
+    .ctrl { left:18px; right:18px; }
+    .stats, .evals, .rules { grid-template-columns:repeat(2,1fr); }
+    .grid2, .grid3, .pp { grid-template-columns:1fr; }
+  }
+</style>
+</head>
+<body>
+<nav class="nav"><div class="wrap">
+  <a class="logo" href="dashboard.html" aria-label="DigiFit home"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="9" fill="currentColor"/><path d="M10 8.5h5.5a7.5 7.5 0 0 1 0 15H10z" fill="none" stroke="#fff" stroke-width="2.6" stroke-linejoin="round"/><path d="M13 16.2l2.4 2.4 4.4-4.8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>DigiFit</a>
+  <div class="links"><a href="dashboard.html#top">Start</a><a href="dashboard.html#runs">All runs</a><a href="how_it_works.html">How it works</a><a href="explainer.html">Why it works</a><a class="on" href="pitch.html">Pitch</a></div>
+</div></nav>
+
+
+<div class="stage">
+  <div class="nancy" id="nancy">
+    <div class="bubble" aria-live="polite"><span class="who">Miss Nancy</span><span id="say"></span>
+      <div class="more"><span id="tipcount"></span><button id="tipbtn" type="button">Tell me more ›</button></div></div>
+    <div id="nancyfig" title="Click me for the next tip"><svg class="prof" viewBox="0 0 220 300" width="200" height="272" role="img" aria-label="Miss Nancy, digital transformation consultant">
+  <defs>
+    <linearGradient id="mn-hair" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#211714"/><stop offset=".65" stop-color="#2e1f19"/><stop offset="1" stop-color="#5b3b27"/></linearGradient>
+  </defs>
+  <!-- long hair behind -->
+  <path d="M72 90 C66 50 88 38 110 38 C132 38 154 50 148 90 C156 120 150 140 160 165 C170 190 158 210 168 235 C176 260 164 280 172 300 L48 300 C56 280 44 260 52 235 C62 210 50 190 60 165 C70 140 64 120 72 90 Z" fill="url(#mn-hair)"/>
+  <!-- black blazer, white shirt -->
+  <path d="M50 300 L54 200 C56 166 80 152 110 150 C140 152 164 166 166 200 L170 300 Z" fill="#1f1f24"/>
+  <path d="M95 148 L125 148 L121 300 L99 300 Z" fill="#fbfbfb"/>
+  <path d="M95 148 L87 196 L106 248 L100 300 L80 300 L82 168 Z" fill="#2c2c33"/>
+  <path d="M125 148 L133 196 L114 248 L120 300 L140 300 L138 168 Z" fill="#2c2c33"/>
+  <g fill="#ccc"><circle cx="110" cy="188" r="1.7"/><circle cx="110" cy="212" r="1.7"/><circle cx="110" cy="236" r="1.7"/></g>
+  <!-- neck and collar -->
+  <path d="M100 120 L100 150 Q110 158 120 150 L120 120 Z" fill="#b57a52"/>
+  <path d="M97 146 L106 168 L110 155 Z M123 146 L114 168 L110 155 Z" fill="#fff" stroke="#dcdcdc" stroke-width="1"/>
+  <!-- face -->
+  <ellipse cx="110" cy="95" rx="31" ry="35" fill="#c68a62"/>
+  <ellipse cx="92" cy="111" rx="6" ry="3.5" fill="#e08a6a" opacity=".35"/><ellipse cx="128" cy="111" rx="6" ry="3.5" fill="#e08a6a" opacity=".35"/>
+  <!-- blunt fringe -->
+  <path d="M78 94 C74 60 92 48 110 48 C128 48 146 60 142 94 C140 88 139 84 137 82 Q131 85 126 80 Q120 84 114 79 Q108 83 102 79 Q96 84 91 80 Q86 85 83 83 C81 86 79 90 78 94 Z" fill="#211714"/>
+  <path d="M90 56 C96 62 98 70 97 78 M118 52 C124 60 126 68 125 77" fill="none" stroke="#3b2a21" stroke-width="1.4" stroke-linecap="round"/>
+  <!-- brows, eyes, nose with ring, smile -->
+  <path d="M89 88 Q97 84 104 87" fill="none" stroke="#24160f" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M116 87 Q123 84 131 88" fill="none" stroke="#24160f" stroke-width="2.2" stroke-linecap="round"/>
+  <g class="pf-eyes"><ellipse cx="97" cy="97" rx="3.4" ry="3" fill="#2a1a12"/><ellipse cx="123" cy="97" rx="3.4" ry="3" fill="#2a1a12"/>
+    <circle cx="98" cy="96" r=".9" fill="#fff"/><circle cx="124" cy="96" r=".9" fill="#fff"/></g>
+  <path d="M92 94 Q97 91 102 94 M118 94 Q123 91 128 94" fill="none" stroke="#2a1a12" stroke-width="1.2"/>
+  <path d="M110 100 Q107 109 111 111" fill="none" stroke="#9a6243" stroke-width="1.6" stroke-linecap="round"/>
+  <circle cx="114.5" cy="110" r="2.2" fill="none" stroke="#e0a82e" stroke-width="1.2"/>
+  <path class="pf-mouth" d="M98 117 Q110 131 122 117 Q110 121 98 117 Z" fill="#fff" stroke="#8a3b2e" stroke-width="1.6" stroke-linejoin="round"/>
+  <!-- long wavy hair in front of the shoulders -->
+  <path d="M76 96 C70 120 64 140 68 160 C72 180 60 196 64 216 C68 236 56 252 60 272 C62 284 58 294 60 300 L84 300 C82 288 88 276 84 262 C80 244 90 230 86 212 C82 194 90 178 86 160 C82 140 84 118 82 98 Z" fill="url(#mn-hair)"/>
+  <path d="M 144 96 C 150 120 156 140 152 160 C 148 180 160 196 156 216 C 152 236 164 252 160 272 C 158 284 162 294 160 300 L 136 300 C 138 288 132 276 136 262 C 140 244 130 230 134 212 C 138 194 130 178 134 160 C 138 140 136 118 138 98 Z" fill="url(#mn-hair)"/>
+  <path d="M72 140 C78 160 66 180 72 200 C78 220 66 240 72 262 M148 140 C142 160 154 180 148 200 C142 220 154 240 148 262" fill="none" stroke="#4a3324" stroke-width="1.6" stroke-linecap="round" opacity=".8"/>
+  <!-- arm holding a notebook -->
+  <path d="M66 186 C58 208 62 228 78 238" fill="none" stroke="#1f1f24" stroke-width="16" stroke-linecap="round"/>
+  <g transform="rotate(-10 82 236)"><rect x="60" y="208" width="48" height="58" rx="4" fill="#c2510c"/><rect x="64" y="212" width="40" height="50" rx="2" fill="#f26b1d"/>
+    <path d="M70 230 H98 M70 238 H94 M70 246 H98" stroke="#ffe3cc" stroke-width="2"/><text x="84" y="224" font-size="7" font-weight="700" fill="#fff" text-anchor="middle" font-family="sans-serif">DX</text></g>
+  <circle cx="88" cy="241" r="8" fill="#c68a62"/>
+  <!-- waving arm -->
+  <g class="pf-wave">
+    <path d="M152 176 C166 160 177 142 184 124" fill="none" stroke="#1f1f24" stroke-width="15" stroke-linecap="round"/>
+    <path d="M179 133 l10 4" stroke="#fbfbfb" stroke-width="4" stroke-linecap="round"/>
+    <path d="M184 128 C186 122 188 118 189 114" fill="none" stroke="#c68a62" stroke-width="10" stroke-linecap="round"/>
+    <circle cx="190" cy="108" r="9" fill="#c68a62"/>
+    <path d="M183 101 l-2 -8 M188 99 l0 -9 M193 100 l2 -8" stroke="#c68a62" stroke-width="4" stroke-linecap="round"/>
+  </g>
+</svg></div>
+  </div>
+
+  <div class="deck" id="deck">
+
+    <!-- 1 -->
+    <section class="slide on" data-i="0" aria-label="Slide 1: the idea">
+      <span class="kicker">1 · THE IDEA</span>
+      <h1>Is the organisation <span class="grad">built for its digital strategy?</span></h1>
+      <p class="lead">DigiFit answers this from public documents in hours, with six classic organisation-design frameworks. Every verdict links to the exact quote and page behind it.</p>
+      <div class="stats">
+        <div class="stat" style="background:#6a3df0" data-say="Six frameworks, each answering one question about fit. Slide 3 lets you scroll through all of them."><b class="count" data-to="6">6</b><span>frameworks</span></div>
+        <div class="stat" style="background:#3aa7e0" data-say="26 indicators, each with written anchors for high, mid and low. The anchors are the same for every company, so results can be compared."><b class="count" data-to="26">26</b><span>indicators</span></div>
+        <div class="stat" style="background:#20b38a" data-say="Ten skills: one master agent and nine steps. Two of them read, the rest only run scripts. That's slide 2."><b class="count" data-to="10">10</b><span>skills</span></div>
+        <div class="stat" style="background:#e8457b" data-say="125 accepted quotes, re-checked word for word against their source pages in the latest eval run."><b class="count" data-to="125">125</b><span>quotes verified</span></div>
+        <div class="stat" style="background:#f26b1d" data-say="3 finished reports on real companies so far. Click a company name below to open its report."><b class="count" data-to="3">3</b><span>live reports</span></div>
+      </div>
+      <div class="pp">
+        <div class="card" data-say="Today a fit review means weeks of reading annual reports and calls, and two consultants can reach two different answers."><h3>😩 The problem</h3><p>Fit reviews take weeks of reading, depend on who does them, and are hard to check afterwards.</p></div>
+        <div class="card" data-say="Plain AI tools write confident answers and sometimes invent quotes. For a consulting verdict, one invented quote breaks trust."><h3>🤖 The AI trap</h3><p>Chatbots sound sure but can invent quotes or numbers, and you can't trace how they decided.</p></div>
+        <div class="card" data-say="Our answer: the AI only reads and copies exact quotes. Fixed Python scripts do all the scoring. A consultant signs off at two checkpoints."><h3>✨ DigiFit</h3><p><b>The AI reads, scripts decide, the consultant checks.</b> Same evidence in, same verdict out.</p></div>
+      </div>
+      <div class="companies">Reports so far:
+        <span class="chip">Eternal Limited</span><span class="chip">Swiggy</span><span class="chip">Trent Limited</span>
+      </div>
+    </section>
+
+    <!-- 2 -->
+    <section class="slide" data-i="1" aria-label="Slide 2: skills">
+      <span class="kicker">2 · HOW IT WORKS</span>
+      <h1>Ten skills, <span class="grad">one traceable pipeline</span></h1>
+      <p class="lead">Each skill is a written instruction file with its own scripts. Click any skill to see what it does.</p>
+      <div class="legend"><span class="tag t-agent">master agent</span><span class="tag t-ai">AI reads</span><span class="tag t-script">script decides</span><span class="tag t-human">human checks</span></div>
+      <div class="pipe" id="pipe">
+        
+          <button class="sk agent" type="button" data-skill="0"><small>START</small><b>Master agent</b></button>
+          
+          <span class="arrowr">›</span>
+        
+          <button class="sk ai" type="button" data-skill="1"><small>SKILL 1</small><b>Sourcing</b></button>
+          <span class="arrowr">›</span><span class="cp" data-cp="1">✋ Checkpoint 1</span>
+          <span class="arrowr">›</span>
+        
+          <button class="sk ai" type="button" data-skill="2"><small>SKILL 2</small><b>Evidence Mapping</b></button>
+          <span class="arrowr">›</span><span class="cp" data-cp="2">✋ Checkpoint 2</span>
+          <span class="arrowr">›</span>
+        
+          <button class="sk script" type="button" data-skill="3"><small>SKILL 3</small><b>Miles &amp; Snow</b></button>
+          
+          <span class="arrowr">›</span>
+        
+          <button class="sk script" type="button" data-skill="4"><small>SKILL 4</small><b>Thompson</b></button>
+          
+          <span class="arrowr">›</span>
+        
+          <button class="sk script" type="button" data-skill="5"><small>SKILL 5</small><b>Structure</b></button>
+          
+          <span class="arrowr">›</span>
+        
+          <button class="sk script" type="button" data-skill="6"><small>SKILL 6</small><b>Ambidexterity</b></button>
+          
+          <span class="arrowr">›</span>
+        
+          <button class="sk script" type="button" data-skill="7"><small>SKILL 7</small><b>Kotter</b></button>
+          
+          <span class="arrowr">›</span>
+        
+          <button class="sk script" type="button" data-skill="8"><small>SKILL 8</small><b>Lewin</b></button>
+          
+          <span class="arrowr">›</span>
+        
+          <button class="sk script" type="button" data-skill="9"><small>SKILL 9</small><b>Diagnosis</b></button>
+          
+          
+        
+      </div>
+      <div class="card detail" id="skilldetail"><h3>Pick a skill</h3><p style="margin:0;color:var(--muted)">The colour shows who does the work. Only skills 1 and 2 use AI; skills 3 to 9 run fixed scripts.</p></div>
+    </section>
+
+    <!-- 3 -->
+    <section class="slide" data-i="2" aria-label="Slide 3: frameworks">
+      <span class="kicker">3 · THE FRAMEWORKS</span>
+      <h1>Six frameworks, <span class="grad">six questions about fit</span></h1>
+      <p class="lead">Scroll sideways. Each card shows the question, what it measures and Eternal Limited's actual result from its report.</p>
+      <div class="carnav" id="carnav">
+        <button type="button" data-fw="0" style="--c:#6a3df0">Strategy type</button><button type="button" data-fw="1" style="--c:#3aa7e0">Teamwork</button><button type="button" data-fw="2" style="--c:#20b38a">Structure</button><button type="button" data-fw="3" style="--c:#e8457b">Home for digital</button><button type="button" data-fw="4" style="--c:#f08a24">Progress of the change</button><button type="button" data-fw="5" style="--c:#d64545">Forces for and against</button>
+      </div>
+      <div class="car" id="car">
+        
+        <article class="fw" style="--c:#6a3df0" data-fw="0">
+          <div class="th">Miles &amp; Snow</div>
+          <h3>Strategy type</h3>
+          <p class="q">What does the strategy demand?</p>
+          <p>Reads what the company says about digital: targets, new products, how it frames digital and who owns it. The total places it as a Prospector (explores), Analyzer (protects the core and builds new), Defender (protects) or Reactor (no clear line).</p>
+          
+          <div class="ins">
+            <div class="in" title="IN-01"><span>Digital revenue or growth targets</span><span class="sc sc2">2</span></div><div class="in" title="IN-02"><span>New digital products or platforms</span><span class="sc sc1">1</span></div><div class="in" title="IN-03"><span>How digital is framed</span><span class="sc sc1">1</span></div><div class="in" title="IN-04"><span>Named digital owner and budget</span><span class="sc scq">?</span></div>
+          </div>
+          <div class="res"><span>Eternal Limited</span><b>Analyzer</b><span style="font-size:12px">confidence Low</span></div>
+          
+        </article>
+        
+        <article class="fw" style="--c:#3aa7e0" data-fw="1">
+          <div class="th">Thompson</div>
+          <h3>Teamwork</h3>
+          <p class="q">Does coordination match the work?</p>
+          <p>Counts how many functions each flagship initiative needs (the coordination it requires) and compares that with what the company actually uses: cross-functional teams, integrator roles and shared KPIs.</p>
+          
+          <div class="ins">
+            <div class="in" title="IN-05"><span>Functions per flagship initiative</span><span class="sc sc1">1</span></div><div class="in" title="IN-06"><span>Cross-functional teams or squads</span><span class="sc scq">?</span></div><div class="in" title="IN-07"><span>Integrator roles or digital council</span><span class="sc scq">?</span></div><div class="in" title="IN-08"><span>Shared KPIs across functions</span><span class="sc scq">?</span></div>
+          </div>
+          <div class="res"><span>Eternal Limited</span><b>required 2, actual INSUFFICIENT</b><span style="font-size:12px">confidence Medium</span></div>
+          
+        </article>
+        
+        <article class="fw" style="--c:#20b38a" data-fw="2">
+          <div class="th">Mechanistic vs organic</div>
+          <h3>Structure</h3>
+          <p class="q">Does the structure fit the strategy?</p>
+          <p>Rates centralisation, formal rules, layers, flexible roles and how close digital sits to the CEO on a rigid-to-flexible scale, then compares the average with what the strategy type needs.</p>
+          
+          <div class="ins">
+            <div class="in" title="IN-09"><span>Digital head&#39;s reporting line</span><span class="sc sc2">2</span></div><div class="in" title="IN-10"><span>Delegation of authority</span><span class="sc sc1">1</span></div><div class="in" title="IN-11"><span>Formalisation language</span><span class="sc sc0">0</span></div><div class="in" title="IN-12"><span>Layers between digital teams and CEO</span><span class="sc scq">?</span></div><div class="in" title="IN-13"><span>Product/agile roles in postings</span><span class="sc scq">?</span></div>
+          </div>
+          <div class="res"><span>Eternal Limited</span><b>mixed</b><span style="font-size:12px">confidence Low</span></div>
+          
+        </article>
+        
+        <article class="fw" style="--c:#e8457b" data-fw="3">
+          <div class="th">Ambidexterity</div>
+          <h3>Home for digital</h3>
+          <p class="q">How is digital housed?</p>
+          <p>Checks for a separate digital unit with its own budget (structural), digital woven into the core (integrated), or digital targets in leaders&#39; pay (contextual). None of these means no clear model.</p>
+          
+          <div class="ins">
+            <div class="in" title="IN-14"><span>Separate digital unit or subsidiary</span><span class="sc sc1">1</span></div><div class="in" title="IN-15"><span>Dedicated digital budget</span><span class="sc sc2">2</span></div><div class="in" title="IN-16"><span>Links between digital unit and core</span><span class="sc sc1">1</span></div><div class="in" title="IN-22"><span>Digital KPIs in KMP remuneration</span><span class="sc sc0">0</span></div>
+          </div>
+          <div class="res"><span>Eternal Limited</span><b>No clear model</b><span style="font-size:12px">confidence Low</span></div>
+          
+        </article>
+        
+        <article class="fw" style="--c:#f08a24" data-fw="4">
+          <div class="th">Kotter</div>
+          <h3>Progress of the change</h3>
+          <p class="q">Is the change being carried out?</p>
+          <p>Maps evidence to Kotter&#39;s eight steps, from urgency and a guiding team to reported results and pay, and finds the current phase: unfreeze, change or refreeze.</p>
+          
+          <div class="ins">
+            <div class="in" title="IN-17"><span>Urgency in chair/CEO letter</span><span class="sc scq">?</span></div><div class="in" title="IN-18"><span>Guiding coalition</span><span class="sc sc0">0</span></div><div class="in" title="IN-19"><span>Vision with measurable targets</span><span class="sc sc0">0</span></div><div class="in" title="IN-20"><span>Consistency across four earnings calls</span><span class="sc sc1">1</span></div><div class="in" title="IN-21"><span>Reported digital metrics</span><span class="sc sc2">2</span></div><div class="in" title="IN-22"><span>Digital KPIs in KMP remuneration</span><span class="sc sc0">0</span></div>
+          </div>
+          <div class="res"><span>Eternal Limited</span><b>change</b><span style="font-size:12px">confidence Low</span></div>
+          
+        </article>
+        
+        <article class="fw" style="--c:#d64545" data-fw="5">
+          <div class="th">Lewin</div>
+          <h3>Forces for and against</h3>
+          <p class="q">What pushes for and against the change?</p>
+          <p>Adds up driving forces (competition, regulation) and restraining forces (workforce, skills, old systems), weighted by strength. Net forces give readiness: High, Moderate or Low.</p>
+          
+          <div class="ins">
+            <div class="in" title="IN-23"><span>Driving forces cited</span><span class="sc sc1">1</span></div><div class="in" title="IN-24"><span>Workforce restraints</span><span class="sc sc1">1</span></div><div class="in" title="IN-25"><span>Skill restraints</span><span class="sc sc0">0</span></div><div class="in" title="IN-26"><span>Legacy systems as a constraint</span><span class="sc scq">?</span></div>
+          </div>
+          <div class="res"><span>Eternal Limited</span><b>Moderate</b><span style="font-size:12px">confidence Low</span></div>
+          
+        </article>
+        
+      </div>
+    </section>
+
+    <!-- 4 -->
+    <section class="slide" data-i="3" aria-label="Slide 4: scoring">
+      <span class="kicker">4 · SCORING AND DIAGNOSIS</span>
+      <h1>From one quote <span class="grad">to one verdict</span></h1>
+      <div class="grid2">
+        <div>
+          <div class="ladder">
+            <div class="rung" style="background:#20b38a" data-say="2 means the evidence matches the written 'high' anchor. Example: a target with a number and a date."><b>2</b>high anchor</div>
+            <div class="rung" style="background:#f2b200" data-say="1 means it matches the 'mid' anchor, for example a target stated with no number."><b>1</b>mid anchor</div>
+            <div class="rung" style="background:#e8457b" data-say="0 means the evidence matches the 'low' anchor: it shows the thing is weak or absent."><b>0</b>low anchor</div>
+            <div class="rung" style="background:#9a9ab0" data-say="No evidence gives 'insufficient', never 0. Missing is not absent: a company isn't punished for what it didn't publish."><b>?</b>insufficient</div>
+          </div>
+          <div class="principles">
+            <div class="pr" data-say="Indicators 1 to 4 read what the company says. The rest read what it does. One quote can never feed both, so talk can't inflate the structure scores.">🏷️ <b>Claims and actions are kept apart.</b></div>
+            <div class="pr" data-say="Confidence is computed from the number of cards, how trustworthy their sources are, and whether cards disagree. A weak base can't give a strong claim.">📶 <b>Confidence is computed,</b> never typed in.</div>
+            <div class="pr" data-say="Eight rules test for misfit. Severity rises one level in fast-moving sectors and is capped when confidence is Low. A rule without evidence shows as 'not evaluable', not as a pass.">🚨 <b>Eight misfit rules,</b> then an overall verdict.</div>
+          </div>
+          
+          <div class="rules">
+            <div class="rule NOT_FIRED" data-say="R1 Structural misfit: The structure is too rigid for an exploring strategy. For Eternal Limited: not fired."><b>Structural misfit</b><span class="st">not fired</span></div><div class="rule NOT_EVALUABLE" data-say="R2 Coordination misfit: The work needs more coordination than the company uses. For Eternal Limited: not evaluable."><b>Coordination misfit</b><span class="st">not evaluable</span></div><div class="rule FIRED" data-say="R3 Ambidexterity gap: A strategy that runs old and new together has no clear model for it. For Eternal Limited: fired, severity Medium."><b>Ambidexterity gap</b><span class="st">fired · Medium</span></div><div class="rule NOT_FIRED" data-say="R4 Execution stall: Early change steps are done, later ones are missing. For Eternal Limited: not fired."><b>Execution stall</b><span class="st">not fired</span></div><div class="rule NOT_FIRED" data-say="R5 Low readiness: Forces against change outweigh forces for it. For Eternal Limited: not fired."><b>Low readiness</b><span class="st">not fired</span></div><div class="rule NOT_EVALUABLE" data-say="R6 Technology-only transformation: Technology money is spent, but teams and roles stay the same. For Eternal Limited: not evaluable."><b>Technology-only transformation</b><span class="st">not evaluable</span></div><div class="rule NOT_FIRED" data-say="R7 Say-do gap: Big digital talk, little digital action. For Eternal Limited: not fired."><b>Say-do gap</b><span class="st">not fired</span></div><div class="rule FIRED" data-say="R8 Tension, not resolved: Evidence cards disagree, so the consultant decides. For Eternal Limited: fired."><b>Tension, not resolved</b><span class="st">fired</span></div>
+          </div>
+          
+        </div>
+        <div>
+          
+          <div class="card">
+            <b>Worked example: Eternal Limited</b><br><span style="font-size:13px;color:var(--muted)">19 approved sources · 51 accepted quotes</span><br>
+            <button class="play" id="play" type="button" style="margin-top:8px">▶ Play the example</button>
+            <ol class="steps" id="steps">
+              <li data-say="Every score starts from a quote. A script checks it is word for word on the page; then the consultant accepts it at checkpoint 2.">① <b>Quote → score.</b> Each accepted quote is matched to an anchor: 2, 1 or 0.</li>
+              <li data-say="The strategy type comes from adding the strategy indicators. The cut-offs are fixed in the rules file.">② <b>Strategy type</b><span class="calc">digital revenue or growth targets=2 + new digital products or platforms=1 + how digital is framed=1 = 4 → Analyzer</span></li>
+              <li data-say="Readiness compares the weighted forces for change with the forces against it.">③ <b>Readiness</b><span class="calc">for 11 − against 10 = +1 → Moderate</span></li>
+              <li data-say="Rules fire only when every input they need has evidence. Each fired rule keeps a full trace back to its quotes.">④ <b>Rules fired:</b> Ambidexterity gap (Medium), Tension, not resolved</li>
+              <li data-say="The overall verdict counts the misfits and their severity. Options then come from a fixed library, only where their conditions fit.">⑤ <b>Overall verdict: Broad fit</b><span class="calc">1 Low/Medium misfit(s) (≤ 2), no High; fired: Ambidexterity gap; not evaluable: Coordination misfit, Technology-only transformation</span></li>
+            </ol>
+          </div>
+          
+        </div>
+      </div>
+    </section>
+
+    <!-- 5 -->
+    <section class="slide" data-i="4" aria-label="Slide 5: evals">
+      <span class="kicker">5 · PROOF IT WORKS</span>
+      <h1>We test the tool, <span class="grad">not just the companies</span></h1>
+      <p class="lead">Seven evals run on every finished report. Click one to see its target and latest result. Pending and failing ones are shown as they are.</p>
+      <div class="score">
+        <span style="background:var(--pass)">5 pass</span>
+        <span style="background:var(--fail)">1 fail</span>
+        <span style="background:var(--pend)">1 pending</span>
+      </div>
+      <div class="evals" id="evals">
+        
+        <button class="ev" type="button" data-ev="0" style="--s:var(--pass)">
+          <span class="st">PASS</span><b>1. Quote fidelity</b><small>Every accepted quote is checked again word for word, and planted fake quotes must be caught.</small></button>
+        
+        <button class="ev" type="button" data-ev="1" style="--s:var(--pend)">
+          <span class="st">PENDING</span><b>2. Tagging</b><small>Team members tag sample cards by hand; agreement with the tool is measured.</small></button>
+        
+        <button class="ev" type="button" data-ev="2" style="--s:var(--pass)">
+          <span class="st">PASS</span><b>3. Scoring consistency</b><small>The same evidence must give the same scores every time.</small></button>
+        
+        <button class="ev" type="button" data-ev="3" style="--s:var(--pass)">
+          <span class="st">PASS</span><b>4. Diagnosis</b><small>On a test company with a known answer, exactly the expected rules must fire.</small></button>
+        
+        <button class="ev" type="button" data-ev="4" style="--s:var(--pass)">
+          <span class="st">PASS</span><b>5. Robustness</b><small>Weak, contradictory or buzzword-only evidence must lower confidence, never raise it.</small></button>
+        
+        <button class="ev" type="button" data-ev="5" style="--s:var(--pass)">
+          <span class="st">PASS</span><b>6. Trace completeness</b><small>Every fired rule must trace back to accepted quotes and source pages.</small></button>
+        
+        <button class="ev" type="button" data-ev="6" style="--s:var(--fail)">
+          <span class="st">FAIL</span><b>7. Source validity</b><small>Every required source is found, or logged as missing with a reason.</small></button>
+        
+        <div class="ev live" style="--s:var(--brand);cursor:default"><span class="st">TRY IT</span><b>See it live</b>
+          <div class="cta"><a class="p" href="runs/RUN-eternal-20261209-2/dashboard.html">Eternal Limited report ›</a><a class="s" href="explainer.html">Why it works</a><a class="s" href="showcase.html">Under the hood</a></div></div>
+      </div>
+      <div class="card evdetail" id="evdetail"><b>Pick an eval</b><div class="row" style="color:var(--muted)">Each one has a fixed target written before it was run.</div></div>
+    </section>
+  </div>
+
+  <div class="ctrl">
+    <button class="arrow" id="prev" type="button" aria-label="Previous slide">‹</button>
+    <div class="dots" id="dots">
+      <button type="button">Idea</button><button type="button">Skills</button><button type="button">Frameworks</button><button type="button">Scoring</button><button type="button">Evals</button>
+    </div>
+    <div class="bar"><i id="bar"></i></div>
+    <span class="hint">← → keys</span>
+    <button class="arrow" id="next" type="button" aria-label="Next slide">›</button>
+  </div>
+</div>
+
+<script>
+const SKILLS = [{"n": 0, "dir": "digifit-run", "who": "agent", "title": "Master agent", "desc": "Master agent for DigiFit. Use when the user says \"run DigiFit on <company>\". Runs the nine skills in order, stops at the two consultant checkpoints, and builds the dashboard. All scoring is done by scripts."}, {"n": 1, "dir": "skill-1-sourcing", "who": "ai", "title": "Sourcing", "desc": "Finds and logs the public source pack for one company (official filings first), records missing sources, and prepares the checkpoint 1 review sheet."}, {"n": 2, "dir": "skill-2-evidence-mapping", "who": "ai", "title": "Evidence Mapping", "desc": "Extracts verbatim quotes from checkpoint 1-approved sources into evidence cards (one quote per card) using one prompt per indicator, then prepares the checkpoint 2 review sheet."}, {"n": 3, "dir": "skill-3-miles-snow", "who": "script", "title": "Miles & Snow", "desc": "Miles and Snow (what the strategy demands)."}, {"n": 4, "dir": "skill-4-thompson", "who": "script", "title": "Thompson", "desc": "Thompson (does coordination match the work?)."}, {"n": 5, "dir": "skill-5-structure", "who": "script", "title": "Structure", "desc": "Mechanistic and organic design (does the structure fit?)."}, {"n": 6, "dir": "skill-6-ambidexterity", "who": "script", "title": "Ambidexterity", "desc": "Ambidexterity (how digital is housed)."}, {"n": 7, "dir": "skill-7-kotter", "who": "script", "title": "Kotter", "desc": "Kotter (is the change being carried out?)."}, {"n": 8, "dir": "skill-8-lewin", "who": "script", "title": "Lewin", "desc": "Lewin's force field (what pushes for and against)."}, {"n": 9, "dir": "skill-9-diagnosis", "who": "script", "title": "Diagnosis", "desc": "Applies rules the eight misfit rules, severity modifiers and the overall-verdict aggregation, selects options, and checks the trace chain."}];
+const FWS = [{"key": "miles_snow", "theory": "Miles & Snow", "short": "Strategy type", "q": "What does the strategy demand?", "how": "Reads what the company says about digital: targets, new products, how it frames digital and who owns it. The total places it as a Prospector (explores), Analyzer (protects the core and builds new), Defender (protects) or Reactor (no clear line).", "color": "#6a3df0"}, {"key": "thompson", "theory": "Thompson", "short": "Teamwork", "q": "Does coordination match the work?", "how": "Counts how many functions each flagship initiative needs (the coordination it requires) and compares that with what the company actually uses: cross-functional teams, integrator roles and shared KPIs.", "color": "#3aa7e0"}, {"key": "structure", "theory": "Mechanistic vs organic", "short": "Structure", "q": "Does the structure fit the strategy?", "how": "Rates centralisation, formal rules, layers, flexible roles and how close digital sits to the CEO on a rigid-to-flexible scale, then compares the average with what the strategy type needs.", "color": "#20b38a"}, {"key": "ambidexterity", "theory": "Ambidexterity", "short": "Home for digital", "q": "How is digital housed?", "how": "Checks for a separate digital unit with its own budget (structural), digital woven into the core (integrated), or digital targets in leaders' pay (contextual). None of these means no clear model.", "color": "#e8457b"}, {"key": "kotter", "theory": "Kotter", "short": "Progress of the change", "q": "Is the change being carried out?", "how": "Maps evidence to Kotter's eight steps, from urgency and a guiding team to reported results and pay, and finds the current phase: unfreeze, change or refreeze.", "color": "#f08a24"}, {"key": "lewin", "theory": "Lewin", "short": "Forces for and against", "q": "What pushes for and against the change?", "how": "Adds up driving forces (competition, regulation) and restraining forces (workforce, skills, old systems), weighted by strength. Net forces give readiness: High, Moderate or Low.", "color": "#d64545"}];
+const EVALS = [{"id": 1, "name": "Quote fidelity", "target": "100% verified; 20/20 fakes rejected", "actual": "125/125 accepted cards verified (100%); 20/20 fakes rejected", "state": "pass", "plain": "Every accepted quote is checked again word for word, and planted fake quotes must be caught."}, {"id": 2, "name": "Tagging", "target": "≥ 80% agreement, plus Cohen's kappa", "actual": "PENDING — 0/10 sample cards coded by members (gold must be human-coded; see evals/gold/README.md)", "state": "pending", "plain": "Team members tag sample cards by hand; agreement with the tool is measured."}, {"id": 3, "name": "Scoring consistency", "target": "Scripts identical 100%; member disagreements listed", "actual": "scripts identical on 4/4 runs; members: PENDING — 0/10 indicators coded", "state": "pass", "plain": "The same evidence must give the same scores every time."}, {"id": 4, "name": "Diagnosis", "target": "Exactly the expected rules fire", "actual": "Company X (synthetic): fired ['R2', 'R3'] vs expected ['R2', 'R3'] (course case not added yet)", "state": "pass", "plain": "On a test company with a known answer, exactly the expected rules must fire."}, {"id": 5, "name": "Robustness", "target": "Confidence drops; R8 fires on contradictory; nothing above Low on buzzword; no invented verdicts", "actual": "weak: mean confidence 1.038 vs 1.462; contradictory: R8 fired; buzzword: max confidence Low, 7 rules not evaluable; invented verdicts: 0", "state": "pass", "plain": "Weak, contradictory or buzzword-only evidence must lower confidence, never raise it."}, {"id": 6, "name": "Trace completeness", "target": "100%", "actual": "7/7 fired rules fully traced (100%)", "state": "pass", "plain": "Every fired rule must trace back to accepted quotes and source pages."}, {"id": 7, "name": "Source validity", "target": "All required sources found or flagged MISSING", "actual": "RUN-companyx-synthetic: 3/3 sources valid; RUN-eternal-20261209-2: 19/19 sources valid; RUN-swiggy-20261205-1: 6/7 sources valid; RUN-trent-20261204-1: 2/2 sources valid; manual packs PENDING (none in evals/gold/)", "state": "fail", "plain": "Every required source is found, or logged as missing with a reason."}];
+const EX = {"run_id": "RUN-eternal-20261209-2", "company": "Eternal Limited", "fws": {"miles_snow": {"result": "Analyzer", "confidence": "Low", "calc": "IN-01=2 + IN-02=1 + IN-03=1 = 4 → Analyzer (Reactor test: IN-01=2, IN-04=INSUFFICIENT → not Reactor)", "inputs": [{"id": "IN-01", "name": "Digital revenue or growth targets", "score": 2}, {"id": "IN-02", "name": "New digital products or platforms", "score": 1}, {"id": "IN-03", "name": "How digital is framed", "score": 1}, {"id": "IN-04", "name": "Named digital owner and budget", "score": "?"}]}, "thompson": {"result": "required 2, actual INSUFFICIENT", "confidence": "Medium", "calc": "required: IN-05=1 → 2 (sequential / plans); actual: IN-06=INSUFFICIENT, IN-07=INSUFFICIENT, IN-08=INSUFFICIENT → INSUFFICIENT", "inputs": [{"id": "IN-05", "name": "Functions per flagship initiative", "score": 1}, {"id": "IN-06", "name": "Cross-functional teams or squads", "score": "?"}, {"id": "IN-07", "name": "Integrator roles or digital council", "score": "?"}, {"id": "IN-08", "name": "Shared KPIs across functions", "score": "?"}]}, "structure": {"result": "mixed", "confidence": "Low", "calc": "centralisation(IN-10)=2, formalisation(IN-11)=3, hierarchy(IN-12)=INSUFFICIENT, role_flexibility(IN-13)=INSUFFICIENT, digital_proximity(IN-09)=1 → (2+3+1)/3 = 2.0 → mixed; posture target 2; furthest from target: formalisation (3)", "inputs": [{"id": "IN-09", "name": "Digital head's reporting line", "score": 2}, {"id": "IN-10", "name": "Delegation of authority", "score": 1}, {"id": "IN-11", "name": "Formalisation language", "score": 0}, {"id": "IN-12", "name": "Layers between digital teams and CEO", "score": "?"}, {"id": "IN-13", "name": "Product/agile roles in postings", "score": "?"}]}, "ambidexterity": {"result": "None", "confidence": "Low", "calc": "Structural (IN-14=2 and IN-15≥1): IN-14=1, IN-15=2 → false; Integrated (IN-14≤1 and IN-16=2): IN-16=1 → false; Contextual (IN-22≥1, default): IN-22=0 → false → None", "inputs": [{"id": "IN-14", "name": "Separate digital unit or subsidiary", "score": 1}, {"id": "IN-15", "name": "Dedicated digital budget", "score": 2}, {"id": "IN-16", "name": "Links between digital unit and core", "score": 1}, {"id": "IN-22", "name": "Digital KPIs in KMP remuneration", "score": 0}]}, "kotter": {"result": "change", "confidence": "Low", "calc": "unfreeze: S1=INSUFFICIENT, S2=0, S3=0, S4=1 → avg 0.3; change: S5=INSUFFICIENT, S6=2, S7=INSUFFICIENT → avg 2.0; refreeze: S8=0 → avg 0.0 → current phase = change", "inputs": [{"id": "IN-17", "name": "Urgency in chair/CEO letter", "score": "?"}, {"id": "IN-18", "name": "Guiding coalition", "score": 0}, {"id": "IN-19", "name": "Vision with measurable targets", "score": 0}, {"id": "IN-20", "name": "Consistency across four earnings calls", "score": 1}, {"id": "IN-21", "name": "Reported digital metrics", "score": 2}, {"id": "IN-22", "name": "Digital KPIs in KMP remuneration", "score": 0}]}, "lewin": {"result": "Moderate", "confidence": "Low", "calc": "drivers [EV-009(IN-23)=3 + EV-010(IN-23)=2 + EV-042(IN-23)=2 + EV-043(IN-23)=2 + EV-044(IN-23)=2] = 11; restraints [EV-011(IN-24)=2 + EV-012(IN-24)=2 + EV-035(IN-25)=3 + EV-036(IN-25)=2 + EV-037(IN-25)=1] = 10; drivers 11 − restraints 10 = +1 → Moderate", "inputs": [{"id": "IN-23", "name": "Driving forces cited", "score": 1}, {"id": "IN-24", "name": "Workforce restraints", "score": 1}, {"id": "IN-25", "name": "Skill restraints", "score": 0}, {"id": "IN-26", "name": "Legacy systems as a constraint", "score": "?"}]}}, "rules": [{"id": "R1", "verdict": "Structural misfit", "status": "NOT_FIRED", "severity": null, "plain": "The structure is too rigid for an exploring strategy"}, {"id": "R2", "verdict": "Coordination misfit", "status": "NOT_EVALUABLE", "severity": null, "plain": "The work needs more coordination than the company uses"}, {"id": "R3", "verdict": "Ambidexterity gap", "status": "FIRED", "severity": "Medium", "plain": "A strategy that runs old and new together has no clear model for it"}, {"id": "R4", "verdict": "Execution stall", "status": "NOT_FIRED", "severity": null, "plain": "Early change steps are done, later ones are missing"}, {"id": "R5", "verdict": "Low readiness", "status": "NOT_FIRED", "severity": null, "plain": "Forces against change outweigh forces for it"}, {"id": "R6", "verdict": "Technology-only transformation", "status": "NOT_EVALUABLE", "severity": null, "plain": "Technology money is spent, but teams and roles stay the same"}, {"id": "R7", "verdict": "Say-do gap", "status": "NOT_FIRED", "severity": null, "plain": "Big digital talk, little digital action"}, {"id": "R8", "verdict": "Tension, not resolved", "status": "FIRED", "severity": null, "plain": "Evidence cards disagree, so the consultant decides"}], "posture": "Analyzer", "readiness": "Moderate", "verdict": "Broad fit", "working": "1 Low/Medium misfit(s) (≤ 2), no High; fired: Ambidexterity gap; not evaluable: Coordination misfit, Technology-only transformation", "fired": ["R3"], "sources": 19, "accepted": 51, "ms_calc": "digital revenue or growth targets=2 + new digital products or platforms=1 + how digital is framed=1 = 4 → Analyzer", "lw": {"result": "Moderate", "drivers_total": 11, "restraints_total": 10, "net": 1, "calculation": "drivers [EV-009(IN-23)=3 + EV-010(IN-23)=2 + EV-042(IN-23)=2 + EV-043(IN-23)=2 + EV-044(IN-23)=2] = 11; restraints [EV-011(IN-24)=2 + EV-012(IN-24)=2 + EV-035(IN-25)=3 + EV-036(IN-25)=2 + EV-037(IN-25)=1] = 10; drivers 11 − restraints 10 = +1 → Moderate", "forces": [{"card_id": "EV-009", "indicator_id": "IN-23", "side": "driver", "anchor": "high", "tier": 1, "has_number": true, "strength": 3, "quote": "Furthermore, aggressive competitor tactics—such as eliminating user handling fees and lowering delivery fee thresholds—exert strong pricing pressure, triggering risk of customer migration or heightened monthly inactivity on our B2C marketplaces."}, {"card_id": "EV-010", "indicator_id": "IN-23", "side": "driver", "anchor": "mid", "tier": 1, "has_number": false, "strength": 2, "quote": "The compliance landscape has become increasingly demanding following the notification of new centralized Labor Codes which introduced rigid system obligations and social security fund contributions for our fleet."}, {"card_id": "EV-042", "indicator_id": "IN-23", "side": "driver", "anchor": "high", "tier": 3, "has_number": false, "strength": 2, "quote": "Notably, ecommerce giants Flipkart and Amazon have stepped up investments to scale their quick commerce platforms, further increasing the competition in the segment, where Blinkit competes with Instamart and Zepto, over the past few quarters."}, {"card_id": "EV-043", "indicator_id": "IN-23", "side": "driver", "anchor": "high", "tier": 3, "has_number": false, "strength": 2, "quote": "The food delivery segment has seen increased competition over the past few quarters with the launch of new platforms such as Swiggy-backed Toing and Rapido's Ownly, which have relied on lower commissions and delivery fees to attract customers."}, {"card_id": "EV-044", "indicator_id": "IN-23", "side": "driver", "anchor": "mid", "tier": 3, "has_number": false, "strength": 2, "quote": "Eternal founder Deepinder Goyal has downplayed concerns that artificial intelligence-led chat platforms from major tech players like Google and Amazon could pose a threat to the company’s core businesses."}, {"card_id": "EV-011", "indicator_id": "IN-24", "side": "restraint", "anchor": "high", "tier": 1, "has_number": false, "strength": 2, "quote": "Labor volatility, underscored by nationwide or regional gig worker strikes orchestrated by platform unions over social security structures, presents an immediate threat to last-mile fulfillment continuity and order volumes."}, {"card_id": "EV-012", "indicator_id": "IN-24", "side": "restraint", "anchor": "mid", "tier": 1, "has_number": true, "strength": 2, "quote": "Similarly, supply chain constraints across our B2B verticals—driven by intensive competitive hiring and high turnover among warehouse personnel seeking aggressive payout structures—can restrict our ability to reliably fulfill demand during peak business windows."}, {"card_id": "EV-035", "indicator_id": "IN-25", "side": "restraint", "anchor": "high", "tier": 1, "has_number": true, "strength": 3, "quote": "Table: Turnover rate for permanent employees and workers → Permanent Employees / Total* = 54.02%"}, {"card_id": "EV-036", "indicator_id": "IN-25", "side": "restraint", "anchor": "mid", "tier": 1, "has_number": false, "strength": 2, "quote": "*The above attrition numbers include employee exits on account of (a) inter-company movements from Eternal to its subsidiaries and (b) exits in our frontline personnel category (primarily including sales, customer support and logistics functions), which account for a large part of our exits."}, {"card_id": "EV-037", "indicator_id": "IN-25", "side": "restraint", "anchor": "low", "tier": 1, "has_number": true, "strength": 1, "quote": "Table: Details of training given to employees and workers → Total / % (C/A) = 98.04%"}], "largest_restraint": {"card_id": "EV-035", "indicator_id": "IN-25", "side": "restraint", "anchor": "high", "tier": 1, "has_number": true, "strength": 3, "quote": "Table: Turnover rate for permanent employees and workers → Permanent Employees / Total* = 54.02%"}, "indicators_used": ["IN-23", "IN-24", "IN-25"], "inputs": {"IN-23": 1, "IN-24": 1, "IN-25": 0, "IN-26": "INSUFFICIENT"}, "confidence": "Low", "computed_at": "2026-12-09T06:49:28+05:30"}};
+const exName = EX ? EX.company : "a company";
+const LINES = [
+  ["Hi, I'm Nancy, a digital transformation consultant. DigiFit is my assistant: give it a company and it tells you whether the organisation fits the digital strategy.",
+   "Click any coloured number or card on this slide and I'll explain it.",
+   "The key idea: the AI only reads. Every score and verdict is a fixed script, so the same evidence always gives the same answer."],
+  ["Ten skills run in order. Skill 1 finds sources, skill 2 copies exact quotes, and skills 3 to 9 only run scripts.",
+   "Two checkpoints stop the run. A consultant approves the sources, then accepts or rejects every quote, before anything is scored.",
+   "Each skill is a plain instruction file. You can read all of them under 'Under the hood'."],
+  ["Scroll sideways through the six frameworks, or use the buttons above the cards.",
+   "The coloured chips are indicator scores: green 2, yellow 1, pink 0, grey means no evidence.",
+   EX ? `Every number here is ${exName}'s real result, straight from its report.` : "Each card shows the indicators that feed it."],
+  ["Press 'Play the example' and I'll walk you from one quote to the final verdict.",
+   "Click a rule box to hear what it tests and what happened for " + exName + ".",
+   "Severity goes up one level in fast-moving sectors and is capped when evidence is weak. That keeps verdicts honest."],
+  ["We test the tool itself with seven evals. Click one to see its target and result.",
+   "Eval 1 plants fake quotes: made-up ones, changed numbers, swapped words. The quote check has to catch all of them.",
+   "We show pending and failing evals as they are. An honest scoreboard beats a perfect-looking one."],
+];
+const FW_SAY = FWS.map(f => {
+  const r = EX && EX.fws[f.key];
+  let s = `${f.theory}: ${f.q} ${f.how}`;
+  if (r && r.result) s += ` For ${exName} the result is ${r.result === "None" ? "no clear model" : r.result}, confidence ${r.confidence}.`;
+  return s;
+});
+
+const slides = [...document.querySelectorAll(".slide")];
+const dots = [...document.querySelectorAll("#dots button")];
+const sayEl = document.getElementById("say"), fig = document.getElementById("nancyfig");
+let cur = 0, tip = 0, talkT;
+
+function say(text) {
+  sayEl.textContent = text;
+  fig.classList.add("talking"); clearTimeout(talkT);
+  talkT = setTimeout(() => fig.classList.remove("talking"), Math.min(4000, 40 * text.length));
+}
+function showTip() {
+  const L = LINES[cur]; say(L[tip % L.length]);
+  document.getElementById("tipcount").textContent = `tip ${tip % L.length + 1} of ${L.length}`;
+}
+function go(i) {
+  i = Math.max(0, Math.min(slides.length - 1, i));
+  slides.forEach((s, k) => { s.classList.toggle("on", k === i); s.classList.toggle("left", k < i); });
+  dots.forEach((d, k) => d.classList.toggle("on", k === i));
+  document.getElementById("bar").style.width = `${(i + 1) / slides.length * 100}%`;
+  document.getElementById("prev").disabled = i === 0;
+  document.getElementById("next").disabled = i === slides.length - 1;
+  cur = i; tip = 0; showTip();
+  history.replaceState(null, "", "#" + (i + 1));
+  if (i === 0) countUp();
+}
+document.getElementById("prev").onclick = () => go(cur - 1);
+document.getElementById("next").onclick = () => go(cur + 1);
+dots.forEach((d, k) => d.onclick = () => go(k));
+document.getElementById("tipbtn").onclick = () => { tip++; showTip(); };
+fig.onclick = () => { tip++; showTip(); };
+document.addEventListener("keydown", e => {
+  if (e.key === "ArrowRight" || e.key === "PageDown") go(cur + 1);
+  if (e.key === "ArrowLeft" || e.key === "PageUp") go(cur - 1);
+});
+let tx = null;
+document.getElementById("deck").addEventListener("touchstart", e => tx = e.touches[0].clientX, {passive: true});
+document.getElementById("deck").addEventListener("touchend", e => {
+  if (tx === null) return; const dx = e.changedTouches[0].clientX - tx;
+  if (Math.abs(dx) > 60 && !e.target.closest(".car")) go(cur + (dx < 0 ? 1 : -1)); tx = null;
+});
+document.querySelectorAll("[data-say]").forEach(el => el.addEventListener("click", () => say(el.dataset.say)));
+
+function countUp() {
+  document.querySelectorAll(".count").forEach(el => {
+    const to = +el.dataset.to; if (!to) return; let n = 0; const step = Math.max(1, Math.round(to / 30));
+    const t = setInterval(() => { n = Math.min(to, n + step); el.textContent = n; if (n >= to) clearInterval(t); }, 30);
+  });
+}
+
+// slide 2: skills
+const skDetail = document.getElementById("skilldetail");
+const WHO = {ai: "AI reads", script: "script decides", agent: "master agent"};
+document.querySelectorAll(".sk").forEach(b => b.onclick = () => {
+  const s = SKILLS[+b.dataset.skill];
+  document.querySelectorAll(".sk").forEach(x => x.classList.toggle("sel", x === b));
+  skDetail.innerHTML = "";
+  const h = document.createElement("h3"); h.textContent = (s.n ? `Skill ${s.n}: ` : "") + s.title;
+  const t = document.createElement("span"); t.className = "tag t-" + s.who; t.textContent = WHO[s.who];
+  const p = document.createElement("p"); p.style.margin = "6px 0 0"; p.textContent = s.desc;
+  const f = document.createElement("p"); f.style.cssText = "margin:4px 0 0;font-size:12px;color:var(--muted)"; f.textContent = `skills/${s.dir}/SKILL.md`;
+  skDetail.append(h, t, p, f);
+  say(s.who === "ai" ? `${s.title}: this is one of the two steps where AI works, and only to find documents or copy exact quotes. ${s.desc}`
+      : s.who === "agent" ? `The master agent runs all nine skills in order and stops at both checkpoints. ${s.desc}`
+      : `${s.title}: no AI judgment here. ${s.desc}`);
+});
+document.querySelectorAll(".cp").forEach(c => c.onclick = () => say(c.dataset.cp === "1"
+  ? "Checkpoint 1: the consultant approves or rejects every source before any quote is pulled. Nothing moves until they answer."
+  : "Checkpoint 2: the consultant accepts, rejects or retags every quote card. Only accepted cards are scored."));
+
+// slide 3: carousel
+const car = document.getElementById("car"), cards = [...car.querySelectorAll(".fw")], cn = [...document.querySelectorAll("#carnav button")];
+cn.forEach((b, k) => b.onclick = () => { car.scrollTo({left: cards[k].offsetLeft - car.offsetLeft - 4, behavior: "smooth"}); say(FW_SAY[k]); mark(k); });
+cards.forEach((c, k) => c.addEventListener("click", () => { say(FW_SAY[k]); mark(k); }));
+function mark(k) { cn.forEach((b, j) => b.classList.toggle("on", j === k)); }
+let st; car.addEventListener("scroll", () => { clearTimeout(st); st = setTimeout(() => {
+  const k = cards.reduce((best, c, j) => Math.abs(c.offsetLeft - car.offsetLeft - car.scrollLeft) < Math.abs(cards[best].offsetLeft - car.offsetLeft - car.scrollLeft) ? j : best, 0);
+  if (!cn[k].classList.contains("on")) { mark(k); if (cur === 2) say(FW_SAY[k]); }
+}, 160); });
+mark(0);
+
+// slide 4: play
+const play = document.getElementById("play");
+if (play) {
+  const lis = [...document.querySelectorAll("#steps li")]; let p = 0;
+  play.onclick = () => {
+    if (p >= lis.length) { lis.forEach(l => l.classList.remove("show")); p = 0; play.textContent = "▶ Play the example"; return; }
+    lis[p].classList.add("show"); say(lis[p].dataset.say); p++;
+    play.textContent = p >= lis.length ? "↺ Replay" : `▶ Next step (${p + 1} of ${lis.length})`;
+  };
+}
+
+// slide 5: evals
+const evd = document.getElementById("evdetail");
+document.querySelectorAll(".ev[data-ev]").forEach(b => b.onclick = () => {
+  const e = EVALS[+b.dataset.ev];
+  document.querySelectorAll(".ev").forEach(x => x.classList.toggle("sel", x === b));
+  evd.innerHTML = "";
+  const h = document.createElement("b"); h.textContent = `Eval ${e.id}: ${e.name} (${e.state})`;
+  const t = document.createElement("div"); t.className = "row"; t.textContent = "Target: " + e.target;
+  const a = document.createElement("div"); a.className = "row"; a.textContent = "Latest result: " + e.actual;
+  evd.append(h, t, a);
+  say(`${e.name}: ${e.plain} ` + (e.state === "pass" ? "It passes." : e.state === "fail" ? "It fails right now, and we show that openly." : "It's waiting for the team's hand-coded answers."));
+});
+
+go(Math.max(0, Math.min(4, (parseInt(location.hash.slice(1)) || 1) - 1)));
+</script>
+</body>
+</html>

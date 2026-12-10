@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DigiFit pitch</title>
+<link rel="icon" href="data:,">
+<style>
+  :root { --brand:#f26b1d; --brand-dark:#c2510c; --tint:#fff6ee; --ink:#1f2340; --muted:#6a6a80; --line:#f1dccb;
+          --shadow:0 10px 30px rgba(31,35,64,.10); --pass:#20b38a; --fail:#e8457b; --pend:#9a9ab0; }
+  * { box-sizing:border-box; }
+  html, body { height:100%; }
+  body { margin:0; font:15px/1.5 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", "Segoe UI", Roboto, sans-serif;
+         color:var(--ink); background:var(--tint); overflow:hidden; display:flex; flex-direction:column; }
+  a { color:inherit; }
+  .nav { background:#fff; border-bottom:1px solid var(--line); flex:none; }
+  .wrap { max-width:1180px; margin:0 auto; padding:12px 24px; display:flex; align-items:center; gap:28px; }
+  .logo { display:flex; align-items:center; gap:8px; color:var(--brand); font-weight:800; font-size:22px; letter-spacing:-.02em; text-decoration:none; }
+  .links { display:flex; gap:22px; font-weight:600; font-size:14px; flex-wrap:wrap; }
+  .links a { text-decoration:none; color:var(--muted); } .links a.on, .links a:hover { color:var(--ink); }
+
+  .stage { flex:1; position:relative; min-height:0; }
+  .deck { position:absolute; inset:0; }
+  .slide { position:absolute; inset:0; padding:26px 40px 90px 300px; overflow:auto; opacity:0; pointer-events:none;
+           transform:translateX(40px); transition:opacity .45s ease, transform .45s ease; }
+  .slide.on { opacity:1; pointer-events:auto; transform:none; }
+  .slide.left { transform:translateX(-40px); }
+  .kicker { display:inline-block; font-size:12px; font-weight:800; letter-spacing:.08em; color:#fff; background:var(--brand);
+            border-radius:999px; padding:3px 12px; margin-bottom:8px; }
+  h1 { font-size:40px; line-height:1.1; letter-spacing:-.03em; margin:0 0 8px; }
+  h1 .grad { background:linear-gradient(90deg,#6a3df0,#e8457b,#f26b1d); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .lead { font-size:17px; color:#444; max-width:760px; margin:0 0 16px; }
+  .card { background:#fff; border-radius:20px; box-shadow:var(--shadow); padding:16px 18px; }
+  .grid3 { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+
+  /* Nancy */
+  .nancy { position:absolute; left:18px; bottom:0; width:260px; z-index:4; }
+  .nancy svg.prof { width:200px; height:272px; display:block; margin-left:20px; cursor:pointer; }
+  .pf-wave { transform-origin:152px 176px; animation:wave 2.6s ease-in-out infinite; }
+  @keyframes wave { 0%,60%,100% { transform:rotate(0) } 70% { transform:rotate(-12deg) } 80% { transform:rotate(6deg) } 90% { transform:rotate(-8deg) } }
+  .talking .pf-mouth { animation:talk .28s ease-in-out infinite alternate; transform-origin:110px 120px; }
+  @keyframes talk { from { transform:scaleY(1) } to { transform:scaleY(.45) } }
+  .bubble { position:absolute; left:14px; bottom:284px; width:250px; background:#fff; border:2px solid var(--brand); border-radius:18px;
+            padding:12px 14px 10px; box-shadow:var(--shadow); font-size:13.5px; line-height:1.45; }
+  .bubble::after { content:""; position:absolute; left:88px; bottom:-11px; width:18px; height:18px; background:#fff;
+                   border-right:2px solid var(--brand); border-bottom:2px solid var(--brand); transform:rotate(45deg); }
+  .bubble .who { font-weight:800; color:var(--brand); font-size:12px; display:block; margin-bottom:2px; }
+  .bubble .more { margin-top:8px; display:flex; justify-content:space-between; align-items:center; font-size:11.5px; color:var(--muted); }
+  .bubble button { border:0; background:var(--brand); color:#fff; font-weight:700; border-radius:999px; padding:4px 11px; cursor:pointer; font-size:12px; }
+
+  /* controls */
+  .ctrl { position:absolute; bottom:18px; left:300px; right:40px; display:flex; align-items:center; gap:14px; z-index:3; }
+  .ctrl .arrow { width:44px; height:44px; border-radius:50%; border:0; background:#fff; box-shadow:var(--shadow); font-size:20px; cursor:pointer; }
+  .ctrl .arrow:disabled { opacity:.35; cursor:default; }
+  .dots { display:flex; gap:8px; }
+  .dots button { border:0; background:#fff; box-shadow:var(--shadow); border-radius:999px; padding:6px 13px; font-weight:700; font-size:12.5px;
+                 color:var(--muted); cursor:pointer; }
+  .dots button.on { background:var(--ink); color:#fff; }
+  .bar { flex:1; height:6px; background:#f1dccb; border-radius:999px; overflow:hidden; }
+  .bar i { display:block; height:100%; width:20%; background:linear-gradient(90deg,#6a3df0,#e8457b,#f26b1d); transition:width .45s; }
+  .hint { font-size:12px; color:var(--muted); }
+
+  /* slide 1 */
+  .stats { display:grid; grid-template-columns:repeat(5,1fr); gap:12px; margin:8px 0 16px; }
+  .stat { border-radius:18px; padding:14px 12px; color:#fff; text-align:center; cursor:pointer; transition:transform .2s; }
+  .stat:hover { transform:translateY(-3px); }
+  .stat b { display:block; font-size:34px; line-height:1; margin-bottom:4px; }
+  .stat span { font-size:12.5px; font-weight:600; }
+  .pp { display:grid; grid-template-columns:1fr 1fr 1fr; gap:14px; }
+  .pp .card h3 { margin:0 0 6px; font-size:16px; }
+  .pp .card p { margin:0; font-size:14px; color:#444; }
+  .companies { margin-top:14px; display:flex; gap:8px; flex-wrap:wrap; align-items:center; font-size:13px; color:var(--muted); }
+  .chip { background:#fff; border:1px solid var(--line); border-radius:999px; padding:3px 11px; font-weight:600; color:var(--ink); font-size:12.5px; }
+
+  /* slide 2 */
+  .legend { display:flex; gap:10px; margin:0 0 12px; flex-wrap:wrap; }
+  .tag { font-size:12px; font-weight:800; border-radius:999px; padding:3px 11px; }
+  .t-ai { background:#e7f6ff; color:#0b6fa4; } .t-script { background:#e3f8ef; color:#137a5d; } .t-human { background:#ffe6ee; color:#b8264f; } .t-agent { background:#efe9ff; color:#5b2fd6; }
+  .pipe { display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
+  .sk { border:0; border-radius:16px; padding:10px 12px; min-width:104px; text-align:left; cursor:pointer; font:inherit; color:#fff;
+        box-shadow:var(--shadow); transition:transform .2s, outline .2s; outline:3px solid transparent; }
+  .sk:hover, .sk.sel { transform:translateY(-3px); outline-color:var(--ink); }
+  .sk small { display:block; font-size:10.5px; font-weight:800; opacity:.85; letter-spacing:.05em; }
+  .sk b { font-size:13.5px; }
+  .sk.ai { background:#3aa7e0; } .sk.script { background:#20b38a; } .sk.agent { background:#6a3df0; }
+  .cp { border-radius:16px; padding:10px 12px; background:#fff; border:2px dashed #e8457b; color:#b8264f; font-weight:800; font-size:12.5px; cursor:pointer; }
+  .arrowr { color:#c9b8a8; font-size:18px; font-weight:800; }
+  .detail { margin-top:16px; min-height:96px; }
+  .detail h3 { margin:0 0 4px; }
+
+  /* slide 3: carousel */
+  .car { display:flex; gap:16px; overflow-x:auto; scroll-snap-type:x mandatory; padding:6px 4px 14px; scrollbar-width:thin; }
+  .fw { flex:0 0 min(440px, 80%); scroll-snap-align:start; background:#fff; border-radius:22px; box-shadow:var(--shadow);
+        border-top:8px solid var(--c); padding:16px 18px; }
+  .fw .th { font-size:12px; font-weight:800; color:var(--c); letter-spacing:.05em; text-transform:uppercase; }
+  .fw h3 { margin:2px 0 4px; font-size:20px; }
+  .fw .q { font-style:italic; color:var(--muted); margin:0 0 8px; }
+  .fw p { margin:0 0 10px; font-size:14px; }
+  .ins { display:flex; flex-direction:column; gap:5px; }
+  .in { display:flex; justify-content:space-between; gap:8px; font-size:13px; background:#faf6f1; border-radius:10px; padding:4px 9px; }
+  .sc { font-weight:800; border-radius:999px; min-width:24px; text-align:center; padding:0 7px; color:#fff; }
+  .sc2 { background:#20b38a; } .sc1 { background:#f2b200; } .sc0 { background:#e8457b; } .scq { background:#9a9ab0; }
+  .res { margin-top:10px; display:flex; justify-content:space-between; align-items:center; background:var(--c); color:#fff; border-radius:12px; padding:8px 12px; }
+  .res b { font-size:17px; }
+  .carnav { display:flex; gap:8px; align-items:center; margin-top:4px; }
+  .carnav button { border:0; background:#fff; box-shadow:var(--shadow); border-radius:999px; padding:6px 12px; cursor:pointer; font-weight:700; font-size:12.5px; }
+  .carnav button.on { background:var(--ink); color:#fff; }
+
+  /* slide 4 */
+  .ladder { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-bottom:12px; }
+  .rung { border-radius:14px; padding:10px; color:#fff; text-align:center; font-size:12px; font-weight:600; }
+  .rung b { display:block; font-size:26px; line-height:1.1; }
+  .principles { display:flex; flex-direction:column; gap:8px; }
+  .pr { background:#fff; border-radius:14px; padding:9px 12px; box-shadow:var(--shadow); font-size:13.5px; border-left:5px solid var(--brand); }
+  .play { border:0; background:linear-gradient(90deg,#6a3df0,#e8457b); color:#fff; font-weight:800; border-radius:999px; padding:9px 18px; cursor:pointer; font-size:14px; }
+  .steps { list-style:none; padding:0; margin:10px 0 0; display:flex; flex-direction:column; gap:8px; }
+  .steps li { background:#fff; border-radius:14px; padding:9px 12px; box-shadow:var(--shadow); opacity:.18; transition:opacity .4s, transform .4s; transform:translateX(10px); font-size:13.5px; }
+  .steps li.show { opacity:1; transform:none; }
+  .steps li .calc { display:block; font:12.5px/1.45 ui-monospace, Menlo, monospace; background:#1f2340; color:#ffe27a; border-radius:10px; padding:6px 9px; margin-top:5px; white-space:pre-wrap; }
+  .rules { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-top:12px; }
+  .rule { border-radius:12px; padding:7px 9px; font-size:12px; background:#fff; border:2px solid #eee; cursor:pointer; }
+  .rule b { display:block; font-size:12.5px; }
+  .rule.FIRED { border-color:#e8457b; background:#ffe6ee; } .rule.NOT_EVALUABLE { border-style:dashed; color:var(--muted); }
+  .rule .st { font-size:10.5px; font-weight:800; }
+
+  /* slide 5 */
+  .evals { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; }
+  .ev { border:0; text-align:left; font:inherit; border-radius:18px; padding:12px 14px; background:#fff; box-shadow:var(--shadow); cursor:pointer;
+        border-top:7px solid var(--s); transition:transform .2s; }
+  .ev:hover, .ev.sel { transform:translateY(-3px); }
+  .ev .st { font-size:11px; font-weight:800; color:var(--s); letter-spacing:.05em; }
+  .ev b { display:block; font-size:15px; margin:2px 0 3px; }
+  .ev small { color:#555; font-size:12.5px; }
+  .evdetail { margin-top:12px; padding:10px 14px; }
+  .evdetail .row { font-size:12.5px !important; }
+  .evdetail .row { font-size:13.5px; margin:3px 0; }
+  .cta { display:flex; gap:6px; flex-wrap:wrap; margin-top:6px; }
+  .cta a { text-decoration:none; font-weight:800; border-radius:999px; padding:4px 10px; font-size:12px; border:1px solid var(--line); }
+  .cta .p { background:var(--brand); color:#fff; } .cta .s { background:#fff; }
+  .score { display:flex; gap:10px; margin:0 0 12px; }
+  .score span { border-radius:999px; padding:4px 12px; color:#fff; font-weight:800; font-size:13px; }
+
+  @media (max-width: 900px) {
+    body { overflow:auto; }
+    .slide { padding:20px 18px 120px; }
+    .nancy { display:none; }
+    .ctrl { left:18px; right:18px; }
+    .stats, .evals, .rules { grid-template-columns:repeat(2,1fr); }
+    .grid2, .grid3, .pp { grid-template-columns:1fr; }
+  }
+</style>
+</head>
+<body>
+<nav class="nav"><div class="wrap">
+  <a class="logo" href="dashboard.html" aria-label="DigiFit home">{% include "logo.svg.j2" %}DigiFit</a>
+  <div class="links"><a href="dashboard.html#top">Start</a><a href="dashboard.html#runs">All runs</a><a href="how_it_works.html">How it works</a><a href="explainer.html">Why it works</a><a class="on" href="pitch.html">Pitch</a></div>
+</div></nav>
+
+{% set E = example %}
+<div class="stage">
+  <div class="nancy" id="nancy">
+    <div class="bubble" aria-live="polite"><span class="who">Miss Nancy</span><span id="say"></span>
+      <div class="more"><span id="tipcount"></span><button id="tipbtn" type="button">Tell me more ›</button></div></div>
+    <div id="nancyfig" title="Click me for the next tip">{% with vb="0 0 220 300", w=200, h=272 %}{% include "mascot.svg.j2" %}{% endwith %}</div>
+  </div>
+
+  <div class="deck" id="deck">
+
+    <!-- 1 -->
+    <section class="slide on" data-i="0" aria-label="Slide 1: the idea">
+      <span class="kicker">1 · THE IDEA</span>
+      <h1>Is the organisation <span class="grad">built for its digital strategy?</span></h1>
+      <p class="lead">DigiFit answers this from public documents in hours, with six classic organisation-design frameworks. Every verdict links to the exact quote and page behind it.</p>
+      <div class="stats">
+        <div class="stat" style="background:#6a3df0" data-say="Six frameworks, each answering one question about fit. Slide 3 lets you scroll through all of them."><b class="count" data-to="6">6</b><span>frameworks</span></div>
+        <div class="stat" style="background:#3aa7e0" data-say="{{ n_indicators }} indicators, each with written anchors for high, mid and low. The anchors are the same for every company, so results can be compared."><b class="count" data-to="{{ n_indicators }}">{{ n_indicators }}</b><span>indicators</span></div>
+        <div class="stat" style="background:#20b38a" data-say="Ten skills: one master agent and nine steps. Two of them read, the rest only run scripts. That's slide 2."><b class="count" data-to="{{ skills|length }}">{{ skills|length }}</b><span>skills</span></div>
+        <div class="stat" style="background:#e8457b" data-say="{% if n_cards_checked %}{{ n_cards_checked }} accepted quotes, re-checked word for word against their source pages in the latest eval run.{% else %}Every accepted quote is re-checked word for word against its page.{% endif %}"><b class="count" data-to="{{ n_cards_checked or 0 }}">{{ n_cards_checked or '–' }}</b><span>quotes verified</span></div>
+        <div class="stat" style="background:#f26b1d" data-say="{{ n_reports }} finished reports on real companies so far. Click a company name below to open its report."><b class="count" data-to="{{ n_reports }}">{{ n_reports }}</b><span>live reports</span></div>
+      </div>
+      <div class="pp">
+        <div class="card" data-say="Today a fit review means weeks of reading annual reports and calls, and two consultants can reach two different answers."><h3>😩 The problem</h3><p>Fit reviews take weeks of reading, depend on who does them, and are hard to check afterwards.</p></div>
+        <div class="card" data-say="Plain AI tools write confident answers and sometimes invent quotes. For a consulting verdict, one invented quote breaks trust."><h3>🤖 The AI trap</h3><p>Chatbots sound sure but can invent quotes or numbers, and you can't trace how they decided.</p></div>
+        <div class="card" data-say="Our answer: the AI only reads and copies exact quotes. Fixed Python scripts do all the scoring. A consultant signs off at two checkpoints."><h3>✨ DigiFit</h3><p><b>The AI reads, scripts decide, the consultant checks.</b> Same evidence in, same verdict out.</p></div>
+      </div>
+      <div class="companies">Reports so far:
+        {% for c in companies %}<span class="chip">{{ c }}</span>{% endfor %}
+      </div>
+    </section>
+
+    <!-- 2 -->
+    <section class="slide" data-i="1" aria-label="Slide 2: skills">
+      <span class="kicker">2 · HOW IT WORKS</span>
+      <h1>Ten skills, <span class="grad">one traceable pipeline</span></h1>
+      <p class="lead">Each skill is a written instruction file with its own scripts. Click any skill to see what it does.</p>
+      <div class="legend"><span class="tag t-agent">master agent</span><span class="tag t-ai">AI reads</span><span class="tag t-script">script decides</span><span class="tag t-human">human checks</span></div>
+      <div class="pipe" id="pipe">
+        {% for s in skills %}
+          <button class="sk {{ s.who }}" type="button" data-skill="{{ loop.index0 }}"><small>{% if s.n %}SKILL {{ s.n }}{% else %}START{% endif %}</small><b>{{ s.title }}</b></button>
+          {% if s.dir == 'skill-1-sourcing' %}<span class="arrowr">›</span><span class="cp" data-cp="1">✋ Checkpoint 1</span>{% elif s.dir == 'skill-2-evidence-mapping' %}<span class="arrowr">›</span><span class="cp" data-cp="2">✋ Checkpoint 2</span>{% endif %}
+          {% if not loop.last %}<span class="arrowr">›</span>{% endif %}
+        {% endfor %}
+      </div>
+      <div class="card detail" id="skilldetail"><h3>Pick a skill</h3><p style="margin:0;color:var(--muted)">The colour shows who does the work. Only skills 1 and 2 use AI; skills 3 to 9 run fixed scripts.</p></div>
+    </section>
+
+    <!-- 3 -->
+    <section class="slide" data-i="2" aria-label="Slide 3: frameworks">
+      <span class="kicker">3 · THE FRAMEWORKS</span>
+      <h1>Six frameworks, <span class="grad">six questions about fit</span></h1>
+      <p class="lead">Scroll sideways. Each card shows the question, what it measures{% if E %} and {{ E.company }}'s actual result from its report{% endif %}.</p>
+      <div class="carnav" id="carnav">
+        {% for f in frameworks %}<button type="button" data-fw="{{ loop.index0 }}" style="--c:{{ f.color }}">{{ f.short }}</button>{% endfor %}
+      </div>
+      <div class="car" id="car">
+        {% for f in frameworks %}{% set r = E.fws[f.key] if E else None %}
+        <article class="fw" style="--c:{{ f.color }}" data-fw="{{ loop.index0 }}">
+          <div class="th">{{ f.theory }}</div>
+          <h3>{{ f.short }}</h3>
+          <p class="q">{{ f.q }}</p>
+          <p>{{ f.how }}</p>
+          {% if r %}
+          <div class="ins">
+            {% for i in r.inputs %}<div class="in" title="{{ i.id }}"><span>{{ i.name }}</span><span class="sc {% if i.score == '?' %}scq{% else %}sc{{ i.score }}{% endif %}">{{ i.score }}</span></div>{% endfor %}
+          </div>
+          <div class="res"><span>{{ E.company }}</span><b>{{ r.result if r.result not in (None, 'None') else 'No clear model' }}</b><span style="font-size:12px">confidence {{ r.confidence }}</span></div>
+          {% endif %}
+        </article>
+        {% endfor %}
+      </div>
+    </section>
+
+    <!-- 4 -->
+    <section class="slide" data-i="3" aria-label="Slide 4: scoring">
+      <span class="kicker">4 · SCORING AND DIAGNOSIS</span>
+      <h1>From one quote <span class="grad">to one verdict</span></h1>
+      <div class="grid2">
+        <div>
+          <div class="ladder">
+            <div class="rung" style="background:#20b38a" data-say="2 means the evidence matches the written 'high' anchor. Example: a target with a number and a date."><b>2</b>high anchor</div>
+            <div class="rung" style="background:#f2b200" data-say="1 means it matches the 'mid' anchor, for example a target stated with no number."><b>1</b>mid anchor</div>
+            <div class="rung" style="background:#e8457b" data-say="0 means the evidence matches the 'low' anchor: it shows the thing is weak or absent."><b>0</b>low anchor</div>
+            <div class="rung" style="background:#9a9ab0" data-say="No evidence gives 'insufficient', never 0. Missing is not absent: a company isn't punished for what it didn't publish."><b>?</b>insufficient</div>
+          </div>
+          <div class="principles">
+            <div class="pr" data-say="Indicators 1 to 4 read what the company says. The rest read what it does. One quote can never feed both, so talk can't inflate the structure scores.">🏷️ <b>Claims and actions are kept apart.</b></div>
+            <div class="pr" data-say="Confidence is computed from the number of cards, how trustworthy their sources are, and whether cards disagree. A weak base can't give a strong claim.">📶 <b>Confidence is computed,</b> never typed in.</div>
+            <div class="pr" data-say="Eight rules test for misfit. Severity rises one level in fast-moving sectors and is capped when confidence is Low. A rule without evidence shows as 'not evaluable', not as a pass.">🚨 <b>Eight misfit rules,</b> then an overall verdict.</div>
+          </div>
+          {% if E %}
+          <div class="rules">
+            {% for r in E.rules %}<div class="rule {{ r.status }}" data-say="{{ r.id }} {{ r.verdict }}: {{ r.plain }}. For {{ E.company }}: {{ r.status|replace('_',' ')|lower }}{% if r.severity %}, severity {{ r.severity }}{% endif %}."><b>{{ r.verdict }}</b><span class="st">{{ r.status|replace('_',' ')|lower }}{% if r.status == 'FIRED' and r.severity %} · {{ r.severity }}{% endif %}</span></div>{% endfor %}
+          </div>
+          {% endif %}
+        </div>
+        <div>
+          {% if E %}
+          <div class="card">
+            <b>Worked example: {{ E.company }}</b><br><span style="font-size:13px;color:var(--muted)">{{ E.sources }} approved sources · {{ E.accepted }} accepted quotes</span><br>
+            <button class="play" id="play" type="button" style="margin-top:8px">▶ Play the example</button>
+            <ol class="steps" id="steps">
+              <li data-say="Every score starts from a quote. A script checks it is word for word on the page; then the consultant accepts it at checkpoint 2.">① <b>Quote → score.</b> Each accepted quote is matched to an anchor: 2, 1 or 0.</li>
+              <li data-say="The strategy type comes from adding the strategy indicators. The cut-offs are fixed in the rules file.">② <b>Strategy type</b><span class="calc">{{ E.ms_calc }}</span></li>
+              <li data-say="Readiness compares the weighted forces for change with the forces against it.">③ <b>Readiness</b><span class="calc">for {{ E.lw.drivers_total }} − against {{ E.lw.restraints_total }} = {{ '%+d'|format(E.lw.net|int) if E.lw.net is not none else '?' }} → {{ E.readiness }}</span></li>
+              <li data-say="Rules fire only when every input they need has evidence. Each fired rule keeps a full trace back to its quotes.">④ <b>Rules fired:</b> {% for r in E.rules if r.status == 'FIRED' %}{{ r.verdict }}{% if r.severity %} ({{ r.severity }}){% endif %}{% if not loop.last %}, {% endif %}{% else %}none{% endfor %}</li>
+              <li data-say="The overall verdict counts the misfits and their severity. Options then come from a fixed library, only where their conditions fit.">⑤ <b>Overall verdict: {{ E.verdict }}</b><span class="calc">{{ E.working }}</span></li>
+            </ol>
+          </div>
+          {% endif %}
+        </div>
+      </div>
+    </section>
+
+    <!-- 5 -->
+    <section class="slide" data-i="4" aria-label="Slide 5: evals">
+      <span class="kicker">5 · PROOF IT WORKS</span>
+      <h1>We test the tool, <span class="grad">not just the companies</span></h1>
+      <p class="lead">Seven evals run on every finished report. Click one to see its target and latest result. Pending and failing ones are shown as they are.</p>
+      <div class="score">
+        <span style="background:var(--pass)">{{ eval_summary.pass or 0 }} pass</span>
+        <span style="background:var(--fail)">{{ eval_summary.fail or 0 }} fail</span>
+        <span style="background:var(--pend)">{{ eval_summary.pending or 0 }} pending</span>
+      </div>
+      <div class="evals" id="evals">
+        {% for e in evals %}
+        <button class="ev" type="button" data-ev="{{ loop.index0 }}" style="--s:var(--{{ 'pass' if e.state == 'pass' else ('fail' if e.state == 'fail' else 'pend') }})">
+          <span class="st">{{ e.state|upper }}</span><b>{{ e.id }}. {{ e.name }}</b><small>{{ e.plain }}</small></button>
+        {% endfor %}
+        <div class="ev live" style="--s:var(--brand);cursor:default"><span class="st">TRY IT</span><b>See it live</b>
+          <div class="cta">{% if E %}<a class="p" href="runs/{{ E.run_id }}/dashboard.html">{{ E.company }} report ›</a>{% endif %}<a class="s" href="explainer.html">Why it works</a><a class="s" href="showcase.html">Under the hood</a></div></div>
+      </div>
+      <div class="card evdetail" id="evdetail"><b>Pick an eval</b><div class="row" style="color:var(--muted)">Each one has a fixed target written before it was run.</div></div>
+    </section>
+  </div>
+
+  <div class="ctrl">
+    <button class="arrow" id="prev" type="button" aria-label="Previous slide">‹</button>
+    <div class="dots" id="dots">
+      <button type="button">Idea</button><button type="button">Skills</button><button type="button">Frameworks</button><button type="button">Scoring</button><button type="button">Evals</button>
+    </div>
+    <div class="bar"><i id="bar"></i></div>
+    <span class="hint">← → keys</span>
+    <button class="arrow" id="next" type="button" aria-label="Next slide">›</button>
+  </div>
+</div>
+
+<script>
+const SKILLS = {{ skills|tojson_safe|safe }};
+const FWS = {{ frameworks|tojson_safe|safe }};
+const EVALS = {{ evals|tojson_safe|safe }};
+const EX = {{ example|tojson_safe|safe }};
+const exName = EX ? EX.company : "a company";
+const LINES = [
+  ["Hi, I'm Nancy, a digital transformation consultant. DigiFit is my assistant: give it a company and it tells you whether the organisation fits the digital strategy.",
+   "Click any coloured number or card on this slide and I'll explain it.",
+   "The key idea: the AI only reads. Every score and verdict is a fixed script, so the same evidence always gives the same answer."],
+  ["Ten skills run in order. Skill 1 finds sources, skill 2 copies exact quotes, and skills 3 to 9 only run scripts.",
+   "Two checkpoints stop the run. A consultant approves the sources, then accepts or rejects every quote, before anything is scored.",
+   "Each skill is a plain instruction file. You can read all of them under 'Under the hood'."],
+  ["Scroll sideways through the six frameworks, or use the buttons above the cards.",
+   "The coloured chips are indicator scores: green 2, yellow 1, pink 0, grey means no evidence.",
+   EX ? `Every number here is ${exName}'s real result, straight from its report.` : "Each card shows the indicators that feed it."],
+  ["Press 'Play the example' and I'll walk you from one quote to the final verdict.",
+   "Click a rule box to hear what it tests and what happened for " + exName + ".",
+   "Severity goes up one level in fast-moving sectors and is capped when evidence is weak. That keeps verdicts honest."],
+  ["We test the tool itself with seven evals. Click one to see its target and result.",
+   "Eval 1 plants fake quotes: made-up ones, changed numbers, swapped words. The quote check has to catch all of them.",
+   "We show pending and failing evals as they are. An honest scoreboard beats a perfect-looking one."],
+];
+const FW_SAY = FWS.map(f => {
+  const r = EX && EX.fws[f.key];
+  let s = `${f.theory}: ${f.q} ${f.how}`;
+  if (r && r.result) s += ` For ${exName} the result is ${r.result === "None" ? "no clear model" : r.result}, confidence ${r.confidence}.`;
+  return s;
+});
+
+const slides = [...document.querySelectorAll(".slide")];
+const dots = [...document.querySelectorAll("#dots button")];
+const sayEl = document.getElementById("say"), fig = document.getElementById("nancyfig");
+let cur = 0, tip = 0, talkT;
+
+function say(text) {
+  sayEl.textContent = text;
+  fig.classList.add("talking"); clearTimeout(talkT);
+  talkT = setTimeout(() => fig.classList.remove("talking"), Math.min(4000, 40 * text.length));
+}
+function showTip() {
+  const L = LINES[cur]; say(L[tip % L.length]);
+  document.getElementById("tipcount").textContent = `tip ${tip % L.length + 1} of ${L.length}`;
+}
+function go(i) {
+  i = Math.max(0, Math.min(slides.length - 1, i));
+  slides.forEach((s, k) => { s.classList.toggle("on", k === i); s.classList.toggle("left", k < i); });
+  dots.forEach((d, k) => d.classList.toggle("on", k === i));
+  document.getElementById("bar").style.width = `${(i + 1) / slides.length * 100}%`;
+  document.getElementById("prev").disabled = i === 0;
+  document.getElementById("next").disabled = i === slides.length - 1;
+  cur = i; tip = 0; showTip();
+  history.replaceState(null, "", "#" + (i + 1));
+  if (i === 0) countUp();
+}
+document.getElementById("prev").onclick = () => go(cur - 1);
+document.getElementById("next").onclick = () => go(cur + 1);
+dots.forEach((d, k) => d.onclick = () => go(k));
+document.getElementById("tipbtn").onclick = () => { tip++; showTip(); };
+fig.onclick = () => { tip++; showTip(); };
+document.addEventListener("keydown", e => {
+  if (e.key === "ArrowRight" || e.key === "PageDown") go(cur + 1);
+  if (e.key === "ArrowLeft" || e.key === "PageUp") go(cur - 1);
+});
+let tx = null;
+document.getElementById("deck").addEventListener("touchstart", e => tx = e.touches[0].clientX, {passive: true});
+document.getElementById("deck").addEventListener("touchend", e => {
+  if (tx === null) return; const dx = e.changedTouches[0].clientX - tx;
+  if (Math.abs(dx) > 60 && !e.target.closest(".car")) go(cur + (dx < 0 ? 1 : -1)); tx = null;
+});
+document.querySelectorAll("[data-say]").forEach(el => el.addEventListener("click", () => say(el.dataset.say)));
+
+function countUp() {
+  document.querySelectorAll(".count").forEach(el => {
+    const to = +el.dataset.to; if (!to) return; let n = 0; const step = Math.max(1, Math.round(to / 30));
+    const t = setInterval(() => { n = Math.min(to, n + step); el.textContent = n; if (n >= to) clearInterval(t); }, 30);
+  });
+}
+
+// slide 2: skills
+const skDetail = document.getElementById("skilldetail");
+const WHO = {ai: "AI reads", script: "script decides", agent: "master agent"};
+document.querySelectorAll(".sk").forEach(b => b.onclick = () => {
+  const s = SKILLS[+b.dataset.skill];
+  document.querySelectorAll(".sk").forEach(x => x.classList.toggle("sel", x === b));
+  skDetail.innerHTML = "";
+  const h = document.createElement("h3"); h.textContent = (s.n ? `Skill ${s.n}: ` : "") + s.title;
+  const t = document.createElement("span"); t.className = "tag t-" + s.who; t.textContent = WHO[s.who];
+  const p = document.createElement("p"); p.style.margin = "6px 0 0"; p.textContent = s.desc;
+  const f = document.createElement("p"); f.style.cssText = "margin:4px 0 0;font-size:12px;color:var(--muted)"; f.textContent = `skills/${s.dir}/SKILL.md`;
+  skDetail.append(h, t, p, f);
+  say(s.who === "ai" ? `${s.title}: this is one of the two steps where AI works, and only to find documents or copy exact quotes. ${s.desc}`
+      : s.who === "agent" ? `The master agent runs all nine skills in order and stops at both checkpoints. ${s.desc}`
+      : `${s.title}: no AI judgment here. ${s.desc}`);
+});
+document.querySelectorAll(".cp").forEach(c => c.onclick = () => say(c.dataset.cp === "1"
+  ? "Checkpoint 1: the consultant approves or rejects every source before any quote is pulled. Nothing moves until they answer."
+  : "Checkpoint 2: the consultant accepts, rejects or retags every quote card. Only accepted cards are scored."));
+
+// slide 3: carousel
+const car = document.getElementById("car"), cards = [...car.querySelectorAll(".fw")], cn = [...document.querySelectorAll("#carnav button")];
+cn.forEach((b, k) => b.onclick = () => { car.scrollTo({left: cards[k].offsetLeft - car.offsetLeft - 4, behavior: "smooth"}); say(FW_SAY[k]); mark(k); });
+cards.forEach((c, k) => c.addEventListener("click", () => { say(FW_SAY[k]); mark(k); }));
+function mark(k) { cn.forEach((b, j) => b.classList.toggle("on", j === k)); }
+let st; car.addEventListener("scroll", () => { clearTimeout(st); st = setTimeout(() => {
+  const k = cards.reduce((best, c, j) => Math.abs(c.offsetLeft - car.offsetLeft - car.scrollLeft) < Math.abs(cards[best].offsetLeft - car.offsetLeft - car.scrollLeft) ? j : best, 0);
+  if (!cn[k].classList.contains("on")) { mark(k); if (cur === 2) say(FW_SAY[k]); }
+}, 160); });
+mark(0);
+
+// slide 4: play
+const play = document.getElementById("play");
+if (play) {
+  const lis = [...document.querySelectorAll("#steps li")]; let p = 0;
+  play.onclick = () => {
+    if (p >= lis.length) { lis.forEach(l => l.classList.remove("show")); p = 0; play.textContent = "▶ Play the example"; return; }
+    lis[p].classList.add("show"); say(lis[p].dataset.say); p++;
+    play.textContent = p >= lis.length ? "↺ Replay" : `▶ Next step (${p + 1} of ${lis.length})`;
+  };
+}
+
+// slide 5: evals
+const evd = document.getElementById("evdetail");
+document.querySelectorAll(".ev[data-ev]").forEach(b => b.onclick = () => {
+  const e = EVALS[+b.dataset.ev];
+  document.querySelectorAll(".ev").forEach(x => x.classList.toggle("sel", x === b));
+  evd.innerHTML = "";
+  const h = document.createElement("b"); h.textContent = `Eval ${e.id}: ${e.name} (${e.state})`;
+  const t = document.createElement("div"); t.className = "row"; t.textContent = "Target: " + e.target;
+  const a = document.createElement("div"); a.className = "row"; a.textContent = "Latest result: " + e.actual;
+  evd.append(h, t, a);
+  say(`${e.name}: ${e.plain} ` + (e.state === "pass" ? "It passes." : e.state === "fail" ? "It fails right now, and we show that openly." : "It's waiting for the team's hand-coded answers."));
+});
+
+go(Math.max(0, Math.min(4, (parseInt(location.hash.slice(1)) || 1) - 1)));
+</script>
+</body>
+</html>
